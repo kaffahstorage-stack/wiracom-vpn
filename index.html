@@ -3,216 +3,582 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wiracom — Jasa Pemasangan Server VPN Ubuntu ke Pusat BGN</title>
-<meta name="description" content="Wiracom: jasa pemasangan server VPN Ubuntu ke pusat BGN untuk dapur SPPG program MBG. Instalasi Ubuntu, setup VPN, instalasi agen, siap CCTV.">
+<title>Wiracom | Pemasangan VPN Ubuntu ke Pusat BGN untuk Dapur SPPG</title>
+<meta name="description" content="Wiracom memasang VPN Ubuntu dari PC dapur SPPG ke pusat Badan Gizi Nasional: instalasi Ubuntu, setup VPN, instalasi agen, sampai siap untuk CCTV. Pesan lewat WhatsApp.">
+<meta name="theme-color" content="#eef4fb">
+<meta property="og:title" content="Wiracom | Pemasangan VPN Ubuntu ke Pusat BGN">
+<meta property="og:description" content="Dapur SPPG tersambung ke pusat BGN dalam satu kunjungan. Pesan lewat WhatsApp 0823-3735-4131.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f6feb'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#0f1b33;
-    --muted:#4a5872;
-    --accent:#0a84ff;
-    --accent-2:#00a88f;
-    --glass:rgba(255,255,255,0.55);
-    --glass-border:rgba(255,255,255,0.85);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);
-    background:#f4f8fd;line-height:1.6;overflow-x:hidden;
-  }
-  a{color:var(--accent)}
-  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-  .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55}
-  .b1{width:520px;height:520px;left:-140px;top:-140px;background:#9fd0ff}
-  .b2{width:460px;height:460px;right:-120px;top:20%;background:#a6f0dc}
-  .b3{width:500px;height:500px;left:25%;bottom:-180px;background:#d8c9ff}
-  .wrap{max-width:1160px;margin:0 auto;padding:20px 20px 56px;display:flex;flex-direction:column;gap:88px}
-  .glass{
-    background:var(--glass);border:1px solid var(--glass-border);
-    backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 40px rgba(30,60,110,.10);
-  }
-  /* Nav */
-  nav{position:sticky;top:16px;z-index:10;border-radius:999px;padding:10px 12px 10px 22px;
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
-  .links{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-weight:600;font-size:15px}
-  .links a{color:var(--muted);text-decoration:none}
-  .links a:hover{color:var(--ink)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;
-    border-radius:16px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,box-shadow .15s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-primary{background:var(--accent);color:#fff !important;box-shadow:0 10px 24px rgba(10,132,255,.28)}
-  .btn-ghost{color:var(--ink) !important}
-  nav .btn{border-radius:999px;min-height:44px;font-size:15px}
-  /* Hero */
-  header{display:flex;flex-wrap:wrap;align-items:center;gap:44px;padding-top:24px}
-  .hero-text{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px}
-  .pill{align-self:flex-start;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700;color:#0a5bb5}
-  h1{margin:0;font-size:clamp(36px,5.2vw,60px);line-height:1.06;font-weight:800;letter-spacing:-.035em}
-  h1 span{color:var(--accent)}
-  .lead{margin:0;font-size:18px;color:var(--muted);max-width:560px}
-  .row{display:flex;flex-wrap:wrap;gap:12px}
-  .term-card{flex:1 1 380px;min-width:0;border-radius:30px;padding:26px;display:flex;flex-direction:column;gap:14px}
-  .term-head{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:600}
-  .term{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.75;background:#0f1b33;color:#cfe6ff;
-    border-radius:18px;padding:18px;overflow-x:auto;white-space:nowrap}
-  .ok{color:#6ff0a8}
-  .checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .check{border-radius:14px;padding:12px;font-size:14px;font-weight:700;color:#036b55;background:rgba(0,168,143,.12);border:1px solid rgba(0,168,143,.3)}
-  /* Sections */
-  .eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-  h2{margin:6px 0 0;font-size:clamp(28px,3.6vw,40px);line-height:1.15;font-weight:800;letter-spacing:-.03em}
-  h3{margin:0;font-size:19px;font-weight:700}
-  .sec-head{max-width:640px;margin-bottom:30px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-  .card{border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px}
-  .card p{margin:0;font-size:15px;color:var(--muted)}
-  .icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(10,132,255,.12);color:var(--accent)}
-  .steps{border-radius:34px;padding:44px}
-  .step-num{font-size:42px;font-weight:800;color:var(--accent);line-height:1}
-  .step{display:flex;flex-direction:column;gap:10px}
-  .step p{margin:0;font-size:15px;color:var(--muted)}
-  .exp{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
-  .exp-text{flex:1 1 420px;min-width:0}
-  .exp-text p{font-size:17px;color:var(--muted)}
-  .stats{flex:1 1 420px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .stat{border-radius:22px;padding:22px}
-  .stat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em}
-  .stat span{font-size:15px;color:var(--muted)}
-  .cta{border-radius:34px;padding:56px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
-  .cta p{margin:0;font-size:18px;color:var(--muted);max-width:560px}
-  footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
-  .wa-float{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25d366;
-    display:grid;place-items:center;box-shadow:0 10px 24px rgba(37,211,102,.4);z-index:20}
-  @media (max-width:640px){
-    .links a:not(.btn){display:none}
-    .steps{padding:28px}
-    .checks{grid-template-columns:1fr 1fr 1fr}
-  }
+:root{
+  --sky:#eef4fb;
+  --ink:#10233f;
+  --ink-soft:#44556f;
+  --tunnel:#1f6feb;
+  --tunnel-deep:#1554c0;
+  --signal:#0f9b76;
+  --wait:#c98316;
+  --line:rgba(16,35,63,.12);
+  --glass:rgba(255,255,255,.58);
+  --glass-strong:rgba(255,255,255,.78);
+  --edge:rgba(255,255,255,.9);
+  --radius-l:32px;
+  --radius-m:22px;
+  --radius-s:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 17px/1.6 'Figtree',system-ui,sans-serif;overflow-x:hidden}
+img,svg{display:block}
+a{color:var(--tunnel-deep)}
+:focus-visible{outline:3px solid var(--tunnel);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:'Bricolage Grotesque','Figtree',sans-serif;margin:0;letter-spacing:-.025em;color:var(--ink)}
+h1{font-size:clamp(40px,5.4vw,70px);line-height:.98;font-weight:800}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:800}
+h3{font-size:21px;line-height:1.2;font-weight:700}
+p{margin:0}
+.muted{color:var(--ink-soft)}
+
+/* background light field */
+.field{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.field i{position:absolute;border-radius:50%;filter:blur(90px)}
+.field i:nth-child(1){width:620px;height:620px;left:-180px;top:-220px;background:#b9dcff;opacity:.8}
+.field i:nth-child(2){width:520px;height:520px;right:-160px;top:18%;background:#bff0e0;opacity:.75}
+.field i:nth-child(3){width:560px;height:560px;left:30%;top:62%;background:#dcd3ff;opacity:.55}
+.field::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(16,35,63,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent 70%)}
+
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,35,63,.05),0 24px 60px -20px rgba(31,72,140,.22)}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+section{padding:110px 0 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 24px;border-radius:16px;font:700 16px/1 'Figtree',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--tunnel);color:#fff;box-shadow:0 12px 28px -10px rgba(31,111,235,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-main:hover{background:var(--tunnel-deep);transform:translateY(-2px)}
+.btn-soft{color:var(--ink);background:var(--glass-strong);border:1px solid var(--edge);box-shadow:0 8px 24px -14px rgba(16,35,63,.35)}
+.btn-soft:hover{transform:translateY(-2px)}
+
+/* nav */
+.nav{position:sticky;top:14px;z-index:50;margin-top:14px}
+.nav .glass{border-radius:999px;padding:8px 8px 8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
+.brand-mark{width:32px;height:32px;border-radius:10px;background:var(--tunnel);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a:not(.btn){color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px}
+.nav-links a:not(.btn):hover{color:var(--ink);background:rgba(255,255,255,.7)}
+.nav .btn{min-height:44px;border-radius:999px;padding:10px 18px;font-size:15px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding:72px 0 0}
+.hero-copy{display:flex;flex-direction:column;gap:26px}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink)}
+.badge .dot{width:10px;height:10px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px rgba(15,155,118,.18)}
+.hero-copy .lead{font-size:19px;max-width:30em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:15px;color:var(--ink-soft);font-weight:500}
+.hero-facts span{display:inline-flex;align-items:center;gap:8px}
+
+/* network map */
+.map{border-radius:var(--radius-l);padding:22px 22px 18px;position:relative}
+.map-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 6px 8px}
+.map-head strong{font:700 17px/1.2 'Bricolage Grotesque',sans-serif}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--signal)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.map svg{width:100%;height:auto}
+.link{fill:none;stroke:rgba(16,35,63,.16);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 8}
+.link-on{fill:none;stroke:var(--signal);stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1),stroke .3s}
+.node.is-connecting .link-on{stroke:var(--wait)}
+.node.is-on .link-on,.node.is-connecting .link-on{stroke-dashoffset:0}
+.node-card{fill:#fff;stroke:rgba(16,35,63,.12);stroke-width:1.2}
+.node.is-on .node-card{stroke:var(--signal);stroke-width:2}
+.node.is-connecting .node-card{stroke:var(--wait);stroke-width:2}
+.node-led{fill:#c3ccd8;transition:fill .3s}
+.node.is-connecting .node-led{fill:var(--wait)}
+.node.is-on .node-led{fill:var(--signal)}
+.node text{font:600 12.5px 'Figtree',sans-serif;fill:var(--ink)}
+.node text.sub{font-weight:500;font-size:11px;fill:var(--ink-soft)}
+.packet{fill:var(--tunnel);opacity:0;transition:opacity .4s}
+.node.is-on .packet{opacity:1}
+.hub-ring{fill:none;stroke:var(--tunnel);stroke-width:1.5;opacity:.35;transform-origin:260px 205px;animation:ring 3s ease-out infinite}
+@keyframes ring{from{transform:scale(.7);opacity:.5}to{transform:scale(1.5);opacity:0}}
+.map-status{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;padding:14px 16px;border-radius:var(--radius-s);background:rgba(255,255,255,.75);border:1px solid var(--edge);font-size:15px}
+.map-status b{font-weight:700}
+.count{font:800 22px/1 'Bricolage Grotesque',sans-serif;color:var(--signal);white-space:nowrap}
+
+/* what we do (bento) */
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px}
+.sec-head p{max-width:30em;font-size:18px}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.tile{min-width:0;border-radius:var(--radius-m);padding:28px;display:flex;flex-direction:column;gap:12px}
+.tile p{color:var(--ink-soft)}
+.tile-vpn{grid-column:span 4;grid-row:span 2;gap:18px}
+.tile-sm{grid-column:span 2}
+.tile-wide{grid-column:span 3}
+.ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(31,111,235,.11);color:var(--tunnel)}
+.term{max-width:100%;margin-top:auto;border-radius:18px;background:#0f2038;color:#d7e7ff;font:500 14px/1.8 ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;padding:18px 20px;overflow-x:auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.term .bar{display:flex;gap:7px;margin-bottom:12px}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#2d4466}
+.term .p{color:#7fb3ff}
+.term .ok{color:#6ee7b7}
+.term .line{white-space:nowrap}
+.term .caret{display:inline-block;width:8px;height:16px;background:#d7e7ff;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+
+/* process */
+.steps{border-radius:var(--radius-l);padding:44px;position:relative}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
+.steps ol::before{content:"";position:absolute;left:24px;right:24px;top:24px;height:2px;background:linear-gradient(90deg,var(--tunnel),var(--signal))}
+.steps li{position:relative;display:flex;flex-direction:column;gap:10px}
+.step-n{width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid var(--tunnel);display:grid;place-items:center;font:800 19px/1 'Bricolage Grotesque',sans-serif;color:var(--tunnel);position:relative;z-index:1;margin-bottom:8px}
+.steps li:last-child .step-n{border-color:var(--signal);color:var(--signal)}
+.steps li p{color:var(--ink-soft);font-size:16px}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.plan{border-radius:var(--radius-l);padding:36px;display:flex;flex-direction:column;gap:20px}
+.plan-main{background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(232,242,255,.7))}
+.price{font:800 clamp(38px,4.6vw,54px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
+.price small{font:500 16px 'Figtree',sans-serif;color:var(--ink-soft);letter-spacing:0;margin-left:6px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks svg{flex:none;margin-top:3px;color:var(--signal)}
+.plan .btn{align-self:flex-start}
+.prep{display:grid;gap:14px}
+.prep div{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:var(--radius-s);background:rgba(255,255,255,.7);border:1px solid var(--edge)}
+.prep b{display:block}
+.prep span{color:var(--ink-soft);font-size:15px}
+
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.book-copy{display:flex;flex-direction:column;gap:18px;position:sticky;top:110px}
+.contact-list{display:grid;gap:12px;margin-top:8px}
+.contact-list a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--radius-s);text-decoration:none;color:var(--ink);font-weight:600}
+.contact-list a:hover{background:rgba(255,255,255,.9)}
+.contact-list small{display:block;font-weight:500;color:var(--ink-soft);font-size:14px}
+form{border-radius:var(--radius-l);padding:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+label{font-weight:600;font-size:15px}
+input,textarea{font:500 16px/1.4 'Figtree',sans-serif;color:var(--ink);background:rgba(255,255,255,.85);border:1.5px solid rgba(16,35,63,.14);border-radius:14px;padding:13px 14px;min-height:50px;width:100%;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--tunnel);box-shadow:0 0 0 4px rgba(31,111,235,.15)}
+.hint{font-size:14px;color:var(--ink-soft)}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.err{color:#b42318;font-size:14px;font-weight:600;min-height:1em}
+
+/* faq */
+.faq{display:grid;gap:12px;max-width:860px}
+details{border-radius:var(--radius-m);padding:0 24px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font:700 19px/1.3 'Bricolage Grotesque',sans-serif}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(31,111,235,.1);color:var(--tunnel);display:grid;place-items:center;transition:transform .25s}
+details[open] summary .pm{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--ink-soft);max-width:44em}
+
+/* closing */
+.closing{margin-top:110px;border-radius:var(--radius-l);padding:64px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;background:linear-gradient(135deg,rgba(31,111,235,.92),rgba(15,155,118,.88));border:1px solid rgba(255,255,255,.5);box-shadow:0 30px 70px -25px rgba(31,111,235,.55);color:#fff}
+.closing h2{color:#fff;max-width:16em}
+.closing p{font-size:18px;max-width:32em;color:rgba(255,255,255,.92)}
+.closing .btn-main{background:#fff;color:var(--tunnel-deep);box-shadow:0 12px 30px -10px rgba(0,0,0,.35)}
+.closing .btn-main:hover{background:#f2f7ff}
+.closing .btn-soft{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)}
+
+footer{padding:40px 0 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-soft)}
+
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.65);transition:transform .2s}
+.wa-float:hover{transform:scale(1.07)}
+
+@media (max-width:980px){
+  .hero,.book,.price-grid{grid-template-columns:1fr}
+  .book-copy{position:static}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile-vpn,.tile-wide{grid-column:1/-1}
+  .tile-sm{grid-column:span 1}
+  .steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps ol::before{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding-top:80px}
+  .nav-links a:not(.btn){display:none}
+  .hero{padding-top:40px}
+  .bento,.steps ol{grid-template-columns:1fr}
+  .tile-sm{grid-column:1/-1}
+  .steps,.plan,form{padding:24px}
+  form{grid-template-columns:1fr}
+  .closing{padding:48px 22px}
+  .map{padding:16px 14px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<div class="wrap">
-  <nav class="glass">
-    <a href="#top" class="logo">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+<div class="nav wrap">
+  <nav class="glass" aria-label="Menu utama">
+    <a href="#top" class="brand">
+      <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       Wiracom
     </a>
-    <div class="links">
+    <div class="nav-links">
       <a href="#layanan">Layanan</a>
-      <a href="#alur">Alur Kerja</a>
-      <a href="#pengalaman">Pengalaman</a>
-      <a href="https://wa.me/6282337354131" class="btn btn-primary" target="_blank" rel="noopener">Hubungi via WhatsApp</a>
+      <a href="#alur">Alur kerja</a>
+      <a href="#harga">Harga</a>
+      <a href="#tanya">Tanya jawab</a>
+      <a href="#pesan" class="btn btn-main">Pesan pemasangan</a>
     </div>
   </nav>
+</div>
 
-  <header id="top">
-    <div class="hero-text">
-      <div class="pill glass">Mitra teknis dapur SPPG · Program MBG</div>
-      <h1>Pemasangan Server <span>VPN Ubuntu</span> ke Pusat BGN, beres dalam satu kunjungan.</h1>
-      <p class="lead">Wiracom membantu dapur SPPG menyambungkan PC Ubuntu dan CCTV ke jaringan pusat Badan Gizi Nasional — mulai dari instalasi Ubuntu, setup VPN, sampai agen terpasang dan status di dashboard hijau.</p>
-      <div class="row">
-        <a href="https://wa.me/6282337354131?text=Halo%20Wiracom%2C%20saya%20ingin%20pesan%20pemasangan%20VPN%20untuk%20SPPG" class="btn btn-primary" target="_blank" rel="noopener">Pesan Pemasangan</a>
-        <a href="#layanan" class="btn btn-ghost glass">Lihat Layanan</a>
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-copy">
+      <span class="badge glass"><span class="dot" aria-hidden="true"></span>Teknisi VPN untuk dapur SPPG program MBG</span>
+      <h1>Dapur SPPG Anda tersambung ke pusat BGN, hari itu juga.</h1>
+      <p class="lead muted">Kami datang ke dapur, menyiapkan PC Ubuntu, memasang VPN dan agen sampai dashboard pusat menyatakan terinstall. Anda tinggal terima beres, lengkap dengan Berita Acara.</p>
+      <div class="hero-actions">
+        <a href="#pesan" class="btn btn-main">Pesan pemasangan</a>
+        <a href="https://wa.me/6282337354131" class="btn btn-soft" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#25d366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg>
+          Tanya dulu
+        </a>
+      </div>
+      <div class="hero-facts">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f9b76" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PC rakitan juga bisa</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f9b76" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sesuai panduan BGN</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f9b76" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ada Berita Acara</span>
       </div>
     </div>
-    <div class="term-card glass">
-      <div class="term-head"><span>Status pemasangan</span><span>SPPG · PC Wira-8</span></div>
-      <div class="term">
-        $ sudo apt update &amp;&amp; sudo apt upgrade -y<br>
-        $ ./setup-linux.sh --vpn<br>
-        <span class="ok">✓ VPN terhubung ke pusat BGN</span><br>
-        $ ./install-agent.sh<br>
-        <span class="ok">✓ Agen berhasil terinstall</span>
+
+    <!-- Signature: live connection map -->
+    <div class="map glass" role="img" aria-label="Ilustrasi dapur-dapur SPPG yang tersambung satu per satu ke server pusat BGN">
+      <div class="map-head">
+        <strong>Jaringan dapur ke pusat</strong>
+        <span class="live">Live</span>
       </div>
-      <div class="checks">
-        <div class="check">Ubuntu ✓</div>
-        <div class="check">VPN ✓</div>
-        <div class="check">Agen ✓</div>
+      <svg viewBox="0 0 520 410" aria-hidden="true">
+        <defs>
+          <linearGradient id="hubg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b86ff"/><stop offset="1" stop-color="#1554c0"/></linearGradient>
+        </defs>
+        <g id="nodes"></g>
+        <!-- hub -->
+        <circle class="hub-ring" cx="260" cy="205" r="62"/>
+        <circle cx="260" cy="205" r="54" fill="url(#hubg)"/>
+        <circle cx="260" cy="205" r="54" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+        <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(246 172)">
+          <rect x="0" y="0" width="28" height="9" rx="2.5"/><rect x="0" y="12" width="28" height="9" rx="2.5"/>
+          <path d="M5 4.5h.01M5 16.5h.01"/>
+        </g>
+        <text x="260" y="214" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#fff">Pusat BGN</text>
+        <text x="260" y="231" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="500" font-size="11" fill="rgba(255,255,255,.85)">server VPN</text>
+      </svg>
+      <div class="map-status" aria-live="polite">
+        <span id="status-text">Menyiapkan koneksi…</span>
+        <span class="count"><span id="count">0</span>/6</span>
       </div>
     </div>
   </header>
 
+  <!-- LAYANAN -->
   <section id="layanan">
     <div class="sec-head">
-      <div class="eyebrow">Layanan</div>
-      <h2>Semua bagian Linux kami yang urus.</h2>
+      <h2>Semua urusan Linux,<br>kami yang pegang.</h2>
+      <p class="muted">Dapur fokus memasak. Bagian teknis yang bikin pusing, dari terminal sampai dashboard, kami selesaikan di lokasi.</p>
     </div>
-    <div class="grid">
-      <div class="card glass">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+    <div class="bento">
+      <article class="tile tile-vpn glass">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Setup VPN ke pusat BGN</h3>
+        <p>Perintah setup dari panduan BGN kami jalankan di terminal Ubuntu, lalu kami cek sampai status di dashboard pusat berubah menjadi terinstall. Jalurnya terenkripsi, jadi data dapur aman saat dikirim.</p>
+        <div class="term" aria-label="Contoh proses di terminal">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="line"><span class="p">wira@Wira-8:~$</span> sudo apt update &amp;&amp; sudo apt upgrade -y</div>
+          <div class="line"><span class="p">wira@Wira-8:~$</span> ./setup-linux.sh</div>
+          <div class="line ok">✓ VPN terhubung ke pusat BGN</div>
+          <div class="line"><span class="p">wira@Wira-8:~$</span> ./install-agent.sh</div>
+          <div class="line ok">✓ Agen berhasil terinstall</div>
+          <div class="line"><span class="p">wira@Wira-8:~$</span> <span class="caret" aria-hidden="true"></span></div>
+        </div>
+      </article>
+      <article class="tile tile-sm glass">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
         <h3>Instalasi Ubuntu</h3>
-        <p>Instal dan update Ubuntu di PC dapur, termasuk PC rakitan tanpa serial number.</p>
-      </div>
-      <div class="card glass">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Setup VPN ke Pusat BGN</h3>
-        <p>Menjalankan setup VPN sesuai panduan BGN sampai status di dashboard “Terinstall”.</p>
-      </div>
-      <div class="card glass">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
-        <h3>Instalasi Agen</h3>
-        <p>Memasang agen monitoring dari dashboard dan memastikan agen terhubung dengan benar.</p>
-      </div>
-      <div class="card glass">
-        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h13l5-3v14l-5-3H3z"/><circle cx="9" cy="12" r="2"/></svg></div>
+        <p>PC belum ada sistemnya? Kami instal dan update Ubuntu dulu, termasuk di PC rakitan.</p>
+      </article>
+      <article class="tile tile-sm glass">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
+        <h3>Instalasi agen</h3>
+        <p>Agen monitoring dari dashboard dipasang dan diverifikasi sampai berhasil.</p>
+      </article>
+      <article class="tile tile-wide glass">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h13l5-3v14l-5-3H3z"/><circle cx="9" cy="12" r="2"/></svg></div>
         <h3>Siap untuk CCTV</h3>
-        <p>PC siap disambungkan ke NVR/DVR, channel kamera, dan label ruangan dapur.</p>
+        <p>Setelah VPN dan agen beres, PC siap disambungkan ke NVR/DVR, channel kamera, dan label ruangan dapur.</p>
+      </article>
+      <article class="tile tile-wide glass">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>Berita Acara Serah Terima</h3>
+        <p>Setiap PC diberi nama yang jelas (Wira-8, Wira-9, dan seterusnya) dan tercatat di Berita Acara, jadi tidak ada lagi bingung PC milik dapur yang mana.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ALUR -->
+  <section id="alur">
+    <div class="sec-head">
+      <h2>Empat langkah,<br>dari chat sampai tanda tangan.</h2>
+      <p class="muted">Jadwal jelas sejak awal, dan Anda tahu persis apa yang terjadi di setiap tahap.</p>
+    </div>
+    <div class="steps glass">
+      <ol>
+        <li><span class="step-n">1</span><h3>Booking jadwal</h3><p>Isi formulir di bawah atau chat WhatsApp: nama SPPG, alamat, dan kontak K SPPG.</p></li>
+        <li><span class="step-n">2</span><h3>Kami datang</h3><p>Teknisi datang ke dapur, cek PC dan internet, lalu instal Ubuntu bila perlu.</p></li>
+        <li><span class="step-n">3</span><h3>VPN dan agen</h3><p>Setup VPN ke pusat BGN dan instalasi agen sampai status di dashboard hijau.</p></li>
+        <li><span class="step-n">4</span><h3>Serah terima</h3><p>Berita Acara ditandatangani, nama PC dicatat, dapur siap untuk tahap CCTV.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- HARGA -->
+  <section id="harga">
+    <div class="sec-head">
+      <h2>Satu harga per dapur,<br>tanpa biaya tersembunyi.</h2>
+      <p class="muted">Pasang di beberapa dapur sekaligus? Hubungi kami untuk harga paket.</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan plan-main glass">
+        <h3>Pemasangan VPN per dapur SPPG</h3>
+        <div class="price">[HARGA]<small>per dapur</small></div>
+        <ul class="checks">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Instalasi atau update Ubuntu di PC dapur</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Setup VPN ke pusat BGN sampai terinstall</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Instalasi dan verifikasi agen monitoring</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Penamaan PC dan Berita Acara Serah Terima</li>
+        </ul>
+        <a href="#pesan" class="btn btn-main">Pesan untuk dapur saya</a>
+      </div>
+      <div class="plan glass">
+        <h3>Yang perlu disiapkan dapur</h3>
+        <div class="prep">
+          <div><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><p><b>Satu PC untuk server</b><span>Mini PC atau PC rakitan, keduanya bisa.</span></p></div>
+          <div><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0M12 19.5h.01"/></svg></span><p><b>Internet yang stabil</b><span>Dibutuhkan saat setup VPN dan agen.</span></p></div>
+          <div><span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg></span><p><b>Penanggung jawab di lokasi</b><span>K SPPG atau staf yang bisa mendampingi.</span></p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="alur" class="steps glass">
+  <!-- PESAN -->
+  <section id="pesan" class="book">
+    <div class="book-copy">
+      <h2>Pesan jadwal pemasangan.</h2>
+      <p class="muted" style="font-size:18px">Isi data dapur, lalu tekan kirim. WhatsApp akan terbuka dengan pesan yang sudah tersusun rapi, tinggal Anda kirim.</p>
+      <div class="contact-list">
+        <a href="https://wa.me/6282337354131" class="glass" target="_blank" rel="noopener">
+          <span class="ico" style="background:rgba(37,211,102,.14);color:#159947" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg></span>
+          <span>0823-3735-4131<small>WhatsApp</small></span>
+        </a>
+        <a href="mailto:wiranet.bjb@gmail.com" class="glass">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <span>wiranet.bjb@gmail.com<small>Email</small></span>
+        </a>
+      </div>
+    </div>
+
+    <form id="book-form" class="glass" novalidate>
+      <div class="f full">
+        <label for="sppg">Nama SPPG</label>
+        <input id="sppg" name="sppg" required placeholder="Contoh: SPPG Banjarbaru Utara">
+      </div>
+      <div class="f">
+        <label for="ksppg">Nama K SPPG</label>
+        <input id="ksppg" name="ksppg" required autocomplete="name">
+      </div>
+      <div class="f">
+        <label for="hp">Nomor HP K SPPG</label>
+        <input id="hp" name="hp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08…">
+      </div>
+      <div class="f full">
+        <label for="alamat">Alamat dapur</label>
+        <input id="alamat" name="alamat" required autocomplete="street-address">
+      </div>
+      <div class="f">
+        <label for="tanggal">Tanggal yang diinginkan</label>
+        <input id="tanggal" name="tanggal" type="date">
+      </div>
+      <div class="f">
+        <label for="jumlah">Jumlah dapur</label>
+        <input id="jumlah" name="jumlah" type="number" min="1" value="1" inputmode="numeric">
+      </div>
+      <div class="f full">
+        <label for="catatan">Catatan <span class="hint">(opsional)</span></label>
+        <textarea id="catatan" name="catatan" placeholder="Misalnya: PC sudah ada Ubuntu, atau internet masih dipasang"></textarea>
+      </div>
+      <div class="form-foot">
+        <span class="err" id="form-err" role="alert"></span>
+        <button type="submit" class="btn btn-main">Kirim lewat WhatsApp</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- FAQ -->
+  <section id="tanya">
     <div class="sec-head">
-      <div class="eyebrow">Alur Kerja</div>
-      <h2>Dari booking sampai Berita Acara.</h2>
+      <h2>Yang sering ditanyakan.</h2>
     </div>
-    <div class="grid">
-      <div class="step"><div class="step-num">01</div><h3>Booking jadwal</h3><p>Hubungi via WhatsApp, kirim nama SPPG, alamat, dan kontak K SPPG.</p></div>
-      <div class="step"><div class="step-num">02</div><h3>Datang ke dapur</h3><p>Teknisi datang, cek PC, lalu instal Ubuntu bila belum ada.</p></div>
-      <div class="step"><div class="step-num">03</div><h3>VPN &amp; agen</h3><p>Setup VPN ke pusat BGN dan instalasi agen sampai terverifikasi.</p></div>
-      <div class="step"><div class="step-num">04</div><h3>Serah terima</h3><p>Berita Acara Serah Terima dengan nama PC (Wira-8, Wira-9, dst).</p></div>
+    <div class="faq">
+      <details class="glass" open>
+        <summary>Berapa lama pemasangan di satu dapur?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>Umumnya selesai dalam satu kunjungan, selama internet di dapur stabil dan PC sudah tersedia. Kalau Ubuntu perlu diinstal dulu, waktunya sedikit lebih lama.</p>
+      </details>
+      <details class="glass">
+        <summary>PC dapur kami PC rakitan, apakah bisa?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>Bisa. Kebanyakan dapur yang kami tangani memakai PC rakitan. Karena PC rakitan tidak punya serial number, setiap PC kami beri nama (Wira-8, Wira-9, dan seterusnya) dan dicatat di Berita Acara.</p>
+      </details>
+      <details class="glass">
+        <summary>Apakah termasuk pemasangan kamera CCTV?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>Layanan kami fokus di bagian Linux: Ubuntu, VPN ke pusat BGN, dan agen. Setelah itu PC sudah siap disambungkan ke NVR/DVR dan kamera. Tanyakan lewat WhatsApp kalau dapur Anda butuh bantuan untuk tahap berikutnya.</p>
+      </details>
+      <details class="glass">
+        <summary>Wilayah mana saja yang dilayani?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>[WILAYAH LAYANAN]. Untuk lokasi di luar area ini, chat kami dulu untuk cek jadwal dan biaya perjalanan.</p>
+      </details>
+      <details class="glass">
+        <summary>Apakah Wiracom bagian dari BGN?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>Bukan. Wiracom adalah penyedia jasa teknis independen yang memasang VPN sesuai panduan dari pusat BGN. Situs ini bukan situs resmi Badan Gizi Nasional.</p>
+      </details>
     </div>
   </section>
 
-  <section id="pengalaman" class="exp">
-    <div class="exp-text">
-      <div class="eyebrow">Pengalaman</div>
-      <h2>Dipercaya memasang VPN di banyak dapur MBG.</h2>
-      <p>Tim Wiracom rutin dipanggil untuk memasang VPN ke pusat BGN di dapur-dapur SPPG. Setiap pemasangan tercatat rapi: nama SPPG, PC, dan status pengerjaan.</p>
+  <!-- CLOSING -->
+  <div class="closing">
+    <h2>Dapur Anda belum tersambung ke pusat BGN?</h2>
+    <p>Kirim pesan sekarang. Kami atur jadwal secepatnya dan datang langsung ke lokasi.</p>
+    <div class="hero-actions" style="justify-content:center">
+      <a href="#pesan" class="btn btn-main">Pesan pemasangan</a>
+      <a href="https://wa.me/6282337354131" class="btn btn-soft" target="_blank" rel="noopener">Chat WhatsApp</a>
     </div>
-    <div class="stats">
-      <!-- GANTI teks dalam kurung siku dengan data asli -->
-      <div class="stat glass"><b>[JUMLAH]</b><span>Dapur SPPG terpasang</span></div>
-      <div class="stat glass"><b>[WILAYAH]</b><span>Area layanan</span></div>
-      <div class="stat glass"><b>1 hari</b><span>Target pengerjaan per dapur</span></div>
-      <div class="stat glass"><b>[HARGA]</b><span>Mulai dari, per SPPG</span></div>
-    </div>
-  </section>
-
-  <section id="kontak" class="cta glass">
-    <h2>Dapur Anda belum terhubung ke pusat BGN?</h2>
-    <p>Kirim pesan sekarang, kami atur jadwal pemasangan secepatnya.</p>
-    <div class="row" style="justify-content:center">
-      <a href="https://wa.me/6282337354131" class="btn btn-primary" target="_blank" rel="noopener">WhatsApp 0823-3735-4131</a>
-      <a href="mailto:wiranet.bjb@gmail.com" class="btn btn-ghost glass">wiranet.bjb@gmail.com</a>
-    </div>
-  </section>
+  </div>
 
   <footer>
-    <span>© 2026 Wiracom · Jasa pemasangan server VPN Ubuntu</span>
-    <span>Bukan situs resmi Badan Gizi Nasional</span>
+    <span>© 2026 Wiracom. Jasa pemasangan server VPN Ubuntu.</span>
+    <span>Bukan situs resmi Badan Gizi Nasional.</span>
   </footer>
-</div>
+</main>
 
 <a href="https://wa.me/6282337354131" class="wa-float" target="_blank" rel="noopener" aria-label="Chat WhatsApp Wiracom">
   <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg>
 </a>
+
+<script>
+(function(){
+  var WA = '6282337354131';
+
+  /* ---------- Live connection map ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  var hub = {x:260, y:205};
+  var kitchens = [
+    {name:'Wira-3', x:92,  y:62},
+    {name:'Wira-4', x:428, y:62},
+    {name:'Wira-5', x:58,  y:205},
+    {name:'Wira-6', x:462, y:205},
+    {name:'Wira-7', x:92,  y:348},
+    {name:'Wira-8', x:428, y:348}
+  ];
+  var g = document.getElementById('nodes');
+  var nodes = kitchens.map(function(k){
+    var grp = document.createElementNS(NS,'g'); grp.setAttribute('class','node');
+    var midX = (k.x + hub.x)/2, d = 'M'+k.x+' '+k.y+' Q'+midX+' '+(k.y + (hub.y-k.y)*0.15)+' '+hub.x+' '+hub.y;
+    var base = document.createElementNS(NS,'path'); base.setAttribute('d',d); base.setAttribute('class','link');
+    var on = document.createElementNS(NS,'path'); on.setAttribute('d',d); on.setAttribute('class','link-on');
+    grp.appendChild(base); grp.appendChild(on);
+    g.appendChild(grp);
+    var len = on.getTotalLength(); on.style.setProperty('--len', len);
+    var pk = document.createElementNS(NS,'circle'); pk.setAttribute('r','4'); pk.setAttribute('class','packet');
+    var am = document.createElementNS(NS,'animateMotion');
+    am.setAttribute('dur', (1.6 + Math.random()*0.8).toFixed(2)+'s'); am.setAttribute('repeatCount','indefinite'); am.setAttribute('path', d);
+    pk.appendChild(am); grp.appendChild(pk);
+    var w = 92, h = 46;
+    var card = document.createElementNS(NS,'rect');
+    card.setAttribute('x', k.x - w/2); card.setAttribute('y', k.y - h/2); card.setAttribute('width', w); card.setAttribute('height', h); card.setAttribute('rx', 12); card.setAttribute('class','node-card');
+    var led = document.createElementNS(NS,'circle'); led.setAttribute('cx', k.x - w/2 + 14); led.setAttribute('cy', k.y - 6); led.setAttribute('r', 4.5); led.setAttribute('class','node-led');
+    var t1 = document.createElementNS(NS,'text'); t1.setAttribute('x', k.x - w/2 + 24); t1.setAttribute('y', k.y - 2); t1.textContent = k.name;
+    var t2 = document.createElementNS(NS,'text'); t2.setAttribute('x', k.x - w/2 + 24); t2.setAttribute('y', k.y + 13); t2.setAttribute('class','sub'); t2.textContent = 'Dapur SPPG';
+    grp.appendChild(card); grp.appendChild(led); grp.appendChild(t1); grp.appendChild(t2);
+    return {el:grp, name:k.name};
+  });
+
+  var statusEl = document.getElementById('status-text'), countEl = document.getElementById('count');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var order = [5,0,3,2,1,4];
+
+  function setAll(state){ nodes.forEach(function(n){ n.el.classList.remove('is-on','is-connecting'); if(state) n.el.classList.add(state); }); }
+
+  if (reduce) {
+    setAll('is-on'); countEl.textContent = '6';
+    statusEl.innerHTML = '<b>Semua dapur</b> tersambung ke pusat BGN';
+  } else {
+    var i = 0, done = 0;
+    function step(){
+      if (i >= order.length){
+        statusEl.innerHTML = '<b>Semua dapur</b> tersambung ke pusat BGN';
+        setTimeout(function(){ setAll(null); i = 0; done = 0; countEl.textContent = '0'; statusEl.textContent = 'Menyiapkan koneksi…'; setTimeout(step, 900); }, 3200);
+        return;
+      }
+      var n = nodes[order[i]];
+      n.el.classList.add('is-connecting');
+      statusEl.innerHTML = 'Menyambungkan <b>'+n.name+'</b> ke pusat BGN…';
+      setTimeout(function(){
+        n.el.classList.remove('is-connecting'); n.el.classList.add('is-on');
+        done++; countEl.textContent = done;
+        statusEl.innerHTML = '<b>'+n.name+'</b> tersambung, agen aktif';
+        i++; setTimeout(step, 1300);
+      }, 1400);
+    }
+    setTimeout(step, 700);
+  }
+
+  /* ---------- Booking form to WhatsApp ---------- */
+  var form = document.getElementById('book-form'), err = document.getElementById('form-err');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = function(id){ return document.getElementById(id).value.trim(); };
+    var missing = [];
+    if(!v('sppg')) missing.push('nama SPPG');
+    if(!v('ksppg')) missing.push('nama K SPPG');
+    if(!v('alamat')) missing.push('alamat dapur');
+    if(missing.length){
+      err.textContent = 'Lengkapi dulu: ' + missing.join(', ') + '.';
+      var first = !v('sppg') ? 'sppg' : (!v('ksppg') ? 'ksppg' : 'alamat');
+      document.getElementById(first).focus();
+      return;
+    }
+    err.textContent = '';
+    var tgl = v('tanggal');
+    if (tgl){ var d = new Date(tgl+'T00:00:00'); tgl = d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }
+    var lines = [
+      'Halo Wiracom, saya ingin pesan pemasangan VPN ke pusat BGN.',
+      '',
+      'Nama SPPG: ' + v('sppg'),
+      'K SPPG: ' + v('ksppg') + (v('hp') ? ' (' + v('hp') + ')' : ''),
+      'Alamat: ' + v('alamat'),
+      'Jumlah dapur: ' + (v('jumlah') || '1'),
+      'Tanggal diinginkan: ' + (tgl || 'secepatnya')
+    ];
+    if (v('catatan')) lines.push('Catatan: ' + v('catatan'));
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  });
+})();
+</script>
 </body>
 </html>
