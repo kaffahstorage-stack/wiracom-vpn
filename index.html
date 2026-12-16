@@ -127,6 +127,18 @@ section{padding:110px 0 0}
 .node.is-off text{fill:var(--ink-soft)}
 .node.is-off .node-card{fill:rgba(255,255,255,.75);stroke-dasharray:4 4}
 .legend[hidden]{display:none}
+.dot-ring{fill:#fff;stroke:rgba(16,35,63,.14);stroke-width:1.5}
+.node.is-on .dot-ring{stroke:var(--signal);stroke-width:2.5}
+.node.is-connecting .dot-ring,.node.is-work .dot-ring{stroke:var(--wait);stroke-width:2.5}
+.node.is-off .dot-ring{stroke-dasharray:3 3}
+.sppg-list{list-style:none;margin:4px 0 10px;padding:4px 6px;display:flex;flex-wrap:wrap;gap:6px;max-height:118px;overflow-y:auto;mask-image:linear-gradient(#000 80%,transparent)}
+.sppg-list[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#fff;border:1px solid rgba(16,35,63,.12);color:var(--ink-soft)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:#c3ccd8}
+.chip-done{color:var(--ink);border-color:rgba(15,155,118,.45)}
+.chip-done::before{background:var(--signal)}
+.chip-work{color:var(--ink);border-color:rgba(201,131,22,.5)}
+.chip-work::before{background:var(--wait)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 6px 4px;font-size:13px;color:var(--ink-soft);font-weight:600}
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .legend .lg-on::before,.legend .lg-off::before{content:"";width:9px;height:9px;border-radius:50%}
@@ -372,7 +384,7 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
     <!-- Signature: live connection map -->
     <div class="map glass" id="map" role="img" aria-label="Dapur SPPG yang tersambung ke server pusat BGN">
       <div class="map-head">
-        <strong id="map-title">Jaringan dapur ke pusat</strong>
+        <strong id="map-title">Dapur SPPG ke pusat BGN</strong>
         <span class="live" id="map-live" hidden>Live</span>
       </div>
       <svg viewBox="0 0 520 410" aria-hidden="true">
@@ -391,9 +403,10 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
         <text x="260" y="214" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#fff">Pusat BGN</text>
         <text x="260" y="231" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="500" font-size="11" fill="rgba(255,255,255,.85)">server VPN</text>
       </svg>
+      <ul class="sppg-list" id="sppg-list" aria-label="Daftar dapur SPPG" hidden></ul>
       <div class="legend" id="map-legend" aria-hidden="true" hidden><span class="lg-on">Tersambung</span><span class="lg-work">Sedang dipasang</span><span class="lg-off">Belum dipasang</span><span class="lg-note">Diperbarui otomatis</span></div>
       <div class="map-status" aria-live="polite">
-        <span id="status-text">Menyiapkan koneksi…</span>
+        <span id="status-text">Memuat data dapur…</span>
         <span class="count"><span id="count">0</span>/<span id="total">0</span></span>
       </div>
     </div>
@@ -796,109 +809,111 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
 (function(){
   var WA = '6282337354131';
 
-  /* ---------- Live connection map: data asli dari publik/statistik ---------- */
+  /* ---------- Live connection map: dapur SPPG asli dari publik/statistik ---------- */
   var NS = 'http://www.w3.org/2000/svg';
   var hub = {x:260, y:205};
   var g = document.getElementById('nodes');
   var statusEl = document.getElementById('status-text'), countEl = document.getElementById('count'), totalEl = document.getElementById('total');
   var titleEl = document.getElementById('map-title'), liveEl = document.getElementById('map-live'), mapEl = document.getElementById('map');
+  var listEl = document.getElementById('sppg-list');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var STAT_URL = 'https://firestore.googleapis.com/v1/projects/bgn-data/databases/(default)/documents/publik/statistik?key=AIzaSyAvmrl-t-bCKYYn2cKhieObZStXZ-Me7QY';
   var timers = [], lastKey = '';
-  // PC lama yang tidak tercatat di Data SPPG, semuanya sudah selesai terpasang (ditambahkan manual)
-  var MANUAL = ['WIRA-1','WIRA-2','WIRA-3','WIRA-4','WIRA-5','WIRA-6'].map(function(n){ return {nama:n, on:true, st:'done'}; });
-  var svgEl = document.querySelector('#map svg');
-  function merge(list){
-    var seen = {}, out = [];
-    MANUAL.concat(list).forEach(function(p){ var k = p.nama.trim().toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(p); } });
-    return out.sort(function(a, b){ return a.nama.localeCompare(b.nama, 'id', {numeric:true, sensitivity:'base'}); });
-  }
+  var ORDER = {done:0, work:1, wait:2, free:2};
 
   function el(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
   function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function title(t){ return t.toLowerCase().replace(/(^|[\s\-\/(])([a-z])/g, function(m, a, b){ return a + b.toUpperCase(); }); }
+  // "SPPG KOTA BANJARBARU LANDASAN ULIN GUNTUNG PAYUNG" -> "Guntung Payung" untuk label pendek
+  function short(n){
+    var t = n.replace(/\s+/g, ' ').trim().replace(/^sppg\s+/i, '').replace(/^(kota|kabupaten|kab\.?)\s+/i, '')
+             .replace(/^(banjarbaru|banjarmasin|banjar|tanah laut|hulu sungai (selatan|tengah|utara)|martapura|pelaihari)\s+/i, '')
+             .replace(/^(utara|selatan|timur|barat|tengah)\s+(?=\S)/i, '');
+    if (!t) t = n;
+    var w = t.split(' ');
+    if (t.length > 18 && w.length > 2) t = w.slice(-2).join(' ');
+    return title(t);
+  }
 
   function render(list){
     timers.forEach(clearTimeout); timers = [];
     while (g.firstChild) g.removeChild(g.firstChild);
-    var N = list.length, compact = N > 8, w = compact ? 74 : 92, h = compact ? 30 : 46;
-    var big = N > 18, RX = big ? 236 : 200, RY = big ? 196 : 166, IN = big ? 0.67 : 0.7;
-    svgEl.setAttribute('viewBox', big ? '-40 -26 600 462' : '0 0 520 410');
-    var linkLayer = el('g', {}, g), cardLayer = el('g', {}, g);
+    var N = list.length, two = N > 14, RX = 205, RY = 165, IN = 0.68;
+    var linkLayer = el('g', {}, g), dotLayer = el('g', {}, g);
     return list.map(function(p, i){
       var a = -Math.PI/2 + i * 2 * Math.PI / N;
-      var r = (N > 12 && i % 2) ? IN : 1;
+      var r = (two && i % 2) ? IN : 1;
       var x = Math.round(hub.x + Math.cos(a) * RX * r), y = Math.round(hub.y + Math.sin(a) * RY * r);
-      var lg = el('g', {'class':'node'}, linkLayer), cg = el('g', {'class':'node'}, cardLayer);
-      var grp = lg;
+      var lg = el('g', {'class':'node'}, linkLayer), dg = el('g', {'class':'node'}, dotLayer);
       var d = 'M'+x+' '+y+' Q'+((x+hub.x)/2)+' '+(y+(hub.y-y)*0.15)+' '+hub.x+' '+hub.y;
-      el('path', {d:d, 'class':'link'}, grp);
-      var on = el('path', {d:d, 'class':'link-on'}, grp);
+      el('path', {d:d, 'class':'link'}, lg);
+      var on = el('path', {d:d, 'class':'link-on'}, lg);
       on.style.setProperty('--len', on.getTotalLength());
-      var pk = el('circle', {r:'4', 'class':'packet'}, grp);
+      var pk = el('circle', {r:'3.5', 'class':'packet'}, lg);
       el('animateMotion', {dur:(1.6 + Math.random()*0.9).toFixed(2)+'s', repeatCount:'indefinite', path:d}, pk);
-      grp = cg;
-      el('rect', {x:x-w/2, y:y-h/2, width:w, height:h, rx: compact ? 10 : 12, 'class':'node-card'}, grp);
-      el('circle', {cx:x-w/2+12, cy: compact ? y : y-6, r:4.5, 'class':'node-led'}, grp);
-      var t1 = el('text', {x:x-w/2+22, y: compact ? y+4 : y-2}, grp); t1.textContent = p.nama;
-      if (!compact) { var t2 = el('text', {x:x-w/2+22, y:y+13, 'class':'sub'}, grp); t2.textContent = p.on ? 'Tersambung' : p.st === 'work' ? 'Sedang dipasang' : 'Belum dipasang'; }
-      var both = {classList:{add:function(c){ lg.classList.add(c); cg.classList.add(c); }, remove:function(c){ lg.classList.remove(c); cg.classList.remove(c); }}};
-      return {el:both, name:p.nama, on:p.on, st:p.st};
+      el('circle', {cx:x, cy:y, r:11, 'class':'dot-ring'}, dg);
+      el('circle', {cx:x, cy:y, r:6.5, 'class':'node-led'}, dg);
+      var tt = el('title', {}, dg); tt.textContent = p.nama;
+      var both = {classList:{add:function(c){ lg.classList.add(c); dg.classList.add(c); }, remove:function(c){ lg.classList.remove(c); dg.classList.remove(c); }}};
+      return {el:both, name:p.short, on:p.on, st:p.st};
     });
+  }
+
+  function renderList(list){
+    listEl.innerHTML = list.map(function(p){
+      return '<li class="chip chip-' + p.st + '" title="' + esc(p.nama) + '">' + esc(p.short) + '</li>';
+    }).join('');
+    listEl.hidden = !list.length;
   }
 
   function summary(n, total, working){
     countEl.textContent = n; totalEl.textContent = total;
-    statusEl.innerHTML = '<b>' + n + ' dari ' + total + ' PC</b> sudah tersambung ke pusat BGN' + (working ? ', ' + working + ' sedang dipasang' : '');
+    statusEl.innerHTML = '<b>' + n + ' dari ' + total + ' dapur</b> sudah tersambung ke pusat BGN' + (working ? ', ' + working + ' sedang dipasang' : '');
   }
 
   function showLive(list, animate){
     var nodes = render(list), total = list.length;
+    renderList(list);
     var onNodes = nodes.filter(function(n){ return n.on; });
-    nodes.forEach(function(n){ if (n.st === 'work') n.el.classList.add('is-work'); else if (!n.on) n.el.classList.add('is-off'); });
     var working = nodes.filter(function(n){ return n.st === 'work'; }).length;
-    titleEl.textContent = 'PC Wiracom ke pusat BGN';
+    nodes.forEach(function(n){ if (n.st === 'work') n.el.classList.add('is-work'); else if (!n.on) n.el.classList.add('is-off'); });
+    titleEl.textContent = 'Dapur SPPG ke pusat BGN';
     liveEl.hidden = false;
     document.getElementById('map-legend').hidden = false;
-    mapEl.setAttribute('aria-label', onNodes.length + ' dari ' + total + ' PC Wiracom sudah tersambung ke server pusat BGN');
+    mapEl.setAttribute('aria-label', onNodes.length + ' dari ' + total + ' dapur SPPG sudah tersambung ke server pusat BGN');
     if (!animate || reduce) { onNodes.forEach(function(n){ n.el.classList.add('is-on'); }); summary(onNodes.length, total, working); return; }
     countEl.textContent = '0'; totalEl.textContent = total;
-    var done = 0;
+    var done = 0, step = Math.max(180, Math.min(450, 5000 / Math.max(1, onNodes.length)));
     onNodes.forEach(function(n, i){
-      later(function(){ n.el.classList.add('is-connecting'); statusEl.innerHTML = 'Menyambungkan <b>' + n.name + '</b>…'; }, 500 + i * 450);
-      later(function(){ n.el.classList.remove('is-connecting'); n.el.classList.add('is-on'); countEl.textContent = ++done; }, 500 + i * 450 + 420);
+      later(function(){ n.el.classList.add('is-connecting'); statusEl.innerHTML = 'Menyambungkan <b>' + esc(n.name) + '</b>…'; }, 500 + i * step);
+      later(function(){ n.el.classList.remove('is-connecting'); n.el.classList.add('is-on'); countEl.textContent = ++done; }, 500 + i * step + step * 0.9);
     });
-    later(function(){ summary(onNodes.length, total, working); }, 600 + onNodes.length * 450 + 400);
+    later(function(){ summary(onNodes.length, total, working); }, 600 + onNodes.length * step + 400);
   }
 
-  function showDemo(){
-    var demo = ['Dapur A','Dapur B','Dapur C','Dapur D','Dapur E','Dapur F'].map(function(n){ return {nama:n, on:true}; });
-    var nodes = render(demo);
-    titleEl.textContent = 'Ilustrasi jaringan dapur';
-    totalEl.textContent = demo.length;
-    if (reduce) { nodes.forEach(function(n){ n.el.classList.add('is-on'); }); countEl.textContent = demo.length; statusEl.textContent = 'Ilustrasi dapur yang tersambung ke pusat BGN'; return; }
-    nodes.forEach(function(n, i){
-      later(function(){ n.el.classList.add('is-connecting'); statusEl.innerHTML = 'Menyambungkan <b>' + n.name + '</b>…'; }, 600 + i * 1200);
-      later(function(){ n.el.classList.remove('is-connecting'); n.el.classList.add('is-on'); countEl.textContent = i + 1; }, 600 + i * 1200 + 900);
-    });
-    later(function(){ statusEl.textContent = 'Ilustrasi dapur yang tersambung ke pusat BGN'; }, 600 + demo.length * 1200);
-  }
-
-  function readPcs(doc){
-    var arr = (((doc.fields || {}).pcs || {}).arrayValue || {}).values || [];
-    return arr.map(function(v){ var f = (v.mapValue || {}).fields || {}; var st = (f.st || {}).stringValue || ((f.on || {}).booleanValue ? 'done' : 'free'); return {nama: (f.nama || {}).stringValue || '', on: st === 'done', st: st}; })
-              .filter(function(p){ return p.nama; });
+  function readList(doc){
+    var f = doc.fields || {};
+    var arr = ((f.sppg || {}).arrayValue || {}).values || [];
+    return arr.map(function(v){
+      var m = (v.mapValue || {}).fields || {};
+      var nama = ((m.nama || {}).stringValue || '').trim(), st = (m.st || {}).stringValue || 'wait';
+      return {nama: nama, short: short(nama), st: st, on: st === 'done'};
+    }).filter(function(p){ return p.nama; })
+      .sort(function(a, b){ return (ORDER[a.st] - ORDER[b.st]) || a.short.localeCompare(b.short, 'id', {numeric:true}); });
   }
 
   function load(first){
     fetch(STAT_URL, {cache:'no-store'})
       .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(doc){
-        var list = merge(readPcs(doc));
+        var list = readList(doc);
+        if (!list.length) throw new Error('kosong');
         var key = JSON.stringify(list);
         if (key === lastKey) return;
         showLive(list, !lastKey); lastKey = key;
       })
-      .catch(function(){ if (first && !lastKey) { lastKey = 'manual'; showLive(merge([]), true); } });
+      .catch(function(){ if (first && !lastKey) statusEl.textContent = 'Data dapur sedang dimuat ulang. Coba muat ulang halaman sebentar lagi.'; });
   }
   load(true);
   setInterval(function(){ if (!document.hidden) load(false); }, 60000);
