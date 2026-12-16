@@ -805,6 +805,14 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var STAT_URL = 'https://firestore.googleapis.com/v1/projects/bgn-data/databases/(default)/documents/publik/statistik?key=AIzaSyAvmrl-t-bCKYYn2cKhieObZStXZ-Me7QY';
   var timers = [], lastKey = '';
+  // PC lama yang tidak tercatat di Data SPPG, semuanya sudah selesai terpasang (ditambahkan manual)
+  var MANUAL = ['WIRA-1','WIRA-2','WIRA-3','WIRA-4','WIRA-5','WIRA-6'].map(function(n){ return {nama:n, on:true, st:'done'}; });
+  var svgEl = document.querySelector('#map svg');
+  function merge(list){
+    var seen = {}, out = [];
+    MANUAL.concat(list).forEach(function(p){ var k = p.nama.trim().toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(p); } });
+    return out.sort(function(a, b){ return a.nama.localeCompare(b.nama, 'id', {numeric:true, sensitivity:'base'}); });
+  }
 
   function el(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
   function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
@@ -813,22 +821,28 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
     timers.forEach(clearTimeout); timers = [];
     while (g.firstChild) g.removeChild(g.firstChild);
     var N = list.length, compact = N > 8, w = compact ? 74 : 92, h = compact ? 30 : 46;
+    var big = N > 18, RX = big ? 236 : 200, RY = big ? 196 : 166, IN = big ? 0.67 : 0.7;
+    svgEl.setAttribute('viewBox', big ? '-40 -26 600 462' : '0 0 520 410');
+    var linkLayer = el('g', {}, g), cardLayer = el('g', {}, g);
     return list.map(function(p, i){
       var a = -Math.PI/2 + i * 2 * Math.PI / N;
-      var r = (N > 12 && i % 2) ? 0.7 : 1;
-      var x = Math.round(hub.x + Math.cos(a) * 200 * r), y = Math.round(hub.y + Math.sin(a) * 166 * r);
-      var grp = el('g', {'class':'node'}, g);
+      var r = (N > 12 && i % 2) ? IN : 1;
+      var x = Math.round(hub.x + Math.cos(a) * RX * r), y = Math.round(hub.y + Math.sin(a) * RY * r);
+      var lg = el('g', {'class':'node'}, linkLayer), cg = el('g', {'class':'node'}, cardLayer);
+      var grp = lg;
       var d = 'M'+x+' '+y+' Q'+((x+hub.x)/2)+' '+(y+(hub.y-y)*0.15)+' '+hub.x+' '+hub.y;
       el('path', {d:d, 'class':'link'}, grp);
       var on = el('path', {d:d, 'class':'link-on'}, grp);
       on.style.setProperty('--len', on.getTotalLength());
       var pk = el('circle', {r:'4', 'class':'packet'}, grp);
       el('animateMotion', {dur:(1.6 + Math.random()*0.9).toFixed(2)+'s', repeatCount:'indefinite', path:d}, pk);
+      grp = cg;
       el('rect', {x:x-w/2, y:y-h/2, width:w, height:h, rx: compact ? 10 : 12, 'class':'node-card'}, grp);
       el('circle', {cx:x-w/2+12, cy: compact ? y : y-6, r:4.5, 'class':'node-led'}, grp);
       var t1 = el('text', {x:x-w/2+22, y: compact ? y+4 : y-2}, grp); t1.textContent = p.nama;
       if (!compact) { var t2 = el('text', {x:x-w/2+22, y:y+13, 'class':'sub'}, grp); t2.textContent = p.on ? 'Tersambung' : p.st === 'work' ? 'Sedang dipasang' : 'Belum dipasang'; }
-      return {el:grp, name:p.nama, on:p.on, st:p.st};
+      var both = {classList:{add:function(c){ lg.classList.add(c); cg.classList.add(c); }, remove:function(c){ lg.classList.remove(c); cg.classList.remove(c); }}};
+      return {el:both, name:p.nama, on:p.on, st:p.st};
     });
   }
 
@@ -879,13 +893,12 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
     fetch(STAT_URL, {cache:'no-store'})
       .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(doc){
-        var list = readPcs(doc);
-        if (!list.length) throw new Error('kosong');
+        var list = merge(readPcs(doc));
         var key = JSON.stringify(list);
         if (key === lastKey) return;
         showLive(list, !lastKey); lastKey = key;
       })
-      .catch(function(){ if (first) showDemo(); });
+      .catch(function(){ if (first && !lastKey) { lastKey = 'manual'; showLive(merge([]), true); } });
   }
   load(true);
   setInterval(function(){ if (!document.hidden) load(false); }, 60000);
