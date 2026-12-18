@@ -620,15 +620,18 @@ h3{font-weight:600}
 @media (max-width:900px){.tk-sum{display:none}}
 @media (max-width:640px){.tk-title{display:none}.tk-head{padding:0 10px 0 12px}.tk-item{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){.tk-view{overflow-x:auto}.ticker::after,.tk-item.work,.tk-spin{animation:none}}
+
+/* running text pindah ke pita di bawah hero */
+.ticker{margin-top:110px;border-radius:999px;overflow:hidden;background:rgba(8,14,12,.78);border:1px solid rgba(111,227,177,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 60px -30px rgba(0,0,0,.9),0 0 40px -20px rgba(45,212,170,.35);z-index:1}
+.ticker::after{left:10%;right:10%}
+.tk-head{padding-left:20px;background:linear-gradient(90deg,#08100d 85%,transparent)}
+.tk-view{padding:11px 0}
+@media (max-width:640px){.ticker{margin-top:70px}.tk-head{padding-left:14px}}
 </style>
 </head>
 <body>
 <div class="field" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div><canvas id="bgnet"></canvas></div>
 
-<div class="ticker" id="ticker" role="region" aria-label="Dapur SPPG dan status pemasangannya" hidden>
-  <div class="tk-head"><span class="tk-live"><i aria-hidden="true"></i>Live</span><span class="tk-title">Status pemasangan</span><span class="tk-sum" id="tk-sum"></span></div>
-  <div class="tk-view"><div class="ticker-track" id="ticker-track"></div></div>
-</div>
 
 <div class="nav wrap">
   <nav class="glass" aria-label="Menu utama">
@@ -695,11 +698,9 @@ h3{font-weight:600}
     </div>
   </header>
 
-  <div class="ribbon glass" aria-hidden="true">
-    <div class="ribbon-track">
-      <span>Instalasi Ubuntu</span><span>Setup VPN ke pusat BGN</span><span>Instalasi agen</span><span>Siap NVR/DVR</span><span>PC rakitan bisa</span><span>Berita Acara Serah Terima</span>
-      <span>Instalasi Ubuntu</span><span>Setup VPN ke pusat BGN</span><span>Instalasi agen</span><span>Siap NVR/DVR</span><span>PC rakitan bisa</span><span>Berita Acara Serah Terima</span>
-    </div>
+  <div class="ticker" id="ticker" role="region" aria-label="Dapur SPPG dan status pemasangannya" hidden>
+    <div class="tk-head"><span class="tk-live"><i aria-hidden="true"></i>Live</span><span class="tk-title">Status pemasangan</span><span class="tk-sum" id="tk-sum"></span></div>
+    <div class="tk-view"><div class="ticker-track" id="ticker-track"></div></div>
   </div>
 
   <!-- JARINGAN -->
