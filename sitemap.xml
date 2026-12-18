@@ -2,6 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vpn.wirastore.web.id/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://vpn.wirastore.web.id/wilayah/banjarbaru/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://vpn.wirastore.web.id/wilayah/banjarmasin/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://vpn.wirastore.web.id/wilayah/martapura/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://vpn.wirastore.web.id/wilayah/pelaihari/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://vpn.wirastore.web.id/wilayah/hulu-sungai-selatan/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://vpn.wirastore.web.id/wilayah/hulu-sungai-tengah/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://vpn.wirastore.web.id/wilayah/hulu-sungai-utara/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>

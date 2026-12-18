@@ -261,6 +261,12 @@ details p{padding:0 0 22px;color:var(--ink-soft);max-width:44em}
 
 .secret{all:unset;cursor:default;padding:4px 2px;border-radius:4px}
 .secret:focus-visible{outline:2px solid var(--tunnel)}
+footer .foot-areas{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 16px}
+footer .foot-areas a{color:var(--ink-soft)}
+.area-pages{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
+.area-pages span{color:var(--ink-soft);margin-right:4px}
+.area-pages a{padding:7px 14px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--edge);text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+.area-pages a:hover{color:var(--tunnel-deep);border-color:var(--tunnel)}
 footer{padding:40px 0 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-soft)}
 
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.65);transition:transform .2s}
@@ -678,6 +684,7 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
         <ol class="recent-list" id="recent"><li class="recent-empty muted">Memuat…</li></ol>
       </div>
     </div>
+    <nav class="area-pages" aria-label="Halaman per wilayah"><span>Info pemasangan per wilayah:</span><a href="/wilayah/banjarbaru/">Banjarbaru</a><a href="/wilayah/banjarmasin/">Banjarmasin</a><a href="/wilayah/martapura/">Martapura</a><a href="/wilayah/pelaihari/">Pelaihari</a><a href="/wilayah/hulu-sungai-selatan/">Hulu Sungai Selatan</a><a href="/wilayah/hulu-sungai-tengah/">Hulu Sungai Tengah</a><a href="/wilayah/hulu-sungai-utara/">Hulu Sungai Utara</a></nav>
   </section>
 
   <!-- LAYANAN -->
@@ -894,6 +901,7 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
   <footer>
     <span><button type="button" class="secret" id="secret" aria-label="Hak cipta">©</button> 2026 Wiracom. Jasa pemasangan server VPN Ubuntu.</span>
     <span>Bukan situs resmi Badan Gizi Nasional.</span>
+    <nav class="foot-areas" aria-label="Wilayah layanan"><a href="/wilayah/banjarbaru/">Banjarbaru</a><a href="/wilayah/banjarmasin/">Banjarmasin</a><a href="/wilayah/martapura/">Martapura</a><a href="/wilayah/pelaihari/">Pelaihari</a><a href="/wilayah/hulu-sungai-selatan/">Hulu Sungai Selatan</a><a href="/wilayah/hulu-sungai-tengah/">Hulu Sungai Tengah</a><a href="/wilayah/hulu-sungai-utara/">Hulu Sungai Utara</a></nav>
   </footer>
 </main>
 
