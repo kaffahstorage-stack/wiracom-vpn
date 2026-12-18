@@ -337,17 +337,23 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
 /* wilayah */
 .area-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
 .area-map,.recent{border-radius:var(--radius-l);padding:22px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(92px,auto);gap:10px}
-.rtile{all:unset;box-sizing:border-box;cursor:pointer;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;background:rgba(255,255,255,.72);border:1.5px dashed rgba(16,35,63,.16);transition:transform .15s,box-shadow .15s;min-height:92px}
-.rtile:hover{transform:translateY(-2px);box-shadow:0 12px 26px -16px rgba(16,35,63,.4)}
-.rtile:focus-visible{outline:3px solid var(--tunnel);outline-offset:2px}
-.rtile .t-name{font-weight:700;font-size:14px;line-height:1.25;color:var(--ink)}
-.rtile .t-num{font:800 30px/1 'Bricolage Grotesque',sans-serif;color:var(--ink-soft);letter-spacing:-.02em}
-.rtile .t-sub{font-size:12.5px;font-weight:600;color:var(--ink-soft)}
-.rtile.l1{background:#d9f3ea;border:1.5px solid #9fdcc6}.rtile.l2{background:#a8e6d0;border:1.5px solid #6fcfae}.rtile.l3{background:#0f9b76;border:1.5px solid #0b7f61}
-.rtile.l1 .t-num,.rtile.l2 .t-num{color:#0a5c47}.rtile.l3 .t-name,.rtile.l3 .t-num,.rtile.l3 .t-sub{color:#fff}
-.rtile.work{box-shadow:inset 0 0 0 2px var(--wait)}
-.rtile.sel{outline:3px solid var(--tunnel);outline-offset:2px}
+.hexmap{display:flex;justify-content:center}
+.hexmap svg{width:100%;max-width:500px;height:auto;overflow:visible}
+.hex{cursor:pointer;outline:none}
+.hex .shape{transition:transform .2s ease,filter .2s ease;transform-box:fill-box;transform-origin:center}
+.hex:hover .shape,.hex:focus-visible .shape{transform:scale(1.04)}
+.hex.sel .shape{transform:scale(1.06)}
+.hex .ring{fill:none;stroke:var(--wait);stroke-width:4;stroke-dasharray:10 8;animation:hexspin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes hexspin{to{stroke-dashoffset:-180}}
+.hex text{pointer-events:none;font-family:'Figtree',sans-serif}
+.hex .hn{font-weight:700;font-size:14.5px}
+.hex .hv{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:38px}
+.hex .hs{font-weight:600;font-size:13px}
+.hex-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:10px;font-size:13px;font-weight:600;color:var(--ink-soft)}
+.hex-legend span{display:inline-flex;align-items:center;gap:6px}
+.hex-legend i{width:14px;height:14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hex-legend .h0{background:#dfe6f0}.hex-legend .h1{background:#c9efe1}.hex-legend .h2{background:#7fd3b4}.hex-legend .h3{background:#0f9b76}.hex-legend .hw{background:var(--wait)}
+@media (prefers-reduced-motion:reduce){.hex .ring{animation:none}}
 .map-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin:14px 2px 0;font-size:13px;color:var(--ink-soft)}
 .area-detail{margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.8);border:1px solid var(--edge)}
 .area-detail h4{margin:0 0 8px;font:700 16px/1.2 'Bricolage Grotesque',sans-serif}
@@ -363,7 +369,6 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
 .recent-list li.recent-empty{display:block;background:none;border:0;padding:4px}
 @media (max-width:920px){.nav-links a:not(.btn){display:none}}
 @media (max-width:980px){.area-grid{grid-template-columns:1fr}}
-@media (max-width:640px){.tiles{gap:8px;grid-auto-rows:minmax(84px,auto)}.rtile{padding:10px;min-height:84px}.rtile .t-num{font-size:26px}.rtile .t-name{font-size:13px}}
 @media (max-width:980px){.proof{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 
@@ -651,9 +656,10 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
     </div>
     <div class="area-grid">
       <div class="area-map glass">
-        <div class="tiles" id="tiles" aria-label="Peta sederhana wilayah Kalimantan Selatan">
-          <p class="muted" style="grid-column:1/-1">Memuat data wilayah…</p>
+        <div class="hexmap" id="tiles" role="group" aria-label="Peta wilayah Kalimantan Selatan: jumlah dapur terpasang per wilayah">
+          <p class="muted">Memuat data wilayah…</p>
         </div>
+        <div class="hex-legend" aria-hidden="true"><span><i class="h0"></i>0</span><span><i class="h1"></i>1</span><span><i class="h2"></i>2–4</span><span><i class="h3"></i>5+ dapur</span><span><i class="hw"></i>sedang dipasang</span></div>
         <p class="map-foot"><span id="area-other"></span><span>Peta sederhana, posisi kira-kira, bukan skala.</span></p>
         <div class="area-detail" id="area-detail" aria-live="polite" hidden></div>
       </div>
@@ -968,25 +974,38 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
   }
 
   /* ---------- Peta wilayah & pemasangan terbaru ---------- */
+  // segi enam disusun kira-kira sesuai letak wilayah (utara di atas); x dalam lebar hex, baris = 3/4 tinggi hex
   var REGIONS = [
-    ['Hulu Sungai Utara', 'HSU', 2, 1, 1, 1], ['Hulu Sungai Selatan', 'HSS', 2, 2, 1, 1], ['Hulu Sungai Tengah', 'HST', 3, 2, 1, 1],
-    ['Tapin', 'Tapin', 1, 2, 1, 2], ['Banjar', 'Kab. Banjar', 2, 3, 2, 1],
-    ['Banjarmasin', 'Banjarmasin', 1, 4, 1, 1], ['Banjarbaru', 'Banjarbaru', 2, 4, 1, 1], ['Tanah Laut', 'Tanah Laut', 2, 5, 2, 1]
+    ['Hulu Sungai Utara', 'HSU', 2, 0], ['Hulu Sungai Selatan', 'HSS', 1.5, 1], ['Hulu Sungai Tengah', 'HST', 2.5, 1],
+    ['Tapin', 'Tapin', 1, 2], ['Banjar', 'Kab. Banjar', 2, 2],
+    ['Banjarmasin', 'Banjarmasin', 0.5, 3], ['Banjarbaru', 'Banjarbaru', 1.5, 3], ['Tanah Laut', 'Tanah Laut', 2, 4]
   ];
   var tilesEl = document.getElementById('tiles'), detailEl = document.getElementById('area-detail'), otherEl = document.getElementById('area-other'), recentEl = document.getElementById('recent');
   var areaList = [], selected = null;
+  var HW = 124, HH = HW / 0.866, LV = [['#eef2f8', '#dfe6f0', '#44556f', '#93a3ba'], ['#e3f7ef', '#c9efe1', '#0a5c47', '#8fdcc0'], ['#a6e4cd', '#7fd3b4', '#06493a', '#4dbf97'], ['#16b088', '#0f9b76', '#ffffff', '#0b7f61']];
+  function hexPts(cx, cy, r){ var p = []; for (var i = 0; i < 6; i++){ var a = Math.PI / 180 * (60 * i - 90); p.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); } return p.join(' '); }
   function renderRegions(list){
     areaList = list;
-    tilesEl.innerHTML = REGIONS.map(function(r){
+    var R = HH / 2 - 3, pad = 14, W = 3 * HW + pad * 2, H = 4 * HH * 0.75 + HH + pad * 2;
+    var out = '<svg viewBox="0 0 ' + W.toFixed(0) + ' ' + H.toFixed(0) + '" role="presentation"><defs>' +
+      '<linearGradient id="hexgloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '<filter id="hexshadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1f488c" flood-opacity=".18"/></filter></defs>';
+    REGIONS.forEach(function(r){
       var inR = list.filter(function(p){ return p.wil === r[0]; });
       var done = inR.filter(function(p){ return p.st === 'done'; }).length, work = inR.filter(function(p){ return p.st === 'work'; }).length, wait = inR.length - done - work;
-      var lvl = done >= 5 ? 3 : done >= 2 ? 2 : done >= 1 ? 1 : 0;
-      var sub = done ? 'terpasang' : inR.length ? 'belum' : 'belum ada';
-      if (work) sub += ' · ' + work + ' dipasang'; else if (wait && !done) sub += ' · ' + wait + ' antre';
+      var lvl = done >= 5 ? 3 : done >= 2 ? 2 : done >= 1 ? 1 : 0, c = LV[lvl];
+      var cx = pad + r[2] * HW, cy = pad + HH / 2 + r[3] * HH * 0.75;
+      var sub = done ? 'terpasang' : work ? work + ' dipasang' : wait ? wait + ' antre' : 'belum ada';
       var label = r[0] + ': ' + done + ' dapur terpasang' + (work ? ', ' + work + ' sedang dipasang' : '') + (wait ? ', ' + wait + ' antre' : '');
-      return '<button type="button" class="rtile l' + lvl + (work ? ' work' : '') + (selected === r[0] ? ' sel' : '') + '" data-wil="' + esc(r[0]) + '" aria-label="' + esc(label) + '" style="grid-column:' + r[2] + ' / span ' + r[4] + ';grid-row:' + r[3] + ' / span ' + r[5] + '">' +
-        '<span class="t-name">' + esc(r[1]) + '</span><span class="t-num">' + done + '</span><span class="t-sub">' + sub + '</span></button>';
-    }).join('');
+      out += '<g class="hex' + (selected === r[0] ? ' sel' : '') + '" data-wil="' + esc(r[0]) + '" tabindex="0" role="button" aria-pressed="' + (selected === r[0]) + '" aria-label="' + esc(label) + '">' +
+        '<g class="shape" filter="url(#hexshadow)"><polygon points="' + hexPts(cx, cy, R) + '" fill="' + c[1] + '" stroke="' + (selected === r[0] ? '#1f6feb' : '#ffffff') + '" stroke-width="' + (selected === r[0] ? 4 : 3) + '" stroke-linejoin="round"' + (lvl === 0 && !inR.length ? ' stroke-dasharray="6 6"' : '') + '/>' +
+        '<polygon points="' + hexPts(cx, cy, R - 6) + '" fill="url(#hexgloss)"/></g>' +
+        (work ? '<polygon class="ring" points="' + hexPts(cx, cy, R + 7) + '" stroke-linejoin="round"/>' : '') +
+        '<text class="hn" x="' + cx + '" y="' + (cy - 24) + '" text-anchor="middle" fill="' + c[2] + '">' + esc(r[1]) + '</text>' +
+        '<text class="hv" x="' + cx + '" y="' + (cy + 15) + '" text-anchor="middle" fill="' + c[2] + '">' + done + '</text>' +
+        '<text class="hs" x="' + cx + '" y="' + (cy + 36) + '" text-anchor="middle" fill="' + c[2] + '" fill-opacity=".85">' + sub + '</text></g>';
+    });
+    tilesEl.innerHTML = out + '</svg>';
     var other = list.filter(function(p){ return p.wil === 'Lainnya' && p.st === 'done'; }).length;
     otherEl.textContent = other ? other + ' dapur terpasang di luar peta ini' : '';
     if (selected) showArea(selected);
@@ -999,12 +1018,13 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
       : '<p class="muted" style="margin:0">Belum ada dapur di wilayah ini. Dapur Anda bisa jadi yang pertama.</p>');
     detailEl.hidden = false;
   }
-  tilesEl.addEventListener('click', function(e){
-    var t = e.target.closest('.rtile'); if (!t) return;
+  function pick(t){
     selected = selected === t.getAttribute('data-wil') ? null : t.getAttribute('data-wil');
-    tilesEl.querySelectorAll('.rtile').forEach(function(x){ x.classList.toggle('sel', x.getAttribute('data-wil') === selected); });
-    if (selected) showArea(selected); else detailEl.hidden = true;
-  });
+    renderRegions(areaList);
+    if (selected) { showArea(selected); var again = tilesEl.querySelector('.hex[data-wil="' + selected + '"]'); if (again) again.focus(); } else detailEl.hidden = true;
+  }
+  tilesEl.addEventListener('click', function(e){ var t = e.target.closest('.hex'); if (t) pick(t); });
+  tilesEl.addEventListener('keydown', function(e){ var t = e.target.closest('.hex'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(t); } });
   function whenText(ms){
     var day = 86400000, fmt = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Makassar'});
     var a = Date.parse(fmt.format(new Date(ms))), b = Date.parse(fmt.format(new Date()));
