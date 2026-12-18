@@ -403,7 +403,8 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
 
 /* ===== Penyesuaian dengan gambar referensi ===== */
 :root{--card:#101413;--card-2:#141917;--mint:#6fe3b1}
-body{background:#060908}
+html{background:#050807}
+body{background:transparent}
 .field{background:radial-gradient(1000px 520px at 75% -8%,rgba(25,140,95,.38),transparent 62%),radial-gradient(700px 500px at -10% 40%,rgba(18,90,64,.22),transparent 60%),#060908}
 .field i{display:none}
 .field::after{opacity:.6}
@@ -555,10 +556,28 @@ h3{font-weight:600}
   .chart .c-lab text{font-size:14px}
   .chart .mk-label{font-size:14px}
 }
+
+/* ===== Latar animasi: aurora + jaringan titik ===== */
+.field::after{display:none}
+.field{background:radial-gradient(900px 500px at 75% -8%,rgba(25,140,95,.32),transparent 62%),#050807}
+.aurora{position:absolute;pointer-events:none;will-change:transform,opacity;transform:translate3d(0,var(--py,0px),0)}
+.aurora.a1{left:-30vw;top:-18vh;width:160vw;height:70vh;background:linear-gradient(100deg,transparent 32%,rgba(94,242,184,.10) 42%,rgba(94,242,184,.22) 47%,rgba(205,255,236,.32) 49.5%,rgba(94,242,184,.18) 52%,rgba(45,212,200,.08) 58%,transparent 68%);animation:au1 26s ease-in-out infinite alternate}
+.aurora.a2{right:-40vw;top:35vh;width:150vw;height:80vh;background:linear-gradient(68deg,transparent 36%,rgba(45,212,200,.08) 44%,rgba(45,212,200,.2) 49%,rgba(170,255,240,.22) 50.5%,rgba(45,212,200,.12) 54%,transparent 64%);animation:au2 32s ease-in-out infinite alternate}
+.aurora.a3{left:-20vw;bottom:-30vh;width:90vw;height:70vh;background:radial-gradient(50% 50% at 50% 50%,rgba(25,150,105,.28),transparent 70%);animation:au3 20s ease-in-out infinite alternate}
+@keyframes au1{0%{transform:translate3d(-6vw,var(--py,0px),0) rotate(-14deg);opacity:.55}50%{opacity:1}100%{transform:translate3d(8vw,var(--py,0px),0) rotate(-6deg);opacity:.7}}
+@keyframes au2{0%{transform:translate3d(6vw,calc(var(--py,0px) * -1),0) rotate(10deg);opacity:.4}50%{opacity:.95}100%{transform:translate3d(-8vw,calc(var(--py,0px) * -1),0) rotate(3deg);opacity:.6}}
+@keyframes au3{0%{transform:translate3d(0,0,0) scale(1);opacity:.5}100%{transform:translate3d(10vw,-8vh,0) scale(1.25);opacity:.9}}
+#bgnet{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+/* sorotan cahaya di bagian penting */
+#jaringan,#harga,#pesan{position:relative}
+#jaringan::before,#harga::before,#pesan::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:10%;height:90%;pointer-events:none;background:linear-gradient(155deg,transparent 30%,rgba(94,242,184,.07) 44%,rgba(205,255,236,.13) 48%,rgba(94,242,184,.06) 52%,transparent 64%);animation:secbeam 14s ease-in-out infinite alternate}
+#harga::before{background:linear-gradient(25deg,transparent 30%,rgba(45,212,200,.07) 44%,rgba(190,255,240,.12) 48%,rgba(45,212,200,.05) 52%,transparent 64%);animation-duration:18s}
+@keyframes secbeam{from{opacity:.35;transform:translateX(-4%)}to{opacity:1;transform:translateX(4%)}}
+@media (prefers-reduced-motion:reduce){.aurora,#jaringan::before,#harga::before,#pesan::before{animation:none!important}}
 </style>
 </head>
 <body>
-<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="field" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div><canvas id="bgnet"></canvas></div>
 
 <div class="ticker" id="ticker" role="region" aria-label="Dapur SPPG dan status pemasangannya" hidden>
   <div class="ticker-track" id="ticker-track"></div>
@@ -1263,6 +1282,63 @@ SOFTWARE.
     var t = Date.now(); taps = taps.filter(function(x){ return t - x < 1500; }); taps.push(t);
     if (taps.length >= 3) { taps = []; location.href = '/catatan/'; }
   });
+})();
+</script>
+<script>
+/* latar jaringan: titik-titik yang terhubung, dengan paket data yang mengalir */
+(function(){
+  var c = document.getElementById('bgnet'); if (!c || !c.getContext) return;
+  var x = c.getContext('2d'), dpr = Math.min(1.5, window.devicePixelRatio || 1), W = 0, H = 0, P = [], pulses = [], D = 160;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var run = true, last = 0, spawn = 0, mouse = null, field = document.querySelector('.field');
+  function size(){
+    W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.max(24, Math.min(72, W * H / 21000))); P = [];
+    for (var i = 0; i < n; i++) P.push({x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18, r: Math.random() * 1.3 + .7, hub: Math.random() < .12});
+    pulses = []; if (reduce) draw(0);
+  }
+  function draw(dt){
+    x.clearRect(0, 0, W, H);
+    var i, j, a, b, dx, dy, d;
+    for (i = 0; i < P.length; i++){ a = P[i]; a.x += a.vx * dt / 16; a.y += a.vy * dt / 16;
+      if (a.x < -20) a.x = W + 20; else if (a.x > W + 20) a.x = -20; if (a.y < -20) a.y = H + 20; else if (a.y > H + 20) a.y = -20; }
+    x.lineWidth = .7;
+    for (i = 0; i < P.length; i++) for (j = i + 1; j < P.length; j++){
+      a = P[i]; b = P[j]; dx = a.x - b.x; dy = a.y - b.y; d = dx * dx + dy * dy;
+      if (d < D * D){ d = Math.sqrt(d); x.strokeStyle = 'rgba(111,227,177,' + ((1 - d / D) * .24).toFixed(3) + ')'; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+    }
+    if (mouse) for (i = 0; i < P.length; i++){ a = P[i]; dx = a.x - mouse.x; dy = a.y - mouse.y; d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 200){ x.strokeStyle = 'rgba(160,255,220,' + ((1 - d / 200) * .35).toFixed(3) + ')'; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(mouse.x, mouse.y); x.stroke(); } }
+    for (i = pulses.length - 1; i >= 0; i--){ var q = pulses[i]; q.t += dt / q.dur; a = P[q.a]; b = P[q.b];
+      dx = a.x - b.x; dy = a.y - b.y;
+      if (q.t >= 1 || dx * dx + dy * dy > D * D * 1.3){ pulses.splice(i, 1); continue; }
+      var px = a.x + (b.x - a.x) * q.t, py = a.y + (b.y - a.y) * q.t, g = x.createRadialGradient(px, py, 0, px, py, 9);
+      g.addColorStop(0, 'rgba(210,255,238,.95)'); g.addColorStop(.35, 'rgba(111,227,177,.45)'); g.addColorStop(1, 'rgba(111,227,177,0)');
+      x.fillStyle = g; x.beginPath(); x.arc(px, py, 9, 0, 6.283); x.fill(); }
+    for (i = 0; i < P.length; i++){ a = P[i];
+      if (a.hub){ x.fillStyle = 'rgba(111,227,177,.12)'; x.beginPath(); x.arc(a.x, a.y, a.r * 5, 0, 6.283); x.fill(); }
+      x.fillStyle = a.hub ? 'rgba(190,255,230,.85)' : 'rgba(150,240,205,.6)'; x.beginPath(); x.arc(a.x, a.y, a.hub ? a.r + 1 : a.r, 0, 6.283); x.fill(); }
+  }
+  function addPulse(){
+    for (var k = 0; k < 8; k++){ var i = Math.random() * P.length | 0, best = -1, bd = D * D;
+      for (var j = 0; j < P.length; j++){ if (j === i) continue; var dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, d = dx * dx + dy * dy; if (d < bd && d > 900){ bd = d; best = j; } }
+      if (best >= 0){ pulses.push({a: i, b: best, t: 0, dur: 1200 + Math.random() * 900}); return; } }
+  }
+  function frame(t){
+    if (!run) return;
+    var dt = Math.min(48, last ? t - last : 16); last = t;
+    spawn -= dt; if (spawn <= 0 && pulses.length < 6){ addPulse(); spawn = 450 + Math.random() * 700; }
+    draw(dt); requestAnimationFrame(frame);
+  }
+  size(); addEventListener('resize', function(){ clearTimeout(size.t); size.t = setTimeout(size, 200); });
+  if (window.matchMedia && matchMedia('(hover: hover)').matches){
+    addEventListener('pointermove', function(e){ mouse = {x: e.clientX, y: e.clientY}; }, {passive: true});
+    document.addEventListener('pointerleave', function(){ mouse = null; });
+  }
+  addEventListener('scroll', function(){ field.style.setProperty('--py', (scrollY * -0.06).toFixed(1) + 'px'); }, {passive: true});
+  if (reduce) return;
+  document.addEventListener('visibilitychange', function(){ run = !document.hidden; if (run){ last = 0; requestAnimationFrame(frame); } });
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
