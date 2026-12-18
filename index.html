@@ -135,8 +135,14 @@ section{padding:110px 0 0}
 .node.is-on .dot-ring{stroke:var(--signal);stroke-width:2.5}
 .node.is-connecting .dot-ring,.node.is-work .dot-ring{stroke:var(--wait);stroke-width:2.5}
 .node.is-off .dot-ring{stroke-dasharray:3 3}
-.sppg-list{list-style:none;margin:4px 0 10px;padding:4px 6px;display:flex;flex-wrap:wrap;gap:6px;max-height:118px;overflow-y:auto;mask-image:linear-gradient(#000 80%,transparent)}
+.sppg-list{list-style:none;margin:4px 0 10px;padding:4px 6px;display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow-y:auto;mask-image:linear-gradient(#000 80%,transparent)}
 .sppg-list[hidden]{display:none}
+.grp-head{flex-basis:100%;display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:13px;font-weight:700;color:var(--ink)}
+.grp-head:first-child{margin-top:0}
+.grp-head::before{content:"";width:9px;height:9px;border-radius:50%;background:#c3ccd8}
+.grp-head b{font-weight:700;color:var(--ink-soft);background:rgba(16,35,63,.07);border-radius:999px;padding:1px 8px;font-size:12px}
+.grp-done::before{background:var(--signal)}
+.grp-work::before{background:var(--wait)}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#fff;border:1px solid rgba(16,35,63,.12);color:var(--ink-soft)}
 .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:#c3ccd8}
 .chip-done{color:var(--ink);border-color:rgba(15,155,118,.45)}
@@ -865,8 +871,12 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
   }
 
   function renderList(list){
-    listEl.innerHTML = list.map(function(p){
-      return '<li class="chip chip-' + p.st + '" title="' + esc(p.nama) + '">' + esc(p.short) + '</li>';
+    var GROUPS = [['done', 'Tersambung'], ['work', 'Sedang dipasang'], ['wait', 'Belum dipasang']];
+    listEl.innerHTML = GROUPS.map(function(g){
+      var part = list.filter(function(p){ return (p.st === 'free' ? 'wait' : p.st) === g[0]; });
+      if (!part.length) return '';
+      return '<li class="grp-head grp-' + g[0] + '">' + g[1] + ' <b>' + part.length + '</b></li>' +
+        part.map(function(p){ return '<li class="chip chip-' + g[0] + '" title="' + esc(p.nama) + '">' + esc(p.short) + '</li>'; }).join('');
     }).join('');
     listEl.hidden = !list.length;
   }
