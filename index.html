@@ -259,6 +259,8 @@ details p{padding:0 0 22px;color:var(--ink-soft);max-width:44em}
 .closing .btn-main:hover{background:#f2f7ff}
 .closing .btn-soft{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)}
 
+.secret{all:unset;cursor:default;padding:4px 2px;border-radius:4px}
+.secret:focus-visible{outline:2px solid var(--tunnel)}
 footer{padding:40px 0 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-soft)}
 
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.65);transition:transform .2s}
@@ -821,7 +823,7 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
   </div>
 
   <footer>
-    <span>© 2026 Wiracom. Jasa pemasangan server VPN Ubuntu.</span>
+    <span><button type="button" class="secret" id="secret" aria-label="Hak cipta">©</button> 2026 Wiracom. Jasa pemasangan server VPN Ubuntu.</span>
     <span>Bukan situs resmi Badan Gizi Nasional.</span>
   </footer>
 </main>
@@ -1022,6 +1024,13 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
       requestAnimationFrame(function tick(t){ if(!t0) t0 = t; var k = Math.min(1,(t-t0)/dur); num.textContent = Math.round(n*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(tick); });
     })
     .catch(function(){ /* belum ada data atau aturan belum dibuka: penghitung tetap tersembunyi */ });
+
+  /* ---------- Pintu catatan teknisi: ketuk tanda © 3 kali dengan cepat ---------- */
+  var taps = [];
+  document.getElementById('secret').addEventListener('click', function(){
+    var t = Date.now(); taps = taps.filter(function(x){ return t - x < 1500; }); taps.push(t);
+    if (taps.length >= 3) { taps = []; location.href = '/catatan/'; }
+  });
 })();
 </script>
 </body>

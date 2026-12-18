@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /catatan/
 
 Sitemap: https://vpn.wirastore.web.id/sitemap.xml

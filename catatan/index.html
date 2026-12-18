@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Catatan teknisi | Wiracom</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#eef4fb;--ink:#10233f;--soft:#44556f;--tunnel:#1f6feb;--signal:#0f9b76;--edge:rgba(255,255,255,.9)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 16px/1.6 'Figtree',system-ui,sans-serif}
+.wrap{width:min(860px,100% - 32px);margin:0 auto;padding:24px 0 64px}
+.glass{background:rgba(255,255,255,.72);border:1px solid var(--edge);border-radius:22px;box-shadow:0 20px 50px -24px rgba(31,72,140,.3)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px/1 'Bricolage Grotesque',sans-serif;color:var(--ink);text-decoration:none}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--tunnel);display:grid;place-items:center}
+h1{font:800 clamp(26px,5vw,36px)/1.1 'Bricolage Grotesque',sans-serif;margin:0 0 6px;letter-spacing:-.02em}
+h2{font:700 20px/1.25 'Bricolage Grotesque',sans-serif;margin:0 0 8px}
+.lock{padding:28px;display:grid;gap:14px;max-width:460px;margin:40px auto}
+label{font-weight:600}
+input[type=password]{font:500 17px 'Figtree',sans-serif;padding:13px 14px;border-radius:14px;border:1.5px solid rgba(16,35,63,.18);width:100%}
+input[type=password]:focus{outline:none;border-color:var(--tunnel);box-shadow:0 0 0 4px rgba(31,111,235,.15)}
+.row{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft)}
+button{font:700 15px 'Figtree',sans-serif;border:0;border-radius:12px;cursor:pointer;min-height:44px}
+.main{background:var(--tunnel);color:#fff;padding:12px 20px}
+.ghost{background:rgba(16,35,63,.07);color:var(--ink);padding:10px 16px}
+.err{color:#b42318;font-weight:600;min-height:1.2em;margin:0}
+#notes section{padding:22px;margin-bottom:14px}
+#notes p{margin:6px 0}
+#notes ul{margin:6px 0 10px;padding-left:20px}
+.intro{padding:16px 18px;border-radius:16px;background:rgba(15,155,118,.1);border:1px solid rgba(15,155,118,.3)}
+code{font:500 14px ui-monospace,Menlo,Consolas,monospace;background:rgba(16,35,63,.07);padding:1px 6px;border-radius:6px}
+kbd{font:600 13px 'Figtree',sans-serif;border:1px solid rgba(16,35,63,.2);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:#fff}
+.cmd{display:flex;align-items:stretch;gap:8px;margin:8px 0}
+.cmd pre{flex:1;min-width:0;margin:0;background:#0f2038;color:#d7e7ff;border-radius:12px;padding:12px 14px;font:500 14.5px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.cmd button{background:#e3ecfa;color:var(--tunnel);padding:0 14px;flex:none}
+.cmd button.ok{background:rgba(15,155,118,.15);color:var(--signal)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:18px 0}
+input[type=search]{font:500 16px 'Figtree',sans-serif;padding:11px 14px;border-radius:12px;border:1.5px solid rgba(16,35,63,.15);flex:1;min-width:200px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><span class="mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Wiracom</a>
+    <button class="ghost" id="lock-again" hidden>Kunci lagi</button>
+  </header>
+
+  <form class="lock glass" id="lock">
+    <h1>Catatan teknisi</h1>
+    <p style="margin:0;color:var(--soft)">Khusus Wiracom. Masukkan kata sandi untuk membuka catatan perbaikan.</p>
+    <label for="pw">Kata sandi</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <label class="row"><input type="checkbox" id="remember"> Ingat di perangkat ini</label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="main" type="submit">Buka catatan</button>
+  </form>
+
+  <main id="view" hidden>
+    <h1>Catatan teknisi</h1>
+    <div class="tools"><input type="search" id="q" placeholder="Cari error atau perintah, misalnya: lock, tailscale, jam" aria-label="Cari di catatan"></div>
+    <div id="notes"></div>
+  </main>
+</div>
+<script>
+var BLOB = {"v":1,"iter":250000,"salt":"T19Y78aPwJUG4hFb5oY+sQ==","iv":"A3cvtlnQJ4PrIkLb","ct":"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"};
+(function(){
+  var KEY = 'wiracom-catatan';
+  function b64(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
+  async function open(pass){
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+    var key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(BLOB.salt), iterations:BLOB.iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+    var plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(BLOB.iv)}, key, b64(BLOB.ct));
+    return new TextDecoder().decode(plain);
+  }
+  function show(html){
+    var box = document.getElementById('notes');
+    box.innerHTML = html;
+    box.querySelectorAll('section').forEach(function(s){ s.classList.add('glass'); });
+    box.querySelectorAll('pre').forEach(function(pre){
+      var wrap = document.createElement('div'); wrap.className = 'cmd';
+      pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Salin';
+      b.setAttribute('aria-label', 'Salin perintah: ' + pre.textContent);
+      b.onclick = function(){
+        var done = function(){ b.textContent = 'Tersalin'; b.classList.add('ok'); setTimeout(function(){ b.textContent = 'Salin'; b.classList.remove('ok'); }, 1500); };
+        if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, function(){ fallback(pre.textContent); done(); }); else { fallback(pre.textContent); done(); }
+      };
+      wrap.appendChild(b);
+    });
+    document.getElementById('lock').hidden = true;
+    document.getElementById('view').hidden = false;
+    document.getElementById('lock-again').hidden = false;
+  }
+  function fallback(t){ var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch(e){} a.remove(); }
+  document.getElementById('lock').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var pw = document.getElementById('pw').value, err = document.getElementById('err');
+    err.textContent = '';
+    try {
+      show(await open(pw));
+      try { if (document.getElementById('remember').checked) localStorage.setItem(KEY, pw); } catch(x){}
+    } catch(x){ err.textContent = 'Kata sandi salah. Coba lagi.'; }
+  });
+  document.getElementById('lock-again').addEventListener('click', function(){
+    try { localStorage.removeItem(KEY); } catch(x){}
+    location.reload();
+  });
+  document.getElementById('q').addEventListener('input', function(){
+    var q = this.value.trim().toLowerCase();
+    document.querySelectorAll('#notes section').forEach(function(s){ s.hidden = q && s.textContent.toLowerCase().indexOf(q) < 0; });
+  });
+  try { var saved = localStorage.getItem(KEY); if (saved) open(saved).then(show, function(){ localStorage.removeItem(KEY); }); } catch(x){}
+})();
+</script>
+</body>
+</html>
