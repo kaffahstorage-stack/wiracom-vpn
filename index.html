@@ -333,6 +333,36 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
 /* reveal on scroll */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
+
+/* wilayah */
+.area-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.area-map,.recent{border-radius:var(--radius-l);padding:22px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(92px,auto);gap:10px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;background:rgba(255,255,255,.72);border:1.5px dashed rgba(16,35,63,.16);transition:transform .15s,box-shadow .15s;min-height:92px}
+.tile:hover{transform:translateY(-2px);box-shadow:0 12px 26px -16px rgba(16,35,63,.4)}
+.tile:focus-visible{outline:3px solid var(--tunnel);outline-offset:2px}
+.tile .t-name{font-weight:700;font-size:14px;line-height:1.25;color:var(--ink)}
+.tile .t-num{font:800 30px/1 'Bricolage Grotesque',sans-serif;color:var(--ink-soft);letter-spacing:-.02em}
+.tile .t-sub{font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+.tile.l1{background:#d9f3ea;border:1.5px solid #9fdcc6}.tile.l2{background:#a8e6d0;border:1.5px solid #6fcfae}.tile.l3{background:#0f9b76;border:1.5px solid #0b7f61}
+.tile.l1 .t-num,.tile.l2 .t-num{color:#0a5c47}.tile.l3 .t-name,.tile.l3 .t-num,.tile.l3 .t-sub{color:#fff}
+.tile.work{box-shadow:inset 0 0 0 2px var(--wait)}
+.tile.sel{outline:3px solid var(--tunnel);outline-offset:2px}
+.map-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin:14px 2px 0;font-size:13px;color:var(--ink-soft)}
+.area-detail{margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.8);border:1px solid var(--edge)}
+.area-detail h4{margin:0 0 8px;font:700 16px/1.2 'Bricolage Grotesque',sans-serif}
+.area-detail ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.recent h3{margin-bottom:12px}
+.recent-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.recent-list li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid var(--edge)}
+.recent-list .r-dot{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(15,155,118,.14);color:var(--signal)}
+.recent-list .r-main{flex:1;min-width:0}
+.recent-list b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-list small{color:var(--ink-soft);font-size:13.5px}
+.recent-list .r-when{flex:none;font-size:13.5px;font-weight:700;color:var(--signal);text-align:right}
+.recent-list li.recent-empty{display:block;background:none;border:0;padding:4px}
+@media (max-width:980px){.area-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.tiles{gap:8px;grid-auto-rows:minmax(84px,auto)}.tile{padding:10px;min-height:84px}.tile .t-num{font-size:26px}.tile .t-name{font-size:13px}}
 @media (max-width:980px){.proof{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 
@@ -378,6 +408,7 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
     <div class="nav-links">
       <a href="#layanan">Layanan</a>
       <a href="#alur">Alur kerja</a>
+      <a href="#wilayah">Wilayah</a>
       <a href="#bukti">Bukti</a>
       <a href="#harga">Harga</a>
       <a href="#tanya">Tanya jawab</a>
@@ -609,6 +640,27 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
       </svg>
       <figcaption class="room-cap"><span><b>Ilustrasi</b> ruang pantau di pusat. Layar hijau adalah dapur yang baru tersambung.</span><span>Gambar ini hanya ilustrasi, bukan rekaman asli.</span></figcaption>
     </figure>
+  </section>
+
+  <!-- WILAYAH & TERBARU -->
+  <section id="wilayah" class="reveal">
+    <div class="sec-head">
+      <h2>Sudah bekerja di dapur-dapur<br>Kalimantan Selatan.</h2>
+      <p class="muted">Angka di peta adalah dapur yang sudah tersambung ke pusat BGN di tiap wilayah. Ketuk wilayah untuk melihat dapurnya. Data diperbarui otomatis.</p>
+    </div>
+    <div class="area-grid">
+      <div class="area-map glass">
+        <div class="tiles" id="tiles" aria-label="Peta sederhana wilayah Kalimantan Selatan">
+          <p class="muted" style="grid-column:1/-1">Memuat data wilayah…</p>
+        </div>
+        <p class="map-foot"><span id="area-other"></span><span>Peta sederhana, posisi kira-kira, bukan skala.</span></p>
+        <div class="area-detail" id="area-detail" aria-live="polite" hidden></div>
+      </div>
+      <div class="recent glass">
+        <h3>Pemasangan terbaru</h3>
+        <ol class="recent-list" id="recent"><li class="recent-empty muted">Memuat…</li></ol>
+      </div>
+    </div>
   </section>
 
   <!-- LAYANAN -->
@@ -914,6 +966,61 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
     tickerEl.hidden = false;
   }
 
+  /* ---------- Peta wilayah & pemasangan terbaru ---------- */
+  var REGIONS = [
+    ['Hulu Sungai Utara', 'HSU', 2, 1, 1, 1], ['Hulu Sungai Selatan', 'HSS', 2, 2, 1, 1], ['Hulu Sungai Tengah', 'HST', 3, 2, 1, 1],
+    ['Tapin', 'Tapin', 1, 2, 1, 2], ['Banjar', 'Kab. Banjar', 2, 3, 2, 1],
+    ['Banjarmasin', 'Banjarmasin', 1, 4, 1, 1], ['Banjarbaru', 'Banjarbaru', 2, 4, 1, 1], ['Tanah Laut', 'Tanah Laut', 2, 5, 2, 1]
+  ];
+  var tilesEl = document.getElementById('tiles'), detailEl = document.getElementById('area-detail'), otherEl = document.getElementById('area-other'), recentEl = document.getElementById('recent');
+  var areaList = [], selected = null;
+  function renderRegions(list){
+    areaList = list;
+    tilesEl.innerHTML = REGIONS.map(function(r){
+      var inR = list.filter(function(p){ return p.wil === r[0]; });
+      var done = inR.filter(function(p){ return p.st === 'done'; }).length, work = inR.filter(function(p){ return p.st === 'work'; }).length, wait = inR.length - done - work;
+      var lvl = done >= 5 ? 3 : done >= 2 ? 2 : done >= 1 ? 1 : 0;
+      var sub = done ? 'terpasang' : inR.length ? 'belum' : 'belum ada';
+      if (work) sub += ' · ' + work + ' dipasang'; else if (wait && !done) sub += ' · ' + wait + ' antre';
+      var label = r[0] + ': ' + done + ' dapur terpasang' + (work ? ', ' + work + ' sedang dipasang' : '') + (wait ? ', ' + wait + ' antre' : '');
+      return '<button type="button" class="tile l' + lvl + (work ? ' work' : '') + (selected === r[0] ? ' sel' : '') + '" data-wil="' + esc(r[0]) + '" aria-label="' + esc(label) + '" style="grid-column:' + r[2] + ' / span ' + r[4] + ';grid-row:' + r[3] + ' / span ' + r[5] + '">' +
+        '<span class="t-name">' + esc(r[1]) + '</span><span class="t-num">' + done + '</span><span class="t-sub">' + sub + '</span></button>';
+    }).join('');
+    var other = list.filter(function(p){ return p.wil === 'Lainnya' && p.st === 'done'; }).length;
+    otherEl.textContent = other ? other + ' dapur terpasang di luar peta ini' : '';
+    if (selected) showArea(selected);
+  }
+  function showArea(name){
+    var inR = areaList.filter(function(p){ return p.wil === name; }).sort(function(a, b){ return (ORDER[a.st] - ORDER[b.st]) || a.short.localeCompare(b.short, 'id'); });
+    var word = {done: 'Tersambung', work: 'Sedang dipasang', wait: 'Antre', free: 'Antre'};
+    detailEl.innerHTML = '<h4>' + esc(name) + '</h4>' + (inR.length
+      ? '<ul>' + inR.map(function(p){ return '<li class="chip chip-' + (p.st === 'free' ? 'wait' : p.st) + '" title="' + esc(p.nama + ' · ' + word[p.st]) + '">' + esc(p.short) + '</li>'; }).join('') + '</ul>'
+      : '<p class="muted" style="margin:0">Belum ada dapur di wilayah ini. Dapur Anda bisa jadi yang pertama.</p>');
+    detailEl.hidden = false;
+  }
+  tilesEl.addEventListener('click', function(e){
+    var t = e.target.closest('.tile'); if (!t) return;
+    selected = selected === t.getAttribute('data-wil') ? null : t.getAttribute('data-wil');
+    tilesEl.querySelectorAll('.tile').forEach(function(x){ x.classList.toggle('sel', x.getAttribute('data-wil') === selected); });
+    if (selected) showArea(selected); else detailEl.hidden = true;
+  });
+  function whenText(ms){
+    var day = 86400000, fmt = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Makassar'});
+    var a = Date.parse(fmt.format(new Date(ms))), b = Date.parse(fmt.format(new Date()));
+    var n = Math.round((b - a) / day);
+    if (n <= 0) return 'Hari ini';
+    if (n === 1) return 'Kemarin';
+    if (n < 7) return n + ' hari lalu';
+    return new Intl.DateTimeFormat('id-ID', {day: 'numeric', month: 'short', timeZone: 'Asia/Makassar'}).format(new Date(ms));
+  }
+  function renderRecent(list){
+    var recent = list.filter(function(p){ return p.st === 'done' && p.done > 0; }).sort(function(a, b){ return b.done - a.done; }).slice(0, 5);
+    var check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    recentEl.innerHTML = recent.length ? recent.map(function(p){
+      return '<li title="' + esc(p.nama) + '"><span class="r-dot">' + check + '</span><span class="r-main"><b>' + esc(p.short) + '</b><small>' + esc(p.wil === 'Lainnya' ? 'Dapur SPPG' : p.wil) + '</small></span><span class="r-when">' + whenText(p.done) + '</span></li>';
+    }).join('') : '<li class="recent-empty muted">Tanggal pemasangan akan tampil di sini setelah dapur ditandai selesai.</li>';
+  }
+
   function summary(n, total, working){
     countEl.textContent = n; totalEl.textContent = total;
     statusEl.innerHTML = '<b>' + n + ' dari ' + total + ' dapur</b> sudah tersambung ke pusat BGN' + (working ? ', ' + working + ' sedang dipasang' : '');
@@ -922,6 +1029,8 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
   function showLive(list, animate){
     var nodes = render(list), total = list.length;
     renderTicker(list);
+    renderRegions(list);
+    renderRecent(list);
     var onNodes = nodes.filter(function(n){ return n.on; });
     var working = nodes.filter(function(n){ return n.st === 'work'; }).length;
     nodes.forEach(function(n){ if (n.st === 'work') n.el.classList.add('is-work'); else if (!n.on) n.el.classList.add('is-off'); });
@@ -945,7 +1054,8 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
     return arr.map(function(v){
       var m = (v.mapValue || {}).fields || {};
       var nama = ((m.nama || {}).stringValue || '').trim(), st = (m.st || {}).stringValue || 'wait';
-      return {nama: nama, short: short(nama), st: st, on: st === 'done'};
+      var dn = m.done ? Number((m.done.integerValue || m.done.doubleValue || 0)) : 0;
+      return {nama: nama, short: short(nama), st: st, on: st === 'done', wil: (m.wil || {}).stringValue || 'Lainnya', done: dn};
     }).filter(function(p){ return p.nama; })
       .sort(function(a, b){ return (ORDER[a.st] - ORDER[b.st]) || a.short.localeCompare(b.short, 'id', {numeric:true}); });
   }
