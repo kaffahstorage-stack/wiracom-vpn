@@ -137,6 +137,18 @@ section{padding:110px 0 0}
 .node.is-off .dot-ring{stroke-dasharray:3 3}
 .sppg-list{list-style:none;margin:4px 0 10px;padding:4px 6px;display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow-y:auto;mask-image:linear-gradient(#000 80%,transparent)}
 .sppg-list[hidden]{display:none}
+.ticker{position:relative;z-index:40;overflow:hidden;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid rgba(16,35,63,.08);padding:11px 0;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ticker[hidden]{display:none}
+.ticker-track{display:flex;width:max-content;animation:slide var(--dur,60s) linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.tk-set{display:flex;align-items:center;gap:26px;padding-right:26px;white-space:nowrap}
+.tk-label{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font:700 13px/1 'Figtree',sans-serif;color:#fff}
+.tk-label.done{background:var(--signal)}.tk-label.work{background:#9a5b00}.tk-label.wait{background:#5a6a82}
+.tk-item{display:inline-flex;align-items:center;gap:8px;font:700 16px/1 'Bricolage Grotesque',sans-serif;color:var(--ink)}
+.tk-item::before{content:"";width:9px;height:9px;border-radius:50%;background:#c3ccd8}
+.tk-item.done::before{background:var(--signal)}.tk-item.work::before{background:var(--wait)}
+.tk-item.wait{color:var(--ink-soft);font-weight:500}
+@media (prefers-reduced-motion:reduce){.ticker{overflow-x:auto}.ticker-track{animation:none}}
 .grp-head{flex-basis:100%;display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:13px;font-weight:700;color:var(--ink)}
 .grp-head:first-child{margin-top:0}
 .grp-head::before{content:"";width:9px;height:9px;border-radius:50%;background:#c3ccd8}
@@ -351,6 +363,10 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
 <body>
 <div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
 
+<div class="ticker" id="ticker" role="region" aria-label="Dapur SPPG dan status pemasangannya" hidden>
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
 <div class="nav wrap">
   <nav class="glass" aria-label="Menu utama">
     <a href="#top" class="brand">
@@ -413,7 +429,6 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
         <text x="260" y="214" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#fff">Pusat BGN</text>
         <text x="260" y="231" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="500" font-size="11" fill="rgba(255,255,255,.85)">server VPN</text>
       </svg>
-      <ul class="sppg-list" id="sppg-list" aria-label="Daftar dapur SPPG" hidden></ul>
       <div class="legend" id="map-legend" aria-hidden="true" hidden><span class="lg-on">Tersambung</span><span class="lg-work">Sedang dipasang</span><span class="lg-off">Belum dipasang</span><span class="lg-note">Diperbarui otomatis</span></div>
       <div class="map-status" aria-live="polite">
         <span id="status-text">Memuat data dapur…</span>
@@ -881,6 +896,22 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
     listEl.hidden = !list.length;
   }
 
+  var tickerEl = document.getElementById('ticker'), trackEl = document.getElementById('ticker-track');
+  function renderTicker(list){
+    var GROUPS = [['done', 'Sudah terpasang'], ['work', 'Sedang dipasang'], ['wait', 'Belum dipasang']], count = 0;
+    var set = GROUPS.map(function(g){
+      var part = list.filter(function(p){ return (p.st === 'free' ? 'wait' : p.st) === g[0]; });
+      if (!part.length) return '';
+      count += part.length + 1;
+      return '<span class="tk-label ' + g[0] + '">' + g[1] + ' · ' + part.length + '</span>' +
+        part.map(function(p){ return '<span class="tk-item ' + g[0] + '" title="' + esc(p.nama) + '">' + esc(p.short) + '</span>'; }).join('');
+    }).join('');
+    if (!set) { tickerEl.hidden = true; return; }
+    trackEl.innerHTML = '<div class="tk-set">' + set + '</div><div class="tk-set" aria-hidden="true">' + set + '</div>';
+    trackEl.style.setProperty('--dur', Math.max(30, count * 3.2) + 's');
+    tickerEl.hidden = false;
+  }
+
   function summary(n, total, working){
     countEl.textContent = n; totalEl.textContent = total;
     statusEl.innerHTML = '<b>' + n + ' dari ' + total + ' dapur</b> sudah tersambung ke pusat BGN' + (working ? ', ' + working + ' sedang dipasang' : '');
@@ -888,7 +919,7 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
 
   function showLive(list, animate){
     var nodes = render(list), total = list.length;
-    renderList(list);
+    renderTicker(list);
     var onNodes = nodes.filter(function(n){ return n.on; });
     var working = nodes.filter(function(n){ return n.st === 'work'; }).length;
     nodes.forEach(function(n){ if (n.st === 'work') n.el.classList.add('is-work'); else if (!n.on) n.el.classList.add('is-off'); });
