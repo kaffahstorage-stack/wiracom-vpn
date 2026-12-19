@@ -767,6 +767,11 @@ h2{color:var(--white)}
 .chart-card .chart{flex:1;position:relative;min-height:220px;display:block}
 .chart-card .chart svg{position:absolute;inset:0;width:100%;height:100%}
 .chart-card .chart .chart-msg{position:absolute;inset:0}
+
+.proof-2{margin-top:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.proof-2 h3{font-size:19px;margin-bottom:4px}
+.tag-live{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(111,227,177,.12);border:1px solid rgba(111,227,177,.35);color:var(--mint);font-weight:700;font-size:14px}
+@media (max-width:980px){.proof-2{grid-template-columns:1fr}.proof-2 .browser{order:-1}}
 </style>
 </head>
 <body>
@@ -1076,10 +1081,10 @@ h2{color:var(--white)}
   <section id="bukti" class="reveal">
     <div class="sec-head">
       <h2>Bukti dan dokumentasi pemasangan.</h2>
-      <p class="muted">Tangkapan layar asli dari dashboard monitoring CCTV BGN di salah satu dapur yang kami pasang. Nama orang dan identitas dapur kami sensor.</p>
+      <p class="muted">Tangkapan layar asli dari dashboard monitoring CCTV BGN di dapur yang kami pasang: dari VPN terinstall sampai kamera tampil di pusat. Nama orang dan identitas dapur kami sensor.</p>
     </div>
     <div class="proof">
-      <button type="button" class="browser glass" id="proof-open" aria-label="Perbesar tangkapan layar dashboard">
+      <button type="button" class="browser glass proof-btn" id="proof-open" data-src="assets/bukti-dashboard.png" aria-label="Perbesar tangkapan layar dashboard">
         <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Dashboard monitoring CCTV</span></div>
         <img src="assets/bukti-dashboard.png" alt="Dashboard monitoring CCTV BGN: 3 dari 6 langkah selesai, panduan sudah dibuka, dan Setup VPN berstatus Sudah terinstall. Nama dan identitas dapur disensor." width="1840" height="745" loading="lazy">
       </button>
@@ -1088,6 +1093,18 @@ h2{color:var(--white)}
         <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p>Syarat terpenuhi: internet aktif, akses admin Ubuntu, dan ID SPPG terdaftar.</p></div>
         <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p>Progres dapur di dashboard naik ke <b>3 dari 6</b> langkah.</p></div>
       </div>
+    </div>
+    <div class="proof proof-2">
+      <div class="proof-points">
+        <h3>Setelah tersambung: kamera dapur tampil di pusat</h3>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p>Koneksi CCTV berstatus <span class="tag-live">Terhubung</span></p></div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p><b>10 dari 10 ruangan aktif</b>: semua ruangan wajib terpantau.</p></div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p>Gambar kamera setiap ruangan diperbarui langsung di dashboard pusat.</p></div>
+      </div>
+      <button type="button" class="browser glass proof-btn" data-src="assets/bukti-kamera.jpg" aria-label="Perbesar tangkapan layar dashboard kamera">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Dashboard monitoring CCTV · kamera</span></div>
+        <img src="assets/bukti-kamera.jpg" alt="Dashboard monitoring CCTV BGN di salah satu dapur yang kami pasang: koneksi CCTV terhubung dan 10 dari 10 ruangan aktif, dengan gambar kamera lobi penerimaan. Nama dan identitas dapur disensor." width="1600" height="786" loading="lazy">
+      </button>
     </div>
     <div class="docs">
       <h3>Dokumentasi yang Anda terima di setiap dapur</h3>
@@ -1577,7 +1594,14 @@ SOFTWARE.
 
   /* ---------- Proof lightbox ---------- */
   var dlg = document.getElementById('proof-dialog');
-  document.getElementById('proof-open').addEventListener('click', function(){ if(dlg.showModal) dlg.showModal(); else window.open('assets/bukti-dashboard.png','_blank'); });
+  var dlgImg = dlg.querySelector('img');
+  document.querySelectorAll('.proof-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var src = btn.getAttribute('data-src'), alt = btn.querySelector('img').alt;
+      dlgImg.src = src; dlgImg.alt = alt; dlgImg.removeAttribute('width'); dlgImg.removeAttribute('height');
+      if (dlg.showModal) dlg.showModal(); else window.open(src, '_blank');
+    });
+  });
   document.getElementById('proof-close').addEventListener('click', function(){ dlg.close(); });
   dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
 
