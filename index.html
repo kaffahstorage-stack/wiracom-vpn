@@ -627,6 +627,131 @@ h3{font-weight:600}
 .tk-head{padding-left:20px;background:linear-gradient(90deg,#08100d 85%,transparent)}
 .tk-view{padding:11px 0}
 @media (max-width:640px){.ticker{margin-top:70px}.tk-head{padding-left:14px}}
+
+/* ===== Upgrade premium: aksen emas, status data, bagian baru ===== */
+:root{--gold:#e2c58b;--gold-deep:#b8945a;--white:#f6faf8}
+.gold-chip{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:4px 11px;border-radius:999px;font:600 12.5px/1.2 'Plus Jakarta Sans',sans-serif;color:var(--gold);background:rgba(226,197,139,.08);border:1px solid rgba(226,197,139,.35)}
+h2{color:var(--white)}
+.price{background:linear-gradient(180deg,#fff,#e9dcc0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.price small{-webkit-text-fill-color:var(--ink-soft)}
+.plan-main{border-color:rgba(226,197,139,.35);box-shadow:0 0 0 1px rgba(226,197,139,.06),0 30px 80px -40px rgba(226,197,139,.25)}
+.plan-main::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* visual hero: PC -> VPN -> BGN */
+.link-viz{display:grid;grid-template-columns:auto minmax(80px,1fr) auto;align-items:center;gap:6px;width:100%;max-width:520px;margin-top:6px;padding:16px 18px;border-radius:20px;background:rgba(12,18,16,.7);border:1px solid rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.lv-node{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:96px}
+.lv-node b{font-size:13.5px;font-weight:600;color:var(--white);white-space:nowrap}
+.lv-node small{font-size:12px;color:#93aba1}
+.lv-node .gold-chip{align-self:center;font-size:11.5px;padding:3px 9px}
+.lv-pc{width:44px;height:58px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
+.lv-led{animation:blink 1.6s infinite;filter:drop-shadow(0 0 4px #6fe3b1)}
+.lv-bgn{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;color:#03160f;background:linear-gradient(135deg,#7df7c6,#2dd4c8);box-shadow:0 0 30px -6px rgba(111,227,177,.7)}
+.lv-tunnel{position:relative;height:60px;align-self:center;margin-top:-26px}
+.lv-tunnel svg{position:absolute;left:0;right:0;top:20px;width:100%;height:20px}
+.lv-track{stroke:rgba(111,227,177,.18);stroke-width:8;stroke-linecap:round}
+.lv-flow{stroke:var(--mint);stroke-width:2;stroke-dasharray:6 8;animation:lvflow 1s linear infinite;filter:drop-shadow(0 0 4px rgba(111,227,177,.8))}
+@keyframes lvflow{to{stroke-dashoffset:-28}}
+.lv-tunnel .pk{position:absolute;top:26px;width:8px;height:8px;margin-top:0;border-radius:50%;background:#e8fff5;box-shadow:0 0 12px 2px rgba(111,227,177,.9);animation:lvpk 2.4s linear infinite;left:0}
+.lv-tunnel .p2{animation-delay:.8s}.lv-tunnel .p3{animation-delay:1.6s}
+@keyframes lvpk{from{left:0;opacity:0}10%{opacity:1}90%{opacity:1}to{left:calc(100% - 8px);opacity:0}}
+.lv-lock{position:absolute;left:50%;top:44px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:11.5px;font-weight:600;color:var(--gold)}
+
+/* statistik */
+#statistik{padding-top:56px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{position:relative;padding:24px;border-radius:22px;background:var(--card);border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.stat::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.stat::after{content:"";position:absolute;right:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,180,120,.22),transparent)}
+.stat small{display:block;font-size:13.5px;font-weight:500;color:#a7b4af}
+.stat b{display:block;margin:10px 0 6px;font:600 52px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.04em;color:var(--white);font-variant-numeric:tabular-nums}
+.stat:first-child b{color:var(--mint);text-shadow:0 0 30px rgba(111,227,177,.35)}
+.stat b.stat-word{font-size:34px;line-height:1.5}
+.stat span{font-size:13.5px;color:#93aba1}
+
+/* dukungan jarak jauh */
+.tile-full{grid-column:1/-1}
+.remote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.remote-copy{display:flex;flex-direction:column;gap:12px}
+.remote-copy h3{margin-top:0}
+.remote-viz{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.rv-win{border-radius:14px;background:#0b100e;border:1px solid rgba(255,255,255,.08);overflow:hidden;box-shadow:0 20px 40px -24px rgba(0,0,0,.9)}
+.rv-b{border-color:rgba(111,227,177,.35)}
+.rv-bar{display:flex;align-items:center;gap:5px;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);background:#121816}
+.rv-bar i{width:7px;height:7px;border-radius:50%;background:#2a3532}
+.rv-bar span{margin-left:6px;font-size:11.5px;color:#a7b4af;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-body{position:relative;display:grid;gap:8px;padding:14px 12px 18px;min-height:92px}
+.rv-line{height:7px;border-radius:4px;background:#1d2523}
+.rv-line.w70{width:70%}.rv-line.w45{width:45%}.rv-line.w60{width:60%}.rv-line.w55{width:55%}
+.rv-ok{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mint)}
+.rv-cursor{position:absolute;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:14px solid var(--gold);transform:rotate(-30deg);left:40%;top:55%;animation:cursor 4s ease-in-out infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+@keyframes cursor{0%,100%{left:40%;top:55%}40%{left:70%;top:30%}70%{left:25%;top:40%}}
+.rv-link{display:flex;flex-direction:column;align-items:center;gap:8px}
+.rv-link span{width:56px;height:2px;background:linear-gradient(90deg,var(--gold),var(--mint));background-size:200% 100%;animation:tkline 2s linear infinite;box-shadow:0 0 10px rgba(226,197,139,.6)}
+.rv-link em{font-style:normal;font-size:11px;font-weight:600;color:var(--gold);white-space:nowrap}
+
+/* spesifikasi PC */
+.specs{padding:18px;border-radius:16px;background:rgba(226,197,139,.04);border:1px solid rgba(226,197,139,.25)}
+.specs>small{display:block;font-size:13px;font-weight:600;color:var(--gold);margin-bottom:12px}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.spec-grid div{display:flex;align-items:center;gap:12px}
+.spec-grid span{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--gold);background:rgba(226,197,139,.08);border:1px solid rgba(226,197,139,.25)}
+.spec-grid b{display:block;font-size:15.5px;font-weight:600;color:var(--white)}
+.spec-grid em{display:block;font-style:normal;font-size:12.5px;color:#93aba1}
+
+/* profil */
+.profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.profile-copy{display:flex;flex-direction:column;gap:18px}
+.profile-copy p{font-size:18px}
+.profile-live{font-size:16px;font-weight:600;color:var(--mint)}
+.profile-live:empty{display:none}
+.values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.values div{padding:22px;border-radius:20px;background:var(--card);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:8px;transition:border-color .3s,transform .3s}
+.values div:hover{border-color:rgba(226,197,139,.35);transform:translateY(-3px)}
+.values span{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:var(--gold);background:rgba(226,197,139,.08);border:1px solid rgba(226,197,139,.25);margin-bottom:6px}
+.values b{font-size:17px;font-weight:600;color:var(--white)}
+.values p{font-size:15px;color:#a7b4af}
+
+/* dokumentasi */
+.docs{margin-top:28px}
+.docs h3{font-size:19px;margin-bottom:14px}
+.doc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.doc{padding:20px;border-radius:18px;background:var(--card);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:8px}
+.doc span{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--mint);background:rgba(111,227,177,.08);border:1px solid rgba(111,227,177,.25);margin-bottom:4px}
+.doc b{font-size:16px;font-weight:600;color:var(--white)}
+.doc p{font-size:14.5px;color:#a7b4af}
+
+/* status data: loading (kilau), kosong, error */
+@keyframes shimmer{from{background-position:150% 0}to{background-position:-50% 0}}
+[data-state="loading"] .kpi b,[data-state="loading"] .stat b,[data-state="loading"] #lc-num{color:transparent!important;text-shadow:none!important;border-radius:8px;background:linear-gradient(90deg,#1a2220 25%,#26302d 50%,#1a2220 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;min-width:64px;width:fit-content}
+[data-state="loading"] .stat b{min-width:96px}
+[data-state="loading"] .chart{height:180px;border-radius:12px;margin-right:18px;background:linear-gradient(90deg,#141a18 25%,#1f2826 50%,#141a18 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+[data-state="loading"] .feed li.empty{height:14px;border-radius:7px;color:transparent;background:linear-gradient(90deg,#1a2220 25%,#26302d 50%,#1a2220 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+[data-state="error"] .panel-pill{color:#ffb4a8;border-color:rgba(255,140,120,.45)}
+[data-state="error"] .panel-pill i{background:#ff8c78;box-shadow:0 0 10px #ff8c78}
+[data-state="empty"] .panel-pill{color:#c3cfca;border-color:rgba(255,255,255,.2)}
+[data-state="empty"] .panel-pill i{background:#93aba1;box-shadow:none}
+.retry{margin-left:6px;padding:3px 10px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:700 12.5px/1.2 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.retry[hidden]{display:none}
+.chart-msg{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:180px;padding:0 18px 10px 0}
+.chart-msg b{font-size:15.5px;font-weight:600}
+.chart-msg span{font-size:14px;color:#93aba1;max-width:30em}
+
+@media (max-width:1100px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile,.remote{grid-template-columns:1fr}}
+@media (max-width:980px){.doc-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .stat b{font-size:40px}.stat b.stat-word{font-size:26px}
+  .stat{padding:18px}
+  .stat-grid{gap:10px}
+  .values{grid-template-columns:1fr}
+  .spec-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .spec-grid span{width:36px;height:36px}
+  .link-viz{padding:14px 10px}
+  .lv-node{min-width:78px}
+  .remote-viz{grid-template-columns:1fr;justify-items:stretch}
+  .rv-link{flex-direction:row;justify-content:center}
+  .rv-link span{width:40px}
+}
+@media (prefers-reduced-motion:reduce){.lv-flow,.lv-tunnel .pk,.rv-cursor,.rv-link span{animation:none}}
 </style>
 </head>
 <body>
@@ -670,6 +795,27 @@ h3{font-weight:600}
         <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sesuai panduan BGN</span>
         <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ada Berita Acara</span>
       </div>
+      <div class="link-viz" role="img" aria-label="PC server Ubuntu di dapur tersambung lewat jalur VPN terenkripsi ke server pusat BGN">
+        <div class="lv-node">
+          <svg class="lv-pc" viewBox="0 0 64 84" aria-hidden="true">
+            <defs><linearGradient id="pcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22302c"/><stop offset="1" stop-color="#121a17"/></linearGradient></defs>
+            <rect x="6" y="2" width="52" height="80" rx="7" fill="url(#pcg)" stroke="rgba(226,197,139,.55)" stroke-width="1.5"/>
+            <rect x="14" y="12" width="36" height="5" rx="2.5" fill="#0b100e"/><rect x="14" y="22" width="36" height="5" rx="2.5" fill="#0b100e"/>
+            <g class="lv-vent" stroke="rgba(255,255,255,.12)" stroke-width="1.6" stroke-linecap="round"><path d="M16 40h32M16 45h32M16 50h32M16 55h32"/></g>
+            <circle class="lv-led" cx="32" cy="70" r="3.4" fill="#6fe3b1"/>
+          </svg>
+          <b>PC server dapur</b><small class="gold-chip">Ubuntu 24</small>
+        </div>
+        <div class="lv-tunnel" aria-hidden="true">
+          <svg viewBox="0 0 200 40" preserveAspectRatio="none"><path class="lv-track" d="M0 20H200"/><path class="lv-flow" d="M0 20H200"/></svg>
+          <i class="pk p1"></i><i class="pk p2"></i><i class="pk p3"></i>
+          <span class="lv-lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>VPN terenkripsi</span>
+        </div>
+        <div class="lv-node">
+          <span class="lv-bgn"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></span>
+          <b>Pusat BGN</b><small>server VPN</small>
+        </div>
+      </div>
     </div>
 
     <div class="panel" aria-label="Ringkasan data pemasangan Wiracom">
@@ -682,7 +828,7 @@ h3{font-weight:600}
         <div class="panel-body">
           <small class="panel-kicker">Pusat pantau Wiracom</small>
           <h2 class="panel-title">Jaringan dapur SPPG</h2>
-          <span class="panel-pill"><i aria-hidden="true"></i><span id="panel-pill">Memuat data terbaru</span></span>
+          <span class="panel-pill" id="panel-pill-box"><i aria-hidden="true"></i><span id="panel-pill">Memuat data terbaru</span><button type="button" class="retry" id="retry" hidden>Coba lagi</button></span>
           <div class="kpis">
             <div class="kpi k-done"><span class="kpi-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></svg></span><div><small>Tersambung</small><b id="k-done">–</b></div><span class="kpi-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
             <div class="kpi k-work"><span class="kpi-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><div><small>Sedang dipasang</small><b id="k-work">–</b></div></div>
@@ -702,6 +848,16 @@ h3{font-weight:600}
     <div class="tk-head"><span class="tk-live"><i aria-hidden="true"></i>Live</span><span class="tk-title">Status pemasangan</span><span class="tk-sum" id="tk-sum"></span></div>
     <div class="tk-view"><div class="ticker-track" id="ticker-track"></div></div>
   </div>
+
+  <!-- STATISTIK -->
+  <section id="statistik" class="reveal" aria-label="Statistik pemasangan Wiracom">
+    <div class="stat-grid">
+      <div class="stat"><small>Dapur tersambung ke pusat BGN</small><b data-stat="done">–</b><span>diperbarui otomatis dari data pemasangan</span></div>
+      <div class="stat"><small>Wilayah sudah terlayani</small><b data-stat="wil">–</b><span>dari 7 wilayah layanan di Kalimantan Selatan</span></div>
+      <div class="stat"><small>Dipasang bulan ini</small><b data-stat="month">–</b><span data-stat="month-note">dapur selesai bulan ini</span></div>
+      <div class="stat"><small>Pemasangan terakhir</small><b data-stat="last" class="stat-word">–</b><span data-stat="last-note">menunggu data</span></div>
+    </div>
+  </section>
 
   <!-- JARINGAN -->
   <section id="jaringan" class="reveal">
@@ -808,6 +964,20 @@ h3{font-weight:600}
         <h3>Berita Acara Serah Terima</h3>
         <p>Setiap PC diberi nama yang jelas (Wira-8, Wira-9, dan seterusnya) dan tercatat di Berita Acara, jadi tidak ada lagi bingung PC milik dapur yang mana.</p>
       </article>
+      <article class="tile tile-full glass">
+        <div class="remote">
+          <div class="remote-copy">
+            <span class="gold-chip">Setelah pemasangan</span>
+            <h3>Dukungan jarak jauh lewat TeamViewer</h3>
+            <p>Kami pasang TeamViewer di PC server dapur. Kalau ada kendala, misalnya VPN terputus atau agen perlu dicek ulang, teknisi kami bisa masuk dari jarak jauh dengan izin petugas dapur. Banyak masalah selesai tanpa menunggu kunjungan ke lokasi.</p>
+          </div>
+          <div class="remote-viz" aria-hidden="true">
+            <div class="rv-win rv-a"><div class="rv-bar"><i></i><i></i><i></i><span>Teknisi Wiracom</span></div><div class="rv-body"><span class="rv-line w70"></span><span class="rv-line w45"></span><span class="rv-line w60"></span></div></div>
+            <div class="rv-link"><span></span><em>Sesi jarak jauh aktif</em></div>
+            <div class="rv-win rv-b"><div class="rv-bar"><i></i><i></i><i></i><span>PC dapur · Wira-8</span></div><div class="rv-body"><span class="rv-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>VPN terhubung</span><span class="rv-line w55"></span><span class="rv-cursor"></span></div></div>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -827,6 +997,24 @@ h3{font-weight:600}
     </div>
   </section>
 
+  <!-- PROFIL -->
+  <section id="profil" class="reveal">
+    <div class="profile">
+      <div class="profile-copy">
+        <span class="gold-chip">Tentang Wiracom</span>
+        <h2>Teknisi VPN dapur SPPG, dari Kalimantan Selatan.</h2>
+        <p class="muted">Wiracom adalah penyedia jasa teknis independen yang fokus pada satu pekerjaan: menyambungkan PC dapur SPPG ke pusat pemantauan BGN lewat VPN. Kami datang langsung ke dapur, bekerja mengikuti panduan dari pusat, dan mencatat setiap PC dengan rapi sampai serah terima.</p>
+        <p class="profile-live" data-stat="profile"></p>
+      </div>
+      <div class="values">
+        <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Tim lokal Kalsel</b><p>Melayani 7 wilayah dan datang langsung ke lokasi dapur.</p></div>
+        <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Sesuai panduan BGN</b><p>Setup VPN dan agen dijalankan sampai status di dashboard pusat hijau.</p></div>
+        <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><b>Tercatat rapi</b><p>Setiap PC diberi nama dan dicatat di Berita Acara Serah Terima.</p></div>
+        <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="9" rx="1.5"/><rect x="9" y="11" width="13" height="9" rx="1.5"/><path d="M6 16h2M17 8h-2"/></svg></span><b>Tidak ditinggal</b><p>Setelah pemasangan, dukungan jarak jauh lewat TeamViewer.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- HARGA -->
   <section id="harga" class="reveal">
     <div class="sec-head">
@@ -837,8 +1025,18 @@ h3{font-weight:600}
       <div class="plan plan-main glass">
         <h3>Pemasangan VPN per dapur SPPG</h3>
         <div class="price">Rp 7.000.000<small>per dapur</small></div>
+        <div class="specs" aria-label="Spesifikasi PC server">
+          <small>Spesifikasi PC server</small>
+          <div class="spec-grid">
+            <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span><p><b>Intel Core i3</b><em>Prosesor</em></p></div>
+            <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11v2M10 11v2M14 11v2M18 11v2M5 17v3M19 17v3"/></svg></span><p><b>RAM 8 GB</b><em>Memori</em></p></div>
+            <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M15 9h2"/><circle cx="16" cy="14.5" r="1"/></svg></span><p><b>SSD 128 GB</b><em>Penyimpanan</em></p></div>
+            <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M20 16.5l-2.6-1.5M4 16.5l2.6-1.5"/></svg></span><p><b>Ubuntu 24</b><em>Sistem operasi</em></p></div>
+          </div>
+        </div>
         <ul class="checks">
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>PC server untuk dapur</b>, sudah termasuk dalam harga</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Dukungan jarak jauh</b> lewat TeamViewer setelah pemasangan</span></li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Instalasi atau update Ubuntu di PC dapur</li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Setup VPN ke pusat BGN sampai terinstall</li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Instalasi dan verifikasi agen monitoring</li>
@@ -862,7 +1060,7 @@ h3{font-weight:600}
   <!-- BUKTI -->
   <section id="bukti" class="reveal">
     <div class="sec-head">
-      <h2>Bukti dari dashboard pusat.</h2>
+      <h2>Bukti dan dokumentasi pemasangan.</h2>
       <p class="muted">Tangkapan layar asli dari dashboard monitoring CCTV BGN di salah satu dapur yang kami pasang. Nama orang dan identitas dapur kami sensor.</p>
     </div>
     <div class="proof">
@@ -874,6 +1072,14 @@ h3{font-weight:600}
         <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p>Langkah <b>Setup VPN</b> berstatus <span class="tag-ok">Sudah terinstall</span></p></div>
         <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p>Syarat terpenuhi: internet aktif, akses admin Ubuntu, dan ID SPPG terdaftar.</p></div>
         <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p>Progres dapur di dashboard naik ke <b>3 dari 6</b> langkah.</p></div>
+      </div>
+    </div>
+    <div class="docs">
+      <h3>Dokumentasi yang Anda terima di setiap dapur</h3>
+      <div class="doc-grid">
+        <div class="doc"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><b>Berita Acara Serah Terima</b><p>Ditandatangani di lokasi, lengkap dengan tanggal dan kota pemasangan.</p></div>
+        <div class="doc"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><b>Nama PC tercatat</b><p>Setiap PC diberi nama seperti Wira-8 dan dicatat, jadi mudah dilacak.</p></div>
+        <div class="doc"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14l2 2 4-4"/></svg></span><b>Status di dashboard pusat</b><p>Langkah Setup VPN berstatus "Sudah terinstall" sebelum kami pulang.</p></div>
       </div>
     </div>
     <dialog id="proof-dialog" aria-label="Tangkapan layar dashboard ukuran penuh">
@@ -947,7 +1153,7 @@ h3{font-weight:600}
       </details>
       <details class="glass">
         <summary>Dapur kami belum punya PC, bagaimana?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <p>Tidak perlu beli sendiri. Harga Rp 7.000.000 per dapur sudah termasuk PC server. Kami bawa PC-nya, instal Ubuntu, pasang VPN dan agen, lalu serahkan dengan Berita Acara.</p>
+        <p>Tidak perlu beli sendiri. Harga Rp 7.000.000 per dapur sudah termasuk PC server. Spesifikasinya Intel Core i3, RAM 8 GB, dan SSD 128 GB dengan Ubuntu 24. Kami bawa PC-nya, instal Ubuntu, pasang VPN dan agen, lalu serahkan dengan Berita Acara.</p>
       </details>
       <details class="glass">
         <summary>PC dari kami PC rakitan atau Mini PC?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -956,6 +1162,10 @@ h3{font-weight:600}
       <details class="glass">
         <summary>Apakah termasuk pemasangan kamera CCTV?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
         <p>Layanan kami fokus di bagian Linux: Ubuntu, VPN ke pusat BGN, dan agen. Setelah itu PC sudah siap disambungkan ke NVR/DVR dan kamera. Tanyakan lewat WhatsApp kalau dapur Anda butuh bantuan untuk tahap berikutnya.</p>
+      </details>
+      <details class="glass">
+        <summary>Kalau ada kendala setelah dipasang, bagaimana?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>Hubungi kami lewat WhatsApp. Karena TeamViewer sudah terpasang di PC server, teknisi kami bisa membantu dari jarak jauh dengan izin petugas dapur. Kalau masalahnya butuh pengecekan langsung, kami atur jadwal kunjungan.</p>
       </details>
       <details class="glass">
         <summary>Wilayah mana saja yang dilayani?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -1258,18 +1468,54 @@ SOFTWARE.
       .sort(function(a, b){ return (ORDER[a.st] - ORDER[b.st]) || a.short.localeCompare(b.short, 'id', {numeric:true}); });
   }
 
+  /* status data: loading (kilau abu-abu), empty (belum ada dapur), error (gagal dimuat), ready */
+  function setState(st){ document.documentElement.setAttribute('data-state', st); }
+  function renderStats(list){
+    var done = list.filter(function(p){ return p.st === 'done'; }), wil = {}, now = new Date();
+    done.forEach(function(p){ if (p.wil && p.wil !== 'Lainnya') wil[p.wil] = 1; });
+    var month = done.filter(function(p){ if (!p.done) return false; var d = new Date(p.done); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); }).length;
+    var last = done.filter(function(p){ return p.done > 0; }).sort(function(a, b){ return b.done - a.done; })[0];
+    var put = function(k, v){ document.querySelectorAll('[data-stat="' + k + '"]').forEach(function(el){ el.textContent = v; }); };
+    put('done', done.length); put('wil', Object.keys(wil).length); put('month', month);
+    put('month-note', new Intl.DateTimeFormat('id-ID', {month: 'long', year: 'numeric'}).format(now));
+    put('last', last ? whenText(last.done) : '–'); put('last-note', last ? last.short : 'belum ada tanggal tercatat');
+    put('profile', done.length ? done.length + ' dapur SPPG sudah kami sambungkan ke pusat BGN, di ' + Object.keys(wil).length + ' wilayah.' : '');
+  }
+  function showEmpty(){
+    setState('empty');
+    ['k-done', 'k-work', 'k-wait', 'k-wil'].forEach(function(id){ document.getElementById(id).textContent = '0'; });
+    document.getElementById('panel-pill').textContent = 'Belum ada dapur tercatat';
+    document.getElementById('chart').innerHTML = '<div class="chart-msg"><b>Belum ada dapur tersambung</b><span>Grafik muncul setelah pemasangan pertama tercatat.</span></div>';
+    document.getElementById('feed').innerHTML = '<li class="empty">Belum ada aktivitas pemasangan.</li>';
+    statusEl.textContent = 'Belum ada dapur yang tercatat.';
+    renderStats([]);
+  }
+  function showError(){
+    if (lastKey) return; // data lama tetap tampil
+    setState('error');
+    ['k-done', 'k-work', 'k-wait', 'k-wil'].forEach(function(id){ document.getElementById(id).textContent = '–'; });
+    document.getElementById('panel-pill').textContent = 'Data belum bisa dimuat';
+    document.getElementById('retry').hidden = false;
+    document.getElementById('chart').innerHTML = '<div class="chart-msg"><b>Data belum bisa dimuat</b><span>Periksa koneksi internet, lalu ketuk Coba lagi. Halaman juga mencoba sendiri setiap menit.</span></div>';
+    document.getElementById('feed').innerHTML = '<li class="empty">Aktivitas belum bisa dimuat.</li>';
+    statusEl.textContent = 'Data dapur belum bisa dimuat. Mencoba lagi otomatis.';
+  }
   function load(first){
-    fetch(STAT_URL, {cache:'no-store'})
-      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    var ctl = window.AbortController ? new AbortController() : null, tm = ctl ? setTimeout(function(){ ctl.abort(); }, 12000) : 0;
+    fetch(STAT_URL, {cache:'no-store', signal: ctl ? ctl.signal : undefined})
+      .then(function(r){ clearTimeout(tm); if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(doc){
         var list = readList(doc);
-        if (!list.length) throw new Error('kosong');
+        if (!list.length){ if (!lastKey) showEmpty(); return; }
         var key = JSON.stringify(list);
         if (key === lastKey) return;
-        showLive(list, !lastKey); lastKey = key;
+        setState('ready'); document.getElementById('retry').hidden = true;
+        showLive(list, !lastKey); renderStats(list); lastKey = key;
       })
-      .catch(function(){ if (first && !lastKey) statusEl.textContent = 'Data dapur sedang dimuat ulang. Coba muat ulang halaman sebentar lagi.'; });
+      .catch(function(){ clearTimeout(tm); showError(); });
   }
+  document.getElementById('retry').addEventListener('click', function(){ this.hidden = true; setState('loading'); document.getElementById('panel-pill').textContent = 'Memuat data terbaru'; load(true); });
+  setState('loading');
   load(true);
   setInterval(function(){ if (!document.hidden) load(false); }, 60000);
 
