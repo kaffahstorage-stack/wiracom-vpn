@@ -782,6 +782,21 @@ h2{color:var(--white)}
 /* tempat sudah disiapkan sebelum data masuk, supaya halaman tidak melompat */
 .live-count[hidden]{display:inline-flex!important;visibility:hidden}
 .ticker[hidden]{display:flex!important;visibility:hidden}
+
+/* ===== Animasi kartu saat digulir ===== */
+.rv-card{position:relative;opacity:0;transform:translateY(36px) scale(.965);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s),filter .9s ease var(--d,0s),border-color .3s,box-shadow .4s}
+.rv-card.in{opacity:1;transform:none;filter:none}
+.rv-card.in.lift:hover{transform:translateY(-5px);box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(111,227,177,.22),0 0 50px -24px rgba(111,227,177,.45)}
+.shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:2}
+.shine::before{content:"";position:absolute;top:-40%;bottom:-40%;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(170,255,220,.09) 40%,rgba(255,236,196,.16) 50%,rgba(170,255,220,.07) 60%,transparent);transform:skewX(-16deg);opacity:0}
+.rv-card.in .shine::before{animation:sweep 1.5s cubic-bezier(.4,0,.2,1) calc(var(--d,0s) + .45s) both}
+@keyframes sweep{0%{left:-70%;opacity:0}15%{opacity:1}100%{left:130%;opacity:0}}
+.shine::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(111,227,177,.10),transparent 45%);opacity:0;transition:opacity .35s}
+.rv-card:hover .shine::after{opacity:1}
+.rv-card>*:not(.shine){position:relative;z-index:1}
+.stat.rv-card>*:not(.shine){z-index:1}
+@media (hover:none){.shine::after{display:none}}
+@media (prefers-reduced-motion:reduce){.rv-card{opacity:1;transform:none;filter:none;transition:none}.shine::before{display:none}}
 </style>
 </head>
 <body>
@@ -1520,7 +1535,8 @@ SOFTWARE.
     var month = done.filter(function(p){ if (!p.done) return false; var d = new Date(p.done); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); }).length;
     var last = done.filter(function(p){ return p.done > 0; }).sort(function(a, b){ return b.done - a.done; })[0];
     var put = function(k, v){ document.querySelectorAll('[data-stat="' + k + '"]').forEach(function(el){ el.textContent = v; }); };
-    put('done', done.length); put('wil', Object.keys(wil).length); put('month', month);
+    var putNum = function(k, v){ document.querySelectorAll('[data-stat="' + k + '"]').forEach(function(el){ el.setAttribute('data-target', v); var c = el.closest('.rv-card'); if (c && c.classList.contains('in') && window.countUp) countUp(el); else if (!c) el.textContent = v; }); };
+    putNum('done', done.length); putNum('wil', Object.keys(wil).length); putNum('month', month);
     put('month-note', new Intl.DateTimeFormat('id-ID', {month: 'long', year: 'numeric'}).format(now));
     put('last', last ? whenText(last.done) : '–'); put('last-note', last ? last.short : 'belum ada tanggal tercatat');
     put('profile', done.length ? done.length + ' dapur SPPG sudah kami sambungkan ke pusat BGN, di ' + Object.keys(wil).length + ' wilayah.' : '');
@@ -1697,6 +1713,43 @@ SOFTWARE.
   // mulai animasi latar setelah halaman selesai tampil, supaya pembukaan halaman tetap cepat
   var go = function(){ requestAnimationFrame(frame); };
   addEventListener('load', function(){ setTimeout(function(){ if (window.requestIdleCallback) requestIdleCallback(go, {timeout: 1500}); else setTimeout(go, 600); }, 400); });
+})();
+</script>
+<script>
+/* animasi kartu: muncul bergantian saat digulir, kilau sekali lewat, sorotan mengikuti kursor */
+(function(){
+  var SEL = '.stat, .net-grid > *, .area-map, .recent, .tile, .steps, .steps li, .values > div, .plan, .prep > div, .proof .browser, .proof-points > div, .doc, .contact-list a, #book-form, .faq details, .closing';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cards = Array.prototype.slice.call(document.querySelectorAll(SEL));
+  var groups = new Map();
+  cards.forEach(function(el){
+    var g = el.parentElement; var i = groups.get(g) || 0; groups.set(g, i + 1);
+    el.style.setProperty('--d', Math.min(i * 0.09, 0.6).toFixed(2) + 's');
+    el.classList.add('rv-card');
+    if (!el.matches('.steps, .steps li, .faq details, #book-form, .closing, .net-grid > *, .area-map, .recent')) el.classList.add('lift');
+    var sh = document.createElement('span'); sh.className = 'shine'; sh.setAttribute('aria-hidden', 'true'); el.appendChild(sh);
+  });
+  function counted(card){
+    card.querySelectorAll('[data-target]').forEach(function(el){ countUp(el); });
+  }
+  window.countUp = function(el){
+    var n = parseInt(el.getAttribute('data-target'), 10); if (isNaN(n)) return;
+    if (reduce || el.dataset.counted === String(n)) { el.textContent = n; return; }
+    el.dataset.counted = String(n);
+    var t0 = null, dur = 1300;
+    requestAnimationFrame(function tick(t){ if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); });
+  };
+  if (reduce || !('IntersectionObserver' in window)) { cards.forEach(function(el){ el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); counted(e.target); io.unobserve(e.target); } });
+  }, {threshold: .14, rootMargin: '0px 0px -40px 0px'});
+  cards.forEach(function(el){ io.observe(el); });
+  if (window.matchMedia && matchMedia('(hover: hover)').matches){
+    document.addEventListener('pointermove', function(e){
+      var c = e.target.closest && e.target.closest('.rv-card'); if (!c) return;
+      var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, {passive: true});
+  }
 })();
 </script>
 </body>
