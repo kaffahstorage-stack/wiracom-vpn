@@ -752,6 +752,21 @@ h2{color:var(--white)}
   .rv-link span{width:40px}
 }
 @media (prefers-reduced-motion:reduce){.lv-flow,.lv-tunnel .pk,.rv-cursor,.rv-link span{animation:none}}
+
+/* panel dashboard memanjang setinggi kolom kiri */
+.hero{align-items:stretch}
+.hero-copy{align-self:center}
+.panel{align-self:stretch;margin-top:6px}
+.panel-main{display:flex;flex-direction:column;min-width:0}
+.panel-body{flex:1}
+.chart-card{flex:1;display:flex;flex-direction:column}
+.chart-card .chart{flex:1;display:flex;align-items:flex-end}
+.chart-card .chart svg{width:100%}
+@media (max-width:1100px){.panel{margin-top:0}}
+
+.chart-card .chart{flex:1;position:relative;min-height:220px;display:block}
+.chart-card .chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart-card .chart .chart-msg{position:absolute;inset:0}
 </style>
 </head>
 <body>
@@ -1403,6 +1418,8 @@ SOFTWARE.
     document.getElementById('feed').innerHTML = items.length ? items.join('') : '<li class="empty">Aktivitas pemasangan akan tampil di sini.</li>';
   }
 
+  var chartList = null;
+  addEventListener('resize', function(){ clearTimeout(renderChart.t); renderChart.t = setTimeout(function(){ if (chartList) renderChart(chartList); }, 200); });
   function renderChart(list){
     var box = document.getElementById('chart'); if (!box) return;
     var day = 86400000, done = list.filter(function(p){ return p.st === 'done'; });
@@ -1412,7 +1429,7 @@ SOFTWARE.
     var span = Math.max(day, now - start), pts = [[start, base]], c = base;
     dated.forEach(function(p){ c++; pts.push([p.done, c]); });
     pts.push([now, c]);
-    var sm = box.clientWidth < 420, W = sm ? 380 : 600, H = sm ? 250 : 230, L = sm ? 30 : 34, R = sm ? 30 : 96, T = 26, B = 28, top = Math.max(4, Math.ceil(c * 1.25 / 4) * 4);
+    chartList = list; var sm = box.clientWidth < 420, W = sm ? 380 : 600, H = Math.max(200, Math.min(560, Math.round(W * (box.clientHeight || 230) / (box.clientWidth || W)))), L = sm ? 30 : 34, R = sm ? 30 : 96, T = 26, B = 28, top = Math.max(4, Math.ceil(c * 1.25 / 4) * 4);
     var X = function(t){ return L + (t - start) / span * (W - L - R); }, Y = function(v){ return T + (1 - v / top) * (H - T - B); };
     var line = '', prev = null;
     pts.forEach(function(q, i){ var x = X(q[0]).toFixed(1), y = Y(q[1]).toFixed(1); line += i ? (' H' + x + ' V' + y) : ('M' + x + ' ' + y); });
