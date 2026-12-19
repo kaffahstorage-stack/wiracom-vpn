@@ -26,6 +26,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preload" href="/assets/fonts/pjs-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/pjs-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -797,6 +798,8 @@ h2{color:var(--white)}
 .stat.rv-card>*:not(.shine){z-index:1}
 @media (hover:none){.shine::after{display:none}}
 @media (prefers-reduced-motion:reduce){.rv-card{opacity:1;transform:none;filter:none;transition:none}.shine::before{display:none}}
+
+.tk-item.work{animation:none;background:rgba(240,180,90,.1)}
 </style>
 </head>
 <body>
@@ -1325,7 +1328,7 @@ h2{color:var(--white)}
   var tickerEl = document.getElementById('ticker'), trackEl = document.getElementById('ticker-track');
   var TK_ICON = {
     done: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-    work: '<svg class="tk-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg>',
+    work: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
     wait: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
   };
   function renderTicker(list){
@@ -1507,12 +1510,12 @@ SOFTWARE.
     mapEl.setAttribute('aria-label', onNodes.length + ' dari ' + total + ' dapur SPPG sudah tersambung ke server pusat BGN');
     if (!animate || reduce) { onNodes.forEach(function(n){ n.el.classList.add('is-on'); }); summary(onNodes.length, total, working); return; }
     countEl.textContent = '0'; totalEl.textContent = total;
-    var done = 0, step = Math.max(180, Math.min(450, 5000 / Math.max(1, onNodes.length)));
+    var done = 0, step = Math.max(40, Math.min(120, 1500 / Math.max(1, onNodes.length)));
     onNodes.forEach(function(n, i){
-      later(function(){ n.el.classList.add('is-connecting'); statusEl.innerHTML = 'Menyambungkan <b>' + esc(n.name) + '</b>…'; }, 500 + i * step);
-      later(function(){ n.el.classList.remove('is-connecting'); n.el.classList.add('is-on'); countEl.textContent = ++done; }, 500 + i * step + step * 0.9);
+      later(function(){ n.el.classList.add('is-connecting'); statusEl.innerHTML = 'Menyambungkan <b>' + esc(n.name) + '</b>…'; }, 150 + i * step);
+      later(function(){ n.el.classList.remove('is-connecting'); n.el.classList.add('is-on'); countEl.textContent = ++done; }, 150 + i * step + step * 0.9);
     });
-    later(function(){ summary(onNodes.length, total, working); }, 600 + onNodes.length * step + 400);
+    later(function(){ summary(onNodes.length, total, working); }, 250 + onNodes.length * step + 200);
   }
 
   function readList(doc){
@@ -1560,22 +1563,38 @@ SOFTWARE.
     document.getElementById('feed').innerHTML = '<li class="empty">Aktivitas belum bisa dimuat.</li>';
     statusEl.textContent = 'Data dapur belum bisa dimuat. Mencoba lagi otomatis.';
   }
+  var CACHE = 'wiracom-statistik-v1';
+  function showCount(doc){
+    var f = (doc.fields && doc.fields.tersambung) || {}, n = parseInt(f.integerValue || f.doubleValue || 0, 10);
+    if (!(n > 0)) return;
+    var box = document.getElementById('live-count'), num = document.getElementById('lc-num');
+    var wasHidden = box.hidden; box.hidden = false;
+    if (reduce || !wasHidden || num.dataset.n) { num.textContent = n; num.dataset.n = n; return; }
+    num.dataset.n = n; var t0 = null, dur = 900;
+    requestAnimationFrame(function tick(t){ if(!t0) t0 = t; var k = Math.min(1,(t-t0)/dur); num.textContent = Math.round(n*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(tick); });
+  }
+  function useDoc(doc, fromCache){
+    var list = readList(doc);
+    if (!list.length){ if (!lastKey) showEmpty(); return; }
+    showCount(doc);
+    var key = JSON.stringify(list);
+    if (key === lastKey) return;
+    setState('ready'); document.getElementById('retry').hidden = true;
+    showLive(list, !lastKey && !fromCache); renderStats(list); lastKey = key;
+  }
+  try { var cached = JSON.parse(localStorage.getItem(CACHE) || 'null'); if (cached && cached.doc && Date.now() - cached.t < 7 * 864e5) useDoc(cached.doc, true); } catch(e){}
   function load(first){
     var ctl = window.AbortController ? new AbortController() : null, tm = ctl ? setTimeout(function(){ ctl.abort(); }, 12000) : 0;
     fetch(STAT_URL, {cache:'no-store', signal: ctl ? ctl.signal : undefined})
       .then(function(r){ clearTimeout(tm); if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(doc){
-        var list = readList(doc);
-        if (!list.length){ if (!lastKey) showEmpty(); return; }
-        var key = JSON.stringify(list);
-        if (key === lastKey) return;
-        setState('ready'); document.getElementById('retry').hidden = true;
-        showLive(list, !lastKey); renderStats(list); lastKey = key;
+        try { localStorage.setItem(CACHE, JSON.stringify({t: Date.now(), doc: doc})); } catch(e){}
+        useDoc(doc, false);
       })
       .catch(function(){ clearTimeout(tm); showError(); });
   }
   document.getElementById('retry').addEventListener('click', function(){ this.hidden = true; setState('loading'); document.getElementById('panel-pill').textContent = 'Memuat data terbaru'; load(true); });
-  setState('loading');
+  if (!lastKey) setState('loading');
   load(true);
   setInterval(function(){ if (!document.hidden) load(false); }, 60000);
 
@@ -1631,20 +1650,6 @@ SOFTWARE.
   document.getElementById('proof-close').addEventListener('click', function(){ dlg.close(); });
   dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
 
-  /* ---------- Live counter: hanya angka dari dokumen publik/statistik ---------- */
-  fetch('https://firestore.googleapis.com/v1/projects/bgn-data/databases/(default)/documents/publik/statistik?key=AIzaSyAvmrl-t-bCKYYn2cKhieObZStXZ-Me7QY')
-    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(doc){
-      var f = (doc.fields && doc.fields.tersambung) || {};
-      var n = parseInt(f.integerValue || f.doubleValue || 0, 10);
-      if (!(n > 0)) return;
-      var box = document.getElementById('live-count'), num = document.getElementById('lc-num');
-      box.hidden = false;
-      if (reduce) { num.textContent = n; return; }
-      var t0 = null, dur = 1400;
-      requestAnimationFrame(function tick(t){ if(!t0) t0 = t; var k = Math.min(1,(t-t0)/dur); num.textContent = Math.round(n*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(tick); });
-    })
-    .catch(function(){ /* belum ada data atau aturan belum dibuka: penghitung tetap tersembunyi */ });
 
   /* ---------- Pintu catatan teknisi: ketuk tanda © 3 kali dengan cepat ---------- */
   var taps = [];
