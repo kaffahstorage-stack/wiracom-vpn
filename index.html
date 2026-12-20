@@ -575,6 +575,15 @@ h3{font-weight:600}
 @keyframes au2{0%{transform:translate3d(6vw,calc(var(--py,0px) * -1),0) rotate(10deg);opacity:.4}50%{opacity:.95}100%{transform:translate3d(-8vw,calc(var(--py,0px) * -1),0) rotate(3deg);opacity:.6}}
 @keyframes au3{0%{transform:translate3d(0,0,0) scale(1);opacity:.5}100%{transform:translate3d(10vw,-8vh,0) scale(1.25);opacity:.9}}
 #bgnet{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+/* tekstur halus + pinggiran gelap (vignette) di atas semua lapisan latar */
+.field::after{display:block!important;content:"";position:absolute;inset:0;mask-image:none;opacity:1;
+  background:radial-gradient(130% 95% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:auto,180px 180px}
+/* cahaya lembut yang mengikuti kursor (hanya laptop/PC) */
+.spot{position:absolute;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(94,242,184,.10),rgba(45,212,200,.04) 38%,transparent 66%);opacity:0;transition:opacity .6s;will-change:transform}
+.spot.on{opacity:1}
 /* sorotan cahaya di bagian penting */
 #jaringan,#harga,#pesan{position:relative}
 #jaringan::before,#harga::before,#pesan::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:10%;height:90%;pointer-events:none;background:linear-gradient(155deg,transparent 30%,rgba(94,242,184,.07) 44%,rgba(205,255,236,.13) 48%,rgba(94,242,184,.06) 52%,transparent 64%);animation:secbeam 14s ease-in-out infinite alternate}
@@ -829,7 +838,7 @@ h2{color:var(--white)}
 </style>
 </head>
 <body>
-<div class="field" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div><canvas id="bgnet"></canvas></div>
+<div class="field" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div><canvas id="bgnet"></canvas><div class="spot"></div></div>
 
 
 <div class="nav wrap">
@@ -1696,12 +1705,12 @@ SOFTWARE.
   var c = document.getElementById('bgnet'); if (!c || !c.getContext) return;
   var x = c.getContext('2d'), dpr = Math.min(1.5, window.devicePixelRatio || 1), W = 0, H = 0, P = [], pulses = [], D = 160;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var run = true, last = 0, spawn = 0, mouse = null, field = document.querySelector('.field'), skip = false;
+  var run = true, last = 0, spawn = 0, mouse = null, HUB = {x: 0, y: 0}, clock = 0, spot = document.querySelector('.spot'), field = document.querySelector('.field'), skip = false;
   var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
   function size(){
-    W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    W = innerWidth; H = innerHeight; HUB = W < 760 ? {x: W * .86, y: H * .46} : {x: W * .86, y: H * .74}; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
     var n = Math.round(Math.max(coarse ? 16 : 24, Math.min(coarse ? 34 : 72, W * H / (coarse ? 26000 : 21000)))); P = [];
-    for (var i = 0; i < n; i++) P.push({x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18, r: Math.random() * 1.3 + .7, hub: Math.random() < .12});
+    for (var i = 0; i < n; i++) P.push({x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18, r: Math.random() * 1.3 + .7, hub: Math.random() < .2});
     pulses = []; if (reduce) draw(0);
   }
   function draw(dt){
@@ -1709,6 +1718,13 @@ SOFTWARE.
     var i, j, a, b, dx, dy, d;
     for (i = 0; i < P.length; i++){ a = P[i]; a.x += a.vx * dt / 16; a.y += a.vy * dt / 16;
       if (a.x < -20) a.x = W + 20; else if (a.x > W + 20) a.x = -20; if (a.y < -20) a.y = H + 20; else if (a.y > H + 20) a.y = -20; }
+    clock += dt;
+    // jalur tipis dari tiap dapur (simpul terang) ke pusat BGN
+    x.lineWidth = .8;
+    for (i = 0; i < P.length; i++){ a = P[i]; if (!a.hub) continue;
+      var lg = x.createLinearGradient(a.x, a.y, HUB.x, HUB.y); lg.addColorStop(0, 'rgba(111,227,177,.16)'); lg.addColorStop(1, 'rgba(111,227,177,.05)');
+      x.strokeStyle = lg; x.setLineDash([2, 6]); x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(HUB.x, HUB.y); x.stroke(); }
+    x.setLineDash([]);
     x.lineWidth = .7;
     for (i = 0; i < P.length; i++) for (j = i + 1; j < P.length; j++){
       a = P[i]; b = P[j]; dx = a.x - b.x; dy = a.y - b.y; d = dx * dx + dy * dy;
@@ -1716,17 +1732,27 @@ SOFTWARE.
     }
     if (mouse) for (i = 0; i < P.length; i++){ a = P[i]; dx = a.x - mouse.x; dy = a.y - mouse.y; d = Math.sqrt(dx * dx + dy * dy);
       if (d < 200){ x.strokeStyle = 'rgba(160,255,220,' + ((1 - d / 200) * .35).toFixed(3) + ')'; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(mouse.x, mouse.y); x.stroke(); } }
-    for (i = pulses.length - 1; i >= 0; i--){ var q = pulses[i]; q.t += dt / q.dur; a = P[q.a]; b = P[q.b];
+    for (i = pulses.length - 1; i >= 0; i--){ var q = pulses[i]; q.t += dt / q.dur; a = P[q.a]; b = q.b < 0 ? HUB : P[q.b];
       dx = a.x - b.x; dy = a.y - b.y;
-      if (q.t >= 1 || dx * dx + dy * dy > D * D * 1.3){ pulses.splice(i, 1); continue; }
+      if (q.t >= 1 || (q.b >= 0 && dx * dx + dy * dy > D * D * 1.3)){ pulses.splice(i, 1); continue; }
       var px = a.x + (b.x - a.x) * q.t, py = a.y + (b.y - a.y) * q.t, g = x.createRadialGradient(px, py, 0, px, py, 9);
       g.addColorStop(0, 'rgba(210,255,238,.95)'); g.addColorStop(.35, 'rgba(111,227,177,.45)'); g.addColorStop(1, 'rgba(111,227,177,0)');
       x.fillStyle = g; x.beginPath(); x.arc(px, py, 9, 0, 6.283); x.fill(); }
     for (i = 0; i < P.length; i++){ a = P[i];
       if (a.hub){ x.fillStyle = 'rgba(111,227,177,.12)'; x.beginPath(); x.arc(a.x, a.y, a.r * 5, 0, 6.283); x.fill(); }
       x.fillStyle = a.hub ? 'rgba(190,255,230,.85)' : 'rgba(150,240,205,.6)'; x.beginPath(); x.arc(a.x, a.y, a.hub ? a.r + 1 : a.r, 0, 6.283); x.fill(); }
+    // pusat BGN: inti bercahaya dengan gelombang yang memancar
+    var hg = x.createRadialGradient(HUB.x, HUB.y, 0, HUB.x, HUB.y, 70);
+    hg.addColorStop(0, 'rgba(160,255,222,.30)'); hg.addColorStop(1, 'rgba(94,242,184,0)');
+    x.fillStyle = hg; x.beginPath(); x.arc(HUB.x, HUB.y, 70, 0, 6.283); x.fill();
+    for (var k = 0; k < 2; k++){ var ph = ((clock / 3200) + k / 2) % 1;
+      x.strokeStyle = 'rgba(111,227,177,' + ((1 - ph) * .28).toFixed(3) + ')'; x.lineWidth = 1;
+      x.beginPath(); x.arc(HUB.x, HUB.y, 10 + ph * 60, 0, 6.283); x.stroke(); }
+    x.fillStyle = 'rgba(220,255,242,.95)'; x.beginPath(); x.arc(HUB.x, HUB.y, 3.2, 0, 6.283); x.fill();
   }
   function addPulse(){
+    if (Math.random() < .45){ var hs = []; for (var h = 0; h < P.length; h++) if (P[h].hub) hs.push(h);
+      if (hs.length){ pulses.push({a: hs[Math.random() * hs.length | 0], b: -1, t: 0, dur: 2600 + Math.random() * 1600}); return; } }
     for (var k = 0; k < 8; k++){ var i = Math.random() * P.length | 0, best = -1, bd = D * D;
       for (var j = 0; j < P.length; j++){ if (j === i) continue; var dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, d = dx * dx + dy * dy; if (d < bd && d > 900){ bd = d; best = j; } }
       if (best >= 0){ pulses.push({a: i, b: best, t: 0, dur: 1200 + Math.random() * 900}); return; } }
@@ -1735,13 +1761,13 @@ SOFTWARE.
     if (!run) return;
     if (coarse){ skip = !skip; if (skip){ requestAnimationFrame(frame); return; } } // HP: 30 fps cukup untuk gerakan pelan
     var dt = Math.min(64, last ? t - last : 16); last = t;
-    spawn -= dt; if (spawn <= 0 && pulses.length < 6){ addPulse(); spawn = 450 + Math.random() * 700; }
+    spawn -= dt; if (spawn <= 0 && pulses.length < 8){ addPulse(); spawn = 450 + Math.random() * 700; }
     draw(dt); requestAnimationFrame(frame);
   }
   size(); draw(0); addEventListener('resize', function(){ clearTimeout(size.t); size.t = setTimeout(size, 200); });
   if (window.matchMedia && matchMedia('(hover: hover)').matches){
-    addEventListener('pointermove', function(e){ mouse = {x: e.clientX, y: e.clientY}; }, {passive: true});
-    document.addEventListener('pointerleave', function(){ mouse = null; });
+    addEventListener('pointermove', function(e){ mouse = {x: e.clientX, y: e.clientY}; if (spot){ spot.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)'; spot.classList.add('on'); } }, {passive: true});
+    document.addEventListener('pointerleave', function(){ mouse = null; if (spot) spot.classList.remove('on'); });
   }
   addEventListener('scroll', function(){ field.style.setProperty('--py', (scrollY * -0.06).toFixed(1) + 'px'); }, {passive: true});
   if (reduce) return;
