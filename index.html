@@ -900,6 +900,15 @@ h2{color:var(--white)}
 @media (max-width:900px){.gal-grid{grid-template-columns:1fr 1fr}.gal-card.wide{grid-column:1/-1}}
 @media (max-width:560px){.gal-grid{grid-template-columns:1fr}.gal-x{right:8px;top:8px}.gal-nav.prev{left:6px}.gal-nav.next{right:6px}.gal-dialog img{border-radius:20px 20px 0 0}}
 @media (prefers-reduced-motion:reduce){.gal-card,.gal-dialog[open]{animation:none}.gal-shot img,.gal-card{transition:none}}
+/* ---- Menu kaca (gaya Liquid Glass) + pudar di atas layar ---- */
+.nav::before{content:"";position:fixed;left:0;right:0;top:0;height:86px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(4,8,7,.94) 0,rgba(4,8,7,.8) 45%,rgba(4,8,7,0));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.nav .glass{border:0;background:radial-gradient(130px 60px at 18% 100%,rgba(18,128,90,.42),transparent),radial-gradient(130px 60px at 80% 0,rgba(23,96,138,.4),transparent),rgba(10,40,30,.5);-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);box-shadow:0 12px 32px -8px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.16),inset 1.5px 1.5px 1px rgba(255,255,255,.45),inset -1.5px -1.5px 1px rgba(255,255,255,.28),inset 0 0 14px rgba(255,255,255,.06)}
+@media (prefers-reduced-transparency:reduce){.nav .glass{background:#0a1a14}}
+@media (max-width:920px){
+  .wa-float{width:50px;height:50px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 10px 22px -8px rgba(37,211,102,.6),0 0 0 4px rgba(37,211,102,.12);transition:opacity .25s,transform .25s,visibility .25s}
+  .wa-float svg{width:26px;height:26px}
+  .wa-float.sembunyi{opacity:0;visibility:hidden;transform:scale(.7)}
+}
 </style>
 </head>
 <body>
@@ -1006,7 +1015,7 @@ h2{color:var(--white)}
   <section id="statistik" class="reveal" aria-label="Statistik pemasangan Wiracom">
     <div class="stat-grid">
       <div class="stat"><small>Dapur tersambung ke pusat BGN</small><b data-stat="done">–</b><span>diperbarui otomatis dari data pemasangan</span></div>
-      <div class="stat"><small>Wilayah sudah terlayani</small><b data-stat="wil">–</b><span>dari 7 wilayah layanan di Kalimantan Selatan</span></div>
+      <div class="stat"><small>Wilayah sudah terlayani</small><b data-stat="wil">–</b><span>kabupaten/kota di Kalimantan Selatan</span></div>
       <div class="stat"><small>Dipasang bulan ini</small><b data-stat="month">–</b><span data-stat="month-note">dapur selesai bulan ini</span></div>
       <div class="stat"><small>Pemasangan terakhir</small><b data-stat="last" class="stat-word">–</b><span data-stat="last-note">menunggu data</span></div>
     </div>
@@ -1160,7 +1169,7 @@ h2{color:var(--white)}
         <p class="profile-live" data-stat="profile"></p>
       </div>
       <div class="values">
-        <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Tim lokal Kalsel</b><p>Melayani 7 wilayah dan datang langsung ke lokasi dapur.</p></div>
+        <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Tim lokal Kalsel</b><p>Melayani 8 wilayah dan datang langsung ke lokasi dapur.</p></div>
         <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Sesuai panduan BGN</b><p>Setup VPN dan agen dijalankan sampai status di dashboard pusat hijau.</p></div>
         <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><b>Tercatat rapi</b><p>Setiap PC diberi nama dan dicatat di Berita Acara Serah Terima.</p></div>
         <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="9" rx="1.5"/><rect x="9" y="11" width="13" height="9" rx="1.5"/><path d="M6 16h2M17 8h-2"/></svg></span><b>Tidak ditinggal</b><p>Setelah pemasangan, dukungan jarak jauh lewat TeamViewer.</p></div>
@@ -1986,6 +1995,16 @@ SOFTWARE.
   document.addEventListener('click', function(e){ if (nav.classList.contains('open') && !nav.contains(e.target)) set(false); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); b.focus(); } });
   addEventListener('scroll', function(){ if (nav.classList.contains('open')) set(false); }, {passive: true});
+})();
+</script>
+<script>
+/* tombol WhatsApp melayang (HP): sembunyi di layar pertama dan di formulir, karena di sana sudah ada tombol WhatsApp */
+(function(){
+  var w = document.querySelector('.wa-float'), f = document.querySelector('#pesan form') || document.getElementById('pesan'), t = 0;
+  if (!w) return;
+  function cek(){ t = 0; var r = f && f.getBoundingClientRect(); w.classList.toggle('sembunyi', scrollY < innerHeight * .9 || !!(r && r.top < innerHeight - 40 && r.bottom > innerHeight * .3)); }
+  addEventListener('scroll', function(){ if (!t) t = requestAnimationFrame(cek); }, {passive: true});
+  addEventListener('resize', cek); cek();
 })();
 </script>
 </body>
