@@ -231,7 +231,11 @@ h1 i{display:inline-block;font-style:normal}
 .pt button i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 16px/1 var(--h);color:var(--tx);background:rgba(4,20,14,.88);box-shadow:0 0 0 1.5px var(--em),0 0 20px rgba(0,229,160,.6);transition:transform .3s}
 .pt button:hover i{transform:scale(1.15)}.pt button[aria-pressed=true] i{background:var(--tx);color:var(--dk);transform:scale(1.2)}
 .info{border-left:2px solid var(--cy);padding-left:30px;min-height:430px}
-.info h3{font-size:clamp(30px,3.2vw,44px)}.info>p{margin:12px 0 22px;color:var(--cy);font-weight:600}
+.info h3{font-size:clamp(30px,3.2vw,44px)}.rc{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:16.5px;color:#C9D8D1}
+.rc p{display:flex;align-items:center}.rc p b{font:700 24px/1 var(--h);color:var(--ne);margin-right:8px}.rc .bl b{color:#FFC857}.rc .bl .led{background:#FFC857;box-shadow:0 0 12px #FFC857}.rc .ok b{color:var(--t2)}
+.rb{flex:1 0 100%;display:flex;gap:4px;height:8px}.rb i{border-radius:4px;background:linear-gradient(90deg,var(--em),var(--ne));box-shadow:0 0 16px rgba(0,229,160,.6)}.rb i+i{background:#FFC857;box-shadow:none}
+.info .rc{margin:18px 0 22px;flex-direction:column}.info .rb{flex:0 0 8px}
+.tot{margin-top:26px;max-width:560px;min-height:44px}
 .info ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .info li{padding:11px 0;border-top:1px solid rgba(255,255,255,.1);display:flex;align-items:center;font-size:16px;animation:masuk .5s both;animation-delay:calc(var(--i)*50ms)}
 .info li time{margin-left:auto;color:var(--t2);font-size:14.5px}
@@ -462,7 +466,8 @@ summary{font-size:18.5px}details p{padding-right:10px}.info{padding-left:20px}.f
 
 <section id="wilayah"><div class="w">
   <h2 class="rv">Sudah menyala di <span data-n="wil">9</span> wilayah.</h2>
-  <p class="sub rv">Pilih wilayah di peta untuk melihat dapurnya.</p>
+  <div class="tot rv" id="tot"></div>
+  <p class="sub rv">Pilih wilayah di peta untuk melihat rincian dan daftar dapurnya.</p>
   <div class="wil"><div class="pt rv" id="peta" role="group" aria-label="Peta Kalimantan Selatan"></div>
     <div class="info" aria-live="polite" id="info"><h3>Memuat data…</h3></div></div>
   <nav class="lw" aria-label="Halaman per wilayah"><a href="/wilayah/banjarbaru/">Banjarbaru</a><a href="/wilayah/banjarmasin/">Banjarmasin</a><a href="/wilayah/martapura/">Martapura</a><a href="/wilayah/pelaihari/">Pelaihari</a><a href="/wilayah/hulu-sungai-selatan/">Hulu Sungai Selatan</a><a href="/wilayah/hulu-sungai-tengah/">Hulu Sungai Tengah</a><a href="/wilayah/hulu-sungai-utara/">Hulu Sungai Utara</a><a href="/wilayah/tapin/">Tapin</a></nav>
@@ -625,6 +630,7 @@ summary{font-size:18.5px}details p{padding-right:10px}.info{padding-left:20px}.f
     $('feed').innerHTML = d.slice(0, 6).map(function(p){ return '<li><i class="led"></i><span>' + esc(p.nama) + '<small>' + esc(p.wil) + '</small></span><time>' + tgl(p.t) + '</time></li>'; }).join('');
     var ps = l.map(function(p){ return '<span><i class="led ' + p.st + '"></i>' + esc(p.nama) + '</span>'; }).join('');
     $('pita').innerHTML = ps + ps; $('pita').style.setProperty('--dur', l.length * 2.6 + 's');
+    $('tot').innerHTML = rinci(c.done, l.length - c.done);
     grafik(d.slice().reverse()); peta();
     lihat($('kon'), function(v){ if (v) $('busur').style.setProperty('--v', c.done / l.length * 100); }, {threshold: .3});
   }
@@ -647,11 +653,15 @@ summary{font-size:18.5px}details p{padding-right:10px}.info{padding-left:20px}.f
       Object.keys(MARK).filter(function(w){ return N[w]; }).map(function(w){ return '<button data-w="' + w + '" aria-label="' + w + ', ' + N[w] + ' dapur" style="left:' + MARK[w][0] / 6.4 + '%;top:' + MARK[w][1] / 8 + '%"><i>' + N[w] + '</i></button>'; }).join('');
     var top = Object.keys(N).sort(function(a, b){ return N[b] - N[a]; })[0]; pilihWil(pilih || top);
   }
+  function rinci(a, b){
+    return '<div class="rc"><div class="rb" aria-hidden="true"><i style="flex:' + a + '"></i><i style="flex:' + b + '"></i></div>' +
+      '<p><i class="led"></i><b>' + a + '</b> dapur sudah tersambung</p><p class="' + (b ? 'bl' : 'ok') + '"><i class="led wait"></i><b>' + b + '</b> dapur belum tersambung</p></div>';
+  }
   function pilihWil(w){
     if (!w) return; pilih = w;
     all('[data-w]', $('peta')).forEach(function(e){ var o = e.dataset.w === w; if (e.tagName === 'BUTTON') e.setAttribute('aria-pressed', o); else e.classList.toggle('on', o); });
     var l = LIST.filter(function(p){ return p.wil === w; }).sort(function(a, b){ return b.t - a.t; });
-    $('info').innerHTML = '<h3>' + esc(w === 'Banjar' ? 'Kabupaten Banjar' : w) + '</h3><p>' + (N[w] ? N[w] + ' dapur tersambung' : 'Belum ada dapur tersambung') + '</p>' + (l.length ? '<ul>' + l.map(function(p, i){ return '<li style="--i:' + i + '"><i class="led ' + p.st + '"></i>' + esc(p.nama) + '<time>' + (p.t && p.st === 'done' ? tgl(p.t) : LED[p.st] || '') + '</time></li>'; }).join('') + '</ul>' : '<a href="#pesan" class="btn bs">Jadi yang pertama di sini</a>');
+    $('info').innerHTML = '<h3>' + esc(w === 'Banjar' ? 'Kabupaten Banjar' : w) + '</h3>' + rinci(N[w] || 0, l.length - (N[w] || 0)) + (l.length ? '<ul>' + l.map(function(p, i){ return '<li style="--i:' + i + '"><i class="led ' + p.st + '"></i>' + esc(p.nama) + '<time>' + (p.t && p.st === 'done' ? tgl(p.t) : LED[p.st] || '') + '</time></li>'; }).join('') + '</ul>' : '<a href="#pesan" class="btn bs">Jadi yang pertama di sini</a>');
   }
   $('peta').addEventListener('click', function(e){ var t = e.target.closest('[data-w]'); if (t) pilihWil(t.dataset.w); });
 
