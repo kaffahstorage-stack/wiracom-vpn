@@ -1469,17 +1469,25 @@ h2{color:var(--white)}
     </div>
 
     <form id="book-form" class="glass" novalidate>
-      <div class="f full">
+      <div class="f">
         <label for="sppg">Nama SPPG</label>
         <input id="sppg" name="sppg" required placeholder="Contoh: SPPG Banjarbaru Utara">
       </div>
       <div class="f">
-        <label for="ksppg">Nama K SPPG</label>
+        <label for="idsppg">ID SPPG</label>
+        <input id="idsppg" name="idsppg" required autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </div>
+      <div class="f full">
+        <label for="ksppg">Nama K.SPPG</label>
         <input id="ksppg" name="ksppg" required autocomplete="name">
       </div>
       <div class="f">
-        <label for="hp">Nomor HP K SPPG</label>
-        <input id="hp" name="hp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08…">
+        <label for="hp">Nomor HP K.SPPG</label>
+        <input id="hp" name="hp" type="tel" inputmode="tel" required autocomplete="tel" placeholder="08…">
+      </div>
+      <div class="f">
+        <label for="email">Email K.SPPG</label>
+        <input id="email" name="email" type="email" inputmode="email" required autocomplete="email" placeholder="nama@gmail.com">
       </div>
       <div class="f full">
         <label for="alamat">Alamat dapur</label>
@@ -1938,13 +1946,17 @@ SOFTWARE.
     var lines = [
       'Halo Wiracom, saya ingin pesan pemasangan VPN ke pusat BGN.',
       '',
-      'Nama SPPG: ' + v('sppg'),
-      'K SPPG: ' + v('ksppg') + (v('hp') ? ' (' + v('hp') + ')' : ''),
-      'Alamat: ' + v('alamat'),
-      'Jumlah dapur: ' + (v('jumlah') || '1'),
-      'Tanggal diinginkan: ' + (tgl || 'secepatnya')
+      'Nama SPPG : ' + v('sppg'),
+      'ID SPPG : ' + v('idsppg'),
+      'Nama K.SPPG : ' + v('ksppg'),
+      'No HP K.SPPG : ' + v('hp'),
+      'Email K.SPPG : ' + v('email'),
+      '',
+      'Alamat dapur : ' + v('alamat'),
+      'Jumlah dapur : ' + (v('jumlah') || '1'),
+      'Tanggal diinginkan : ' + (tgl || 'secepatnya')
     ];
-    if (v('catatan')) lines.push('Catatan: ' + v('catatan'));
+    if (v('catatan')) lines.push('Catatan : ' + v('catatan'));
     return lines;
   }
   function pratinjau(){ document.getElementById('wa-prev').textContent = susunPesan().join('\n').replace(/: (?=\n|$)/g, ': …'); }
@@ -1968,14 +1980,16 @@ SOFTWARE.
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var v = function(id){ return document.getElementById(id).value.trim(); };
-    var missing = [];
-    if(!v('sppg')) missing.push('nama SPPG');
-    if(!v('ksppg')) missing.push('nama K SPPG');
-    if(!v('alamat')) missing.push('alamat dapur');
-    if(missing.length){
-      err.textContent = 'Lengkapi dulu: ' + missing.join(', ') + '.';
-      var first = !v('sppg') ? 'sppg' : (!v('ksppg') ? 'ksppg' : 'alamat');
-      document.getElementById(first).focus();
+    var WAJIB = [['sppg', 'nama SPPG'], ['idsppg', 'ID SPPG'], ['ksppg', 'nama K.SPPG'], ['hp', 'nomor HP K.SPPG'], ['email', 'email K.SPPG'], ['alamat', 'alamat dapur']];
+    var kosong = WAJIB.filter(function(w){ return !v(w[0]); });
+    if (kosong.length){
+      err.textContent = 'Lengkapi dulu: ' + kosong.map(function(w){ return w[1]; }).join(', ') + '.';
+      document.getElementById(kosong[0][0]).focus();
+      return;
+    }
+    if (!document.getElementById('email').checkValidity()){
+      err.textContent = 'Email K.SPPG belum benar. Contoh: nama@gmail.com';
+      document.getElementById('email').focus();
       return;
     }
     err.textContent = '';
