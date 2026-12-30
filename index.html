@@ -909,6 +909,122 @@ h2{color:var(--white)}
   .wa-float svg{width:26px;height:26px}
   .wa-float.sembunyi{opacity:0;visibility:hidden;transform:scale(.7)}
 }
+/* ===== Upgrade 30 Des 2026: alur bergerak, hitung harga, pratinjau WA, HP lebih ringkas ===== */
+.hero-facts a{color:inherit;text-decoration:underline;text-decoration-color:rgba(111,227,177,.5);text-underline-offset:4px}
+.panel{margin-right:0}
+.panel-body{padding-right:22px}
+.chart-card{border-right:1px solid rgba(255,255,255,.07);border-radius:14px 14px 0 0}
+
+/* alur */
+#alur{padding:130px 0 0}
+.jr-pin{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.jr-text h2{margin-bottom:36px}
+.jr-steps{list-style:none;margin:0;padding:0;display:grid;gap:26px;position:relative}
+.jr-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;position:relative}
+.jr-steps li:not(:last-child)::before,.jr-steps li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:-26px;width:2px;background:rgba(140,255,215,.14)}
+.jr-steps li:not(:last-child)::after{background:var(--mint);transform:scaleY(var(--f,1));transform-origin:top}
+.jr-n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--mint);background:#0b1512;border:2px solid var(--mint);position:relative;z-index:1;transition:background .35s,color .35s,border-color .35s}
+.jr-steps p{color:var(--ink-soft);font-size:16px;margin-top:4px}
+.jr-scene{width:100%;height:auto;overflow:hidden}
+.jr-scene text{font-family:'Plus Jakarta Sans',sans-serif}
+.jr-sign{font-size:14px;font-weight:700;fill:#f2f7f5}.jr-lab{font-size:15px;font-weight:600;fill:#c3cfca}.jr-ct{font-size:15.5px;font-weight:600;fill:#eaf7f1}.jr-ct.dk{fill:#04140e}.jr-ct.mt{fill:#6fe3b1;font-weight:700}
+.jr-vt{font-size:15px;font-weight:800;fill:#0f6b4e}.jr-dt{font-size:17px;font-weight:700;fill:#0c1f18}.jr-dp{font-size:13px;font-weight:700;fill:#0f6b4e}
+.jr-pipe{fill:none;stroke:rgba(140,255,215,.1);stroke-width:16;stroke-linecap:round}
+.jr-vpn{fill:none;stroke:#6fe3b1;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--p3,1))}
+.jr-data{fill:none;stroke:#eafff6;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 27;animation:lvflow 1s linear infinite;opacity:calc((var(--p3,1) - .9)*10)}
+.jr-vl{opacity:var(--p3,1)}
+.jr-rack circle{fill:color-mix(in srgb,#6fe3b1 calc(var(--p3,1)*100%),#3a4a44)}
+.jr-van{transform:translateX(calc((1 - var(--p2,1))*360px))}
+.jr-pc{transform:translate(calc((1 - var(--pc,1))*150px),calc(var(--pc,1)*(1 - var(--pc,1))*-150px));opacity:calc(var(--pc,1)*12)}
+.jr-led{fill:color-mix(in srgb,#6fe3b1 calc(var(--p3,1)*100%),#e2c58b)}
+.jr-chat{opacity:calc(1 - var(--p3,1)*4)}
+.jr-c1,.jr-c2{transform-box:fill-box;transform-origin:0 100%}
+.jr-c2{transform-origin:100% 100%;opacity:calc((var(--p1,1) - .55)*5);transform:scale(calc(.8 + var(--p1,1)*.2))}
+.jr-stat{opacity:calc((var(--p3,1) - .2)*5);transform:translateY(calc((1 - var(--p3,1))*20px))}
+.jr-ok{opacity:calc((var(--p3,1) - .92)*13)}
+.jr-doc{opacity:calc(var(--p4,1)*5);transform:translateY(calc((1 - var(--pd,1))*70px)) rotate(calc((1 - var(--pd,1))*-7deg - 2deg));transform-box:fill-box;transform-origin:50% 100%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.jr-sig{stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--ps,1))}
+#alur.jalan{padding:0;margin-top:90px;height:420vh}
+#alur.jalan .jr-pin{position:sticky;top:0;height:100vh;height:100svh;padding-top:70px}
+#alur.jalan .jr-steps li>div{opacity:.42;transition:opacity .35s}
+#alur.jalan .jr-steps li.on>div{opacity:1}
+#alur.jalan .jr-steps li:not(.on):not(.past) .jr-n{border-color:rgba(140,255,215,.25);color:var(--ink-soft)}
+.jr-steps li.past .jr-n{background:var(--mint);color:#04140e}
+@media (max-width:920px){
+  .jr-pin{grid-template-columns:minmax(0,1fr);gap:20px}
+  .jr-text{display:contents}
+  .jr-text h2{margin:0}
+  .jr-scene{order:1;max-width:560px;margin:0 auto}
+  .jr-steps{order:2}
+  #alur.jalan{height:360vh;margin-top:60px}
+  #alur.jalan .jr-pin{align-content:center}
+  #alur.jalan .jr-steps{display:block;height:128px}
+  #alur.jalan .jr-steps li{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}
+  #alur.jalan .jr-steps li::before,#alur.jalan .jr-steps li::after{display:none}
+  #alur.jalan .jr-steps li.on{opacity:1;transform:none}
+}
+
+/* terminal: baris muncul seperti sedang diketik */
+.tile-vpn .term{margin-top:0;flex:1;font-size:16px;line-height:2.3}
+.rv-card .term .line{clip-path:inset(0 100% 0 0)}
+.rv-card.in .term .line{animation:ketik .7s steps(28) forwards;animation-delay:calc(var(--i)*.65s + .5s)}
+.rv-card.in .term .ok{animation-duration:.01s}
+@keyframes ketik{to{clip-path:inset(0 0 0 0)}}
+
+/* tangkapan layar menegak saat digulir */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .proof .browser.rv-card{animation:tegak linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  @keyframes tegak{from{transform:perspective(1200px) rotateX(24deg) scale(.92)}to{transform:perspective(1200px) rotateX(0) scale(1)}}
+}}
+
+/* hitung harga */
+.calc{display:grid;gap:14px;padding:18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09)}
+.calc-q,.calc-t{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.calc-q>span{font-weight:600}
+.calc-t span{color:var(--ink-soft)}
+.calc-t b{font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.calc-note{font-size:14.5px;color:var(--ink-soft)}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(111,227,177,.55);background:none;color:var(--mint);font:600 22px/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.stepper button:hover:not(:disabled){background:rgba(111,227,177,.1)}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper output{min-width:44px;text-align:center;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+
+/* pratinjau pesan WhatsApp */
+.wa-prev small{display:block;font-size:14px;color:var(--ink-soft);margin-bottom:8px}
+.wa-prev p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;padding:14px 16px;border-radius:16px 16px 4px 16px;background:#0f4a38;color:#eafff6}
+
+/* galeri satu foto: gambar besar, keterangan di samping */
+.gal-filter[hidden]{display:none}
+@media (min-width:901px){.gal-grid.solo{display:block}.solo .gal-card{display:grid;grid-template-columns:2fr 1fr}.solo .gal-body{align-self:end;padding:32px}.solo .gal-body h3{font-size:24px}}
+@media (max-width:980px){.wa-prev{display:none}}
+
+/* HP: lebih ringkas */
+@media (max-width:640px){
+  .hero .panel{display:none}
+  .hero{padding:32px 20px}
+  .hero-copy{padding:0}
+  .ticker{margin-top:28px}
+  section{padding-top:84px}
+  #jaringan .feed{display:none}
+  .recent-list li:nth-child(n+4){display:none}
+  .tile{padding:22px}
+  .tile-sm .viz,.tile-wide .viz{display:none}
+  .tile .ico{display:none}
+  .tile h3{margin-top:0}
+  .tile-vpn .term{font-size:12px;line-height:1.9;padding:14px}
+  .price small{display:block;margin:8px 0 0}
+  .values{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .values div{padding:16px}
+  .values span{width:36px;height:36px}
+  .values b{font-size:15.5px}.values p{font-size:14px;line-height:1.5}
+  .doc{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:16px}
+  .doc span{grid-row:span 2}
+  .plan,form{padding:22px}
+  .plan .btn,.form-foot .btn{width:100%}
+}
+@media (max-width:350px){.nav-mob a.nav-ico{display:none}.plan,.area-map,.recent{min-width:0}.plan{padding:18px}.price{font-size:34px}.calc-q{flex-wrap:wrap}.spec-grid,.values{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.jr-data{animation:none}.rv-card .term .line{clip-path:none;animation:none!important}}
 </style>
 </head>
 <body>
@@ -927,11 +1043,11 @@ h2{color:var(--white)}
       <button type="button" class="nav-ico nav-burger" id="nav-burger" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     </div>
     <div class="nav-links" id="nav-links">
-      <a href="#layanan">Layanan</a>
       <a href="#alur">Alur kerja</a>
-      <a href="#wilayah">Wilayah</a>
-      <a href="#bukti">Bukti</a>
+      <a href="#layanan">Layanan</a>
       <a href="#harga">Harga</a>
+      <a href="#bukti">Bukti</a>
+      <a href="#wilayah">Wilayah</a>
       <a href="#tanya">Tanya jawab</a>
       <a href="#pesan" class="btn btn-main">Pesan pemasangan</a>
       <a href="https://wa.me/6282337354131" class="btn btn-line" target="_blank" rel="noopener">Chat WA</a>
@@ -953,7 +1069,7 @@ h2{color:var(--white)}
       </div>
       <p class="live-count" id="live-count" hidden><span class="pulse" aria-hidden="true"></span><span><b id="lc-num">0</b> dapur sudah tersambung ke pusat BGN</span><small>diperbarui otomatis</small></p>
       <div class="hero-facts">
-        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sudah termasuk PC</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><a href="#harga">Rp 7.000.000 per dapur, sudah termasuk PC</a></span>
         <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sesuai panduan BGN</span>
         <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ada Berita Acara</span>
       </div>
@@ -1021,68 +1137,68 @@ h2{color:var(--white)}
     </div>
   </section>
 
-  <!-- JARINGAN -->
-  <section id="jaringan" class="reveal">
-    <div class="sec-head">
-      <h2>Satu jaringan,<br>semua dapur terpantau.</h2>
-      <p class="muted">Setiap titik adalah dapur SPPG dari data kami. Hijau sudah tersambung ke pusat BGN, oranye sedang dipasang, abu-abu masih antre.</p>
-    </div>
-    <div class="net-grid">
-      <div class="map card-g" id="map" role="img" aria-label="Dapur SPPG yang tersambung ke server pusat BGN">
-            <div class="map-head">
-              <strong id="map-title">Dapur SPPG ke pusat BGN</strong>
-              <span class="live" id="map-live" hidden>Live</span>
-            </div>
-            <svg viewBox="0 0 520 410" aria-hidden="true">
-              <defs>
-                <linearGradient id="hubg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ee6b4"/><stop offset="1" stop-color="#0d7a66"/></linearGradient>
-              </defs>
-              <g id="nodes"></g>
-              <!-- hub -->
-              <circle class="hub-ring" cx="260" cy="205" r="62"/>
-              <circle cx="260" cy="205" r="54" fill="url(#hubg)" style="filter:drop-shadow(0 0 22px rgba(62,230,180,.55))"/>
-              <circle cx="260" cy="205" r="54" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
-              <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(246 172)">
-                <rect x="0" y="0" width="28" height="9" rx="2.5"/><rect x="0" y="12" width="28" height="9" rx="2.5"/>
-                <path d="M5 4.5h.01M5 16.5h.01"/>
-              </g>
-              <text x="260" y="214" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#fff">Pusat BGN</text>
-              <text x="260" y="231" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="500" font-size="11" fill="rgba(255,255,255,.85)">server VPN</text>
-            </svg>
-            <div class="legend" id="map-legend" aria-hidden="true" hidden><span class="lg-on">Tersambung</span><span class="lg-work">Sedang dipasang</span><span class="lg-off">Belum dipasang</span><span class="lg-note">Diperbarui otomatis</span></div>
-            <div class="map-status" aria-live="polite">
-              <span id="status-text">Memuat data dapur…</span>
-              <span class="count"><span id="count">0</span>/<span id="total">0</span></span>
-            </div>
-          </div>
-      <div class="feed card-g">
-            <h3 class="feed-h">Aktivitas terbaru <span class="live">Live</span></h3>
-            <ol id="feed"><li class="empty">Memuat aktivitas…</li></ol>
-          </div>
-    </div>
-  </section>
 
-  <!-- WILAYAH & TERBARU -->
-  <section id="wilayah" class="reveal">
-    <div class="sec-head">
-      <h2>Sudah bekerja di dapur-dapur<br>Kalimantan Selatan.</h2>
-      <p class="muted">Angka di peta adalah dapur yang sudah tersambung ke pusat BGN di tiap wilayah. Ketuk wilayah untuk melihat dapurnya. Data diperbarui otomatis.</p>
-    </div>
-    <div class="area-grid">
-      <div class="area-map glass">
-        <div class="hexmap" id="tiles" role="group" aria-label="Peta Kalimantan Selatan: jumlah dapur terpasang per kabupaten/kota">
-          <p class="muted">Memuat data wilayah…</p>
-        </div>
-        <div class="hex-legend" aria-hidden="true"><span><i class="h0"></i>0</span><span><i class="h1"></i>1</span><span><i class="h2"></i>2–4</span><span><i class="h3"></i>5+ dapur</span><span><i class="hw"></i>sedang dipasang</span><span><i class="h3" style="border-radius:50%"></i>angka = dapur terpasang</span></div>
-        <p class="map-foot"><span id="area-other"></span><span>Batas wilayah: Badan Informasi Geospasial</span></p>
-        <div class="area-detail" id="area-detail" aria-live="polite" hidden></div>
+  <!-- ALUR: adegan yang bergerak mengikuti gulir (tanpa JS tampil sebagai daftar biasa) -->
+  <section id="alur">
+    <div class="jr-pin">
+      <div class="jr-text">
+        <h2>Empat langkah, dari chat sampai tanda tangan.</h2>
+        <ol class="jr-steps">
+          <li class="on"><span class="jr-n">1</span><div><h3>Booking jadwal</h3><p>Isi formulir atau chat WhatsApp: nama SPPG, alamat, dan kontak K SPPG.</p></div></li>
+          <li><span class="jr-n">2</span><div><h3>Kami datang</h3><p>Teknisi datang membawa PC server, cek internet, lalu menyiapkan Ubuntu.</p></div></li>
+          <li><span class="jr-n">3</span><div><h3>VPN dan agen</h3><p>Setup VPN ke pusat BGN dan instalasi agen sampai status di dashboard hijau.</p></div></li>
+          <li><span class="jr-n">4</span><div><h3>Serah terima</h3><p>Berita Acara ditandatangani, nama PC dicatat, dapur siap untuk tahap CCTV.</p></div></li>
+        </ol>
       </div>
-      <div class="recent glass">
-        <h3>Pemasangan terbaru</h3>
-        <ol class="recent-list" id="recent"><li class="recent-empty muted">Memuat…</li></ol>
-      </div>
+      <svg class="jr-scene" viewBox="0 0 600 460" role="img" aria-label="Ilustrasi pemasangan: chat WhatsApp, mobil teknisi mengantar PC ke dapur, jalur VPN tersambung ke pusat BGN, lalu Berita Acara ditandatangani">
+        <defs>
+          <linearGradient id="jrg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a26"/><stop offset="1" stop-color="#121a17"/></linearGradient>
+          <linearGradient id="jrm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7df7c6"/><stop offset="1" stop-color="#2dd4c8"/></linearGradient>
+        </defs>
+        <!-- tanah -->
+        <path d="M0 360H600" stroke="rgba(140,255,215,.28)" stroke-width="2"/>
+        <!-- jalur VPN di bawah tanah -->
+        <path class="jr-pipe" d="M178 340V376Q178 412 214 412H470Q506 412 506 376V350"/>
+        <path class="jr-vpn" pathLength="1" d="M178 340V376Q178 412 214 412H470Q506 412 506 376V350"/>
+        <path class="jr-data" d="M178 340V376Q178 412 214 412H470Q506 412 506 376V350"/>
+        <text class="jr-lab jr-vl" x="342" y="442" text-anchor="middle">Jalur VPN terenkripsi</text>
+        <!-- dapur -->
+        <path d="M28 196L138 142L248 196Z" fill="#17543f"/>
+        <path d="M42 196H234V360H42Z" fill="url(#jrg)" stroke="rgba(140,255,215,.2)" stroke-width="1.5"/>
+        <rect x="42" y="196" width="192" height="26" fill="#1f7a5a"/><text x="138" y="214" text-anchor="middle" class="jr-sign">Dapur SPPG</text>
+        <rect x="60" y="244" width="56" height="116" rx="4" fill="#0b1210" stroke="rgba(140,255,215,.16)"/><circle cx="106" cy="304" r="3" fill="#6fe3b1"/>
+        <rect x="134" y="244" width="86" height="98" rx="6" fill="#07100d" stroke="rgba(140,255,215,.22)"/>
+        <path d="M134 342H220" stroke="#6fe3b1" stroke-opacity=".5" stroke-width="3"/>
+        <!-- pusat BGN -->
+        <rect x="446" y="176" width="120" height="184" rx="12" fill="url(#jrg)" stroke="rgba(140,255,215,.25)" stroke-width="1.5"/>
+        <g fill="#0b1210"><rect x="460" y="192" width="92" height="30" rx="6"/><rect x="460" y="230" width="92" height="30" rx="6"/><rect x="460" y="268" width="92" height="30" rx="6"/></g>
+        <g class="jr-rack"><circle cx="474" cy="207" r="4"/><circle cx="474" cy="245" r="4"/><circle cx="474" cy="283" r="4"/></g>
+        <g stroke="rgba(255,255,255,.14)" stroke-width="3" stroke-linecap="round"><path d="M490 207h48M490 245h48M490 283h48"/></g>
+        <text x="506" y="332" text-anchor="middle" class="jr-sign">Pusat BGN</text>
+        <!-- mobil teknisi -->
+        <g class="jr-van">
+          <path d="M268 348V318L286 284Q289 278 297 278H400Q410 278 410 288V348Z" fill="#e9f3ee"/>
+          <path d="M282 314L296 290H318V314Z" fill="#17302a"/><path d="M326 290V346" stroke="#b9ccc4" stroke-width="2"/>
+          <text x="368" y="322" text-anchor="middle" class="jr-vt">Wiracom</text>
+          <rect x="264" y="336" width="150" height="8" rx="4" fill="#6fe3b1"/>
+          <g fill="#0a0f0d" stroke="#8fa79d" stroke-width="4"><circle cx="300" cy="350" r="12"/><circle cx="382" cy="350" r="12"/></g>
+        </g>
+        <!-- PC server -->
+        <g class="jr-pc"><rect x="156" y="270" width="44" height="70" rx="6" fill="#26352f" stroke="#e2c58b" stroke-width="2"/><path d="M164 282h28M164 291h28" stroke="#0b100e" stroke-width="4" stroke-linecap="round"/><circle class="jr-led" cx="178" cy="324" r="4.5"/></g>
+        <!-- chat -->
+        <g class="jr-chat">
+          <g class="jr-c1"><path d="M52 24H286Q300 24 300 38V62Q300 76 286 76H70L52 92V76Q38 76 38 62V38Q38 24 52 24Z" fill="#1d2a26" stroke="rgba(140,255,215,.2)"/><text x="58" y="56" class="jr-ct">Halo, mau pasang VPN di dapur</text></g>
+          <g class="jr-c2"><path d="M334 72H548Q562 72 562 86V110Q562 124 548 124V140L530 124H334Q320 124 320 110V86Q320 72 334 72Z" fill="#6fe3b1"/><text x="340" y="104" class="jr-ct dk">Siap, kami atur jadwalnya</text></g>
+        </g>
+        <!-- status dashboard -->
+        <g class="jr-stat"><rect x="318" y="66" width="256" height="78" rx="16" fill="#0d1613" stroke="rgba(140,255,215,.3)" stroke-width="1.5"/><text x="338" y="96" class="jr-lab">Setup VPN di dashboard</text><g class="jr-ok"><circle cx="348" cy="120" r="10" fill="#6fe3b1"/><path d="M343 120l4 4 7-8" fill="none" stroke="#04140e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="366" y="126" class="jr-ct mt">Sudah terinstall</text></g></g>
+        <!-- Berita Acara -->
+        <g class="jr-doc"><rect x="60" y="18" width="222" height="258" rx="10" fill="#f4faf7"/><text x="80" y="52" class="jr-dt">Berita Acara</text><text x="80" y="72" class="jr-dt">Serah Terima</text>
+          <g stroke="#c4d3cc" stroke-width="5" stroke-linecap="round"><path d="M82 98h176M82 116h176M82 134h120"/></g>
+          <rect x="80" y="154" width="98" height="28" rx="14" fill="#d5f5e7"/><text x="129" y="173" text-anchor="middle" class="jr-dp">PC: Wira-8</text>
+          <path d="M168 248H262" stroke="#8fa79d" stroke-width="1.5"/><path class="jr-sig" pathLength="1" d="M172 238C182 208 192 204 190 226S184 250 198 230S212 214 214 230S224 238 230 224S240 230 258 220" fill="none" stroke="#0f7a58" stroke-width="3.4" stroke-linecap="round"/></g>
+      </svg>
     </div>
-    <nav class="area-pages" aria-label="Halaman per wilayah"><span>Info pemasangan per wilayah:</span><a href="/wilayah/banjarbaru/">Banjarbaru</a><a href="/wilayah/banjarmasin/">Banjarmasin</a><a href="/wilayah/martapura/">Martapura</a><a href="/wilayah/pelaihari/">Pelaihari</a><a href="/wilayah/hulu-sungai-selatan/">Hulu Sungai Selatan</a><a href="/wilayah/hulu-sungai-tengah/">Hulu Sungai Tengah</a><a href="/wilayah/hulu-sungai-utara/">Hulu Sungai Utara</a><a href="/wilayah/tapin/">Tapin</a></nav>
   </section>
 
   <!-- LAYANAN -->
@@ -1098,12 +1214,12 @@ h2{color:var(--white)}
         <p>Perintah setup dari panduan BGN kami jalankan di terminal Ubuntu, lalu kami cek sampai status di dashboard pusat berubah menjadi terinstall. Jalurnya terenkripsi, jadi data dapur aman saat dikirim.</p>
         <div class="term" aria-label="Contoh proses di terminal">
           <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="line"><span class="p">wira@Wira-8:~$</span> sudo apt update &amp;&amp; sudo apt upgrade -y</div>
-          <div class="line"><span class="p">wira@Wira-8:~$</span> ./setup-linux.sh</div>
-          <div class="line ok">✓ VPN terhubung ke pusat BGN</div>
-          <div class="line"><span class="p">wira@Wira-8:~$</span> ./install-agent.sh</div>
-          <div class="line ok">✓ Agen berhasil terinstall</div>
-          <div class="line"><span class="p">wira@Wira-8:~$</span> <span class="caret" aria-hidden="true"></span></div>
+          <div class="line" style="--i:0"><span class="p">wira@Wira-8:~$</span> sudo apt update &amp;&amp; sudo apt upgrade -y</div>
+          <div class="line" style="--i:1"><span class="p">wira@Wira-8:~$</span> ./setup-linux.sh</div>
+          <div class="line ok" style="--i:2">✓ VPN terhubung ke pusat BGN</div>
+          <div class="line" style="--i:3"><span class="p">wira@Wira-8:~$</span> ./install-agent.sh</div>
+          <div class="line ok" style="--i:4">✓ Agen berhasil terinstall</div>
+          <div class="line" style="--i:5"><span class="p">wira@Wira-8:~$</span> <span class="caret" aria-hidden="true"></span></div>
         </div>
       </article>
       <article class="tile tile-sm glass">
@@ -1143,40 +1259,6 @@ h2{color:var(--white)}
     </div>
   </section>
 
-  <!-- ALUR -->
-  <section id="alur" class="reveal">
-    <div class="sec-head">
-      <h2>Empat langkah,<br>dari chat sampai tanda tangan.</h2>
-      <p class="muted">Jadwal jelas sejak awal, dan Anda tahu persis apa yang terjadi di setiap tahap.</p>
-    </div>
-    <div class="steps glass">
-      <ol>
-        <li><span class="step-n">1</span><h3>Booking jadwal</h3><p>Isi formulir di bawah atau chat WhatsApp: nama SPPG, alamat, dan kontak K SPPG.</p></li>
-        <li><span class="step-n">2</span><h3>Kami datang</h3><p>Teknisi datang ke dapur, cek PC dan internet, lalu instal Ubuntu bila perlu.</p></li>
-        <li><span class="step-n">3</span><h3>VPN dan agen</h3><p>Setup VPN ke pusat BGN dan instalasi agen sampai status di dashboard hijau.</p></li>
-        <li><span class="step-n">4</span><h3>Serah terima</h3><p>Berita Acara ditandatangani, nama PC dicatat, dapur siap untuk tahap CCTV.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- PROFIL -->
-  <section id="profil" class="reveal">
-    <div class="profile">
-      <div class="profile-copy">
-        <span class="gold-chip">Tentang Wiracom</span>
-        <h2>Teknisi VPN dapur SPPG, dari Kalimantan Selatan.</h2>
-        <p class="muted">Wiracom adalah penyedia jasa teknis independen yang fokus pada satu pekerjaan: menyambungkan PC dapur SPPG ke pusat pemantauan BGN lewat VPN. Kami datang langsung ke dapur, bekerja mengikuti panduan dari pusat, dan mencatat setiap PC dengan rapi sampai serah terima.</p>
-        <p class="profile-live" data-stat="profile"></p>
-      </div>
-      <div class="values">
-        <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Tim lokal Kalsel</b><p>Melayani 8 wilayah dan datang langsung ke lokasi dapur.</p></div>
-        <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Sesuai panduan BGN</b><p>Setup VPN dan agen dijalankan sampai status di dashboard pusat hijau.</p></div>
-        <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><b>Tercatat rapi</b><p>Setiap PC diberi nama dan dicatat di Berita Acara Serah Terima.</p></div>
-        <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="9" rx="1.5"/><rect x="9" y="11" width="13" height="9" rx="1.5"/><path d="M6 16h2M17 8h-2"/></svg></span><b>Tidak ditinggal</b><p>Setelah pemasangan, dukungan jarak jauh lewat TeamViewer.</p></div>
-      </div>
-    </div>
-  </section>
-
   <!-- HARGA -->
   <section id="harga" class="reveal">
     <div class="sec-head">
@@ -1204,7 +1286,12 @@ h2{color:var(--white)}
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Instalasi dan verifikasi agen monitoring</li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Penamaan PC dan Berita Acara Serah Terima</li>
         </ul>
-        <a href="#pesan" class="btn btn-main">Pesan untuk dapur saya</a>
+        <div class="calc">
+          <div class="calc-q"><span id="calc-lab">Berapa dapur?</span><div class="stepper" role="group" aria-labelledby="calc-lab"><button type="button" id="calc-min" aria-label="Kurangi dapur" disabled>−</button><output id="calc-n">1</output><button type="button" id="calc-plus" aria-label="Tambah dapur">+</button></div></div>
+          <p class="calc-t" aria-live="polite"><span>Total</span><b id="calc-sum">Rp 7.000.000</b></p>
+          <p class="calc-note" id="calc-note" hidden>Ini total harga normal. Untuk beberapa dapur ada harga paket, kami hitungkan lewat WhatsApp.</p>
+        </div>
+        <a href="#pesan" class="btn btn-main" id="calc-go">Pesan untuk 1 dapur</a>
       </div>
       <div class="plan glass">
         <h3>Yang perlu disiapkan dapur</h3>
@@ -1217,7 +1304,6 @@ h2{color:var(--white)}
       </div>
     </div>
   </section>
-
 
   <!-- BUKTI -->
   <section id="bukti" class="reveal">
@@ -1282,6 +1368,88 @@ h2{color:var(--white)}
     </dialog>
   </section>
 
+  <!-- WILAYAH & TERBARU -->
+  <section id="wilayah" class="reveal">
+    <div class="sec-head">
+      <h2>Sudah bekerja di dapur-dapur<br>Kalimantan Selatan.</h2>
+      <p class="muted">Angka di peta adalah dapur yang sudah tersambung ke pusat BGN di tiap wilayah. Ketuk wilayah untuk melihat dapurnya. Data diperbarui otomatis.</p>
+    </div>
+    <div class="area-grid">
+      <div class="area-map glass">
+        <div class="hexmap" id="tiles" role="group" aria-label="Peta Kalimantan Selatan: jumlah dapur terpasang per kabupaten/kota">
+          <p class="muted">Memuat data wilayah…</p>
+        </div>
+        <div class="hex-legend" aria-hidden="true"><span><i class="h0"></i>0</span><span><i class="h1"></i>1</span><span><i class="h2"></i>2–4</span><span><i class="h3"></i>5+ dapur</span><span><i class="hw"></i>sedang dipasang</span><span><i class="h3" style="border-radius:50%"></i>angka = dapur terpasang</span></div>
+        <p class="map-foot"><span id="area-other"></span><span>Batas wilayah: Badan Informasi Geospasial</span></p>
+        <div class="area-detail" id="area-detail" aria-live="polite" hidden></div>
+      </div>
+      <div class="recent glass">
+        <h3>Pemasangan terbaru</h3>
+        <ol class="recent-list" id="recent"><li class="recent-empty muted">Memuat…</li></ol>
+      </div>
+    </div>
+    <nav class="area-pages" aria-label="Halaman per wilayah"><span>Info pemasangan per wilayah:</span><a href="/wilayah/banjarbaru/">Banjarbaru</a><a href="/wilayah/banjarmasin/">Banjarmasin</a><a href="/wilayah/martapura/">Martapura</a><a href="/wilayah/pelaihari/">Pelaihari</a><a href="/wilayah/hulu-sungai-selatan/">Hulu Sungai Selatan</a><a href="/wilayah/hulu-sungai-tengah/">Hulu Sungai Tengah</a><a href="/wilayah/hulu-sungai-utara/">Hulu Sungai Utara</a><a href="/wilayah/tapin/">Tapin</a></nav>
+  </section>
+
+  <!-- JARINGAN -->
+  <section id="jaringan" class="reveal">
+    <div class="sec-head">
+      <h2>Satu jaringan,<br>semua dapur terpantau.</h2>
+      <p class="muted">Setiap titik adalah dapur SPPG dari data kami. Hijau sudah tersambung ke pusat BGN, oranye sedang dipasang, abu-abu masih antre.</p>
+    </div>
+    <div class="net-grid">
+      <div class="map card-g" id="map" role="img" aria-label="Dapur SPPG yang tersambung ke server pusat BGN">
+            <div class="map-head">
+              <strong id="map-title">Dapur SPPG ke pusat BGN</strong>
+              <span class="live" id="map-live" hidden>Live</span>
+            </div>
+            <svg viewBox="0 0 520 410" aria-hidden="true">
+              <defs>
+                <linearGradient id="hubg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ee6b4"/><stop offset="1" stop-color="#0d7a66"/></linearGradient>
+              </defs>
+              <g id="nodes"></g>
+              <!-- hub -->
+              <circle class="hub-ring" cx="260" cy="205" r="62"/>
+              <circle cx="260" cy="205" r="54" fill="url(#hubg)" style="filter:drop-shadow(0 0 22px rgba(62,230,180,.55))"/>
+              <circle cx="260" cy="205" r="54" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+              <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(246 172)">
+                <rect x="0" y="0" width="28" height="9" rx="2.5"/><rect x="0" y="12" width="28" height="9" rx="2.5"/>
+                <path d="M5 4.5h.01M5 16.5h.01"/>
+              </g>
+              <text x="260" y="214" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#fff">Pusat BGN</text>
+              <text x="260" y="231" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="500" font-size="11" fill="rgba(255,255,255,.85)">server VPN</text>
+            </svg>
+            <div class="legend" id="map-legend" aria-hidden="true" hidden><span class="lg-on">Tersambung</span><span class="lg-work">Sedang dipasang</span><span class="lg-off">Belum dipasang</span><span class="lg-note">Diperbarui otomatis</span></div>
+            <div class="map-status" aria-live="polite">
+              <span id="status-text">Memuat data dapur…</span>
+              <span class="count"><span id="count">0</span>/<span id="total">0</span></span>
+            </div>
+          </div>
+      <div class="feed card-g">
+            <h3 class="feed-h">Aktivitas terbaru <span class="live">Live</span></h3>
+            <ol id="feed"><li class="empty">Memuat aktivitas…</li></ol>
+          </div>
+    </div>
+  </section>
+
+  <!-- PROFIL -->
+  <section id="profil" class="reveal">
+    <div class="profile">
+      <div class="profile-copy">
+        <span class="gold-chip">Tentang Wiracom</span>
+        <h2>Teknisi VPN dapur SPPG, dari Kalimantan Selatan.</h2>
+        <p class="muted">Wiracom adalah penyedia jasa teknis independen yang fokus pada satu pekerjaan: menyambungkan PC dapur SPPG ke pusat pemantauan BGN lewat VPN. Kami datang langsung ke dapur, bekerja mengikuti panduan dari pusat, dan mencatat setiap PC dengan rapi sampai serah terima.</p>
+        <p class="profile-live" data-stat="profile"></p>
+      </div>
+      <div class="values">
+        <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Tim lokal Kalsel</b><p>Melayani 8 wilayah dan datang langsung ke lokasi dapur.</p></div>
+        <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Sesuai panduan BGN</b><p>Setup VPN dan agen dijalankan sampai status di dashboard pusat hijau.</p></div>
+        <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><b>Tercatat rapi</b><p>Setiap PC diberi nama dan dicatat di Berita Acara Serah Terima.</p></div>
+        <div><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="9" rx="1.5"/><rect x="9" y="11" width="13" height="9" rx="1.5"/><path d="M6 16h2M17 8h-2"/></svg></span><b>Tidak ditinggal</b><p>Setelah pemasangan, dukungan jarak jauh lewat TeamViewer.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- PESAN -->
   <section id="pesan" class="book reveal">
     <div class="book-copy">
@@ -1297,6 +1465,7 @@ h2{color:var(--white)}
           <span>wiranet.bjb@gmail.com<small>Email</small></span>
         </a>
       </div>
+      <div class="wa-prev" aria-hidden="true"><small>Pesan yang akan terkirim</small><p id="wa-prev"></p></div>
     </div>
 
     <form id="book-form" class="glass" novalidate>
@@ -1762,6 +1931,40 @@ SOFTWARE.
 
   /* ---------- Booking form to WhatsApp ---------- */
   var form = document.getElementById('book-form'), err = document.getElementById('form-err');
+  function susunPesan(){
+    var v = function(id){ return document.getElementById(id).value.trim(); };
+    var tgl = v('tanggal');
+    if (tgl){ var d = new Date(tgl+'T00:00:00'); tgl = d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }
+    var lines = [
+      'Halo Wiracom, saya ingin pesan pemasangan VPN ke pusat BGN.',
+      '',
+      'Nama SPPG: ' + v('sppg'),
+      'K SPPG: ' + v('ksppg') + (v('hp') ? ' (' + v('hp') + ')' : ''),
+      'Alamat: ' + v('alamat'),
+      'Jumlah dapur: ' + (v('jumlah') || '1'),
+      'Tanggal diinginkan: ' + (tgl || 'secepatnya')
+    ];
+    if (v('catatan')) lines.push('Catatan: ' + v('catatan'));
+    return lines;
+  }
+  function pratinjau(){ document.getElementById('wa-prev').textContent = susunPesan().join('\n').replace(/: (?=\n|$)/g, ': …'); }
+  form.addEventListener('input', pratinjau); pratinjau();
+
+  /* ---------- Hitung harga ---------- */
+  var HARGA = 7000000, nDapur = 1;
+  function setDapur(n, dariForm){
+    nDapur = Math.max(1, Math.min(99, n || 1));
+    document.getElementById('calc-n').textContent = nDapur;
+    document.getElementById('calc-sum').textContent = 'Rp ' + (HARGA * nDapur).toLocaleString('id-ID');
+    document.getElementById('calc-min').disabled = nDapur === 1; document.getElementById('calc-plus').disabled = nDapur === 99;
+    document.getElementById('calc-note').hidden = nDapur === 1;
+    document.getElementById('calc-go').textContent = 'Pesan untuk ' + nDapur + ' dapur';
+    if (!dariForm) { document.getElementById('jumlah').value = nDapur; pratinjau(); }
+  }
+  document.getElementById('calc-min').addEventListener('click', function(){ setDapur(nDapur - 1); });
+  document.getElementById('calc-plus').addEventListener('click', function(){ setDapur(nDapur + 1); });
+  document.getElementById('jumlah').addEventListener('input', function(){ setDapur(parseInt(this.value, 10), true); });
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var v = function(id){ return document.getElementById(id).value.trim(); };
@@ -1776,18 +1979,7 @@ SOFTWARE.
       return;
     }
     err.textContent = '';
-    var tgl = v('tanggal');
-    if (tgl){ var d = new Date(tgl+'T00:00:00'); tgl = d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }
-    var lines = [
-      'Halo Wiracom, saya ingin pesan pemasangan VPN ke pusat BGN.',
-      '',
-      'Nama SPPG: ' + v('sppg'),
-      'K SPPG: ' + v('ksppg') + (v('hp') ? ' (' + v('hp') + ')' : ''),
-      'Alamat: ' + v('alamat'),
-      'Jumlah dapur: ' + (v('jumlah') || '1'),
-      'Tanggal diinginkan: ' + (tgl || 'secepatnya')
-    ];
-    if (v('catatan')) lines.push('Catatan: ' + v('catatan'));
+    var lines = susunPesan();
     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
 
@@ -1820,8 +2012,7 @@ SOFTWARE.
   var GALERI = [
     { foto: 'assets/margasari-1.jpg', kecil: 'assets/margasari-1-kecil.jpg', lebar: true, kategori: ['pc'],
       judul: 'Pengantaran PC server ke SPPG Margasari Hilir',
-      deskripsi: 'Teknisi Wiracom tiba di SPPG Margasari Hilir, Kec. Candi Laras Utara, Kab. Tapin, membawa unit PC untuk dipasang di dapur. Pelat nomor kendaraan kami sensor.' },
-    { foto: null, kategori: ['vpn', 'pc'], judul: 'Dokumentasi berikutnya', deskripsi: 'Foto pemasangan VPN dan instalasi PC berikutnya segera kami tambahkan.' }
+      deskripsi: 'Teknisi Wiracom tiba di SPPG Margasari Hilir, Kec. Candi Laras Utara, Kab. Tapin, membawa unit PC untuk dipasang di dapur. Pelat nomor kendaraan kami sensor.' }
   ];
   var KAT = {pc: 'Instalasi PC', vpn: 'VPN'};
   var galGrid = document.getElementById('gal-grid'), galDlg = document.getElementById('gal-dialog'), galShown = [], galAt = 0;
@@ -1860,6 +2051,8 @@ SOFTWARE.
   galDlg.addEventListener('click', function(e){ if (e.target === galDlg) galDlg.close(); });
   galDlg.addEventListener('keydown', function(e){ if (e.key === 'ArrowLeft') galDlg.querySelector('.prev').click(); if (e.key === 'ArrowRight') galDlg.querySelector('.next').click(); });
   galRender('semua');
+  galGrid.classList.toggle('solo', GALERI.length === 1);
+  document.querySelector('.gal-filter').hidden = GALERI.length < 3;
 
   /* ---------- Pintu catatan teknisi: ketuk tanda © 3 kali dengan cepat ---------- */
   var taps = [];
@@ -2005,6 +2198,32 @@ SOFTWARE.
   function cek(){ t = 0; var r = f && f.getBoundingClientRect(); w.classList.toggle('sembunyi', scrollY < innerHeight * .9 || !!(r && r.top < innerHeight - 40 && r.bottom > innerHeight * .3)); }
   addEventListener('scroll', function(){ if (!t) t = requestAnimationFrame(cek); }, {passive: true});
   addEventListener('resize', cek); cek();
+})();
+</script>
+<script>
+/* alur pemasangan: adegan bergerak mengikuti posisi gulir */
+(function(){
+  var sec = document.getElementById('alur'), li = sec.querySelectorAll('.jr-steps li'), sc = sec.querySelector('.jr-scene');
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cur = -1, raf = 0;
+  function c(x){ return Math.max(0, Math.min(1, x)); }
+  function mode(){ sec.classList.toggle('jalan', innerHeight >= 560); cur = -1; go(); }
+  function target(){ var r = sec.getBoundingClientRect(), room = r.height - innerHeight; return room > 0 ? Math.max(-.35, Math.min(4, -r.top / room * 4)) : 4; }
+  function step(){
+    raf = 0;
+    var t = sec.classList.contains('jalan') ? target() : 4;
+    cur = cur < -.5 ? t : cur + (t - cur) * .16; if (Math.abs(t - cur) < .002) cur = t;
+    var p = [0, 1, 2, 3].map(function(k){ return c((cur - k + .35) / .85); }), st = sc.style;
+    st.setProperty('--p1', p[0]); st.setProperty('--p2', c(p[1] / .6)); st.setProperty('--pc', c((p[1] - .6) / .4));
+    st.setProperty('--p3', p[2]); st.setProperty('--p4', p[3]); st.setProperty('--pd', c(p[3] / .45)); st.setProperty('--ps', c((p[3] - .45) / .55));
+    var at = Math.max(0, Math.min(3, Math.floor(cur + .3)));
+    li.forEach(function(el, k){ el.classList.toggle('on', k === at); el.classList.toggle('past', k < at); el.style.setProperty('--f', c(cur + .3 - k)); });
+    if (cur !== t) go();
+  }
+  function go(){ if (!raf) raf = requestAnimationFrame(step); }
+  addEventListener('scroll', go, {passive: true});
+  var w = innerWidth; addEventListener('resize', function(){ if (innerWidth !== w || !sec.classList.contains('jalan')) { w = innerWidth; mode(); } else go(); });
+  mode();
 })();
 </script>
 </body>
