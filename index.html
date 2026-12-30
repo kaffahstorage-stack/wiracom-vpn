@@ -80,7 +80,7 @@ section{position:relative;padding:116px 0 0}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .hc{padding:120px 0 90px;position:relative;z-index:1}
-h1{font-size:clamp(44px,6.7vw,100px);font-weight:700;line-height:.95;letter-spacing:-.05em;max-width:8.4em;text-shadow:0 0 60px rgba(0,229,160,.35)}
+h1{font-size:clamp(44px,6.7vw,100px);font-weight:700;line-height:.95;letter-spacing:-.05em;max-width:8.4em}
 h1 span{display:inline-block;overflow:hidden;padding:.06em .06em .12em 0;margin:-.06em 0 -.12em;vertical-align:top}
 .js h1 span i{animation:kata .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms + .15s)}
 h1 i{display:inline-block;font-style:normal}
@@ -750,7 +750,7 @@ summary{font-size:18.5px}details p{padding-right:10px}.info{padding-left:20px}.f
     (function f(){ if (id !== nr || n >= L.length) return; el.insertAdjacentHTML('beforeend', L[n++] + '\n'); setTimeout(f, 620); })();
   }
   tb.forEach(function(b, i){ b.addEventListener('click', function(){ main(i); }); b.addEventListener('keydown', function(e){ var d = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key]; if (d){ e.preventDefault(); var k = (i + d + 4) % 4; main(k); tb[k].focus(); } }); });
-  var mulai = false; lihat($('layar'), function(v){ if (v && !mulai){ mulai = true; main(0); } }, {threshold: .3});
+  var mulai = false; lihat($('layar'), function(v){ if (v && !mulai){ mulai = true; main(at); } }, {threshold: .3});
   if (!sentuh && !tenang){ $('layanan').addEventListener('pointermove', function(e){ $('layar').style.setProperty('--ry', (e.clientX / innerWidth - .5) * 16 + 'deg'); $('layar').style.setProperty('--rx', (.5 - e.clientY / innerHeight) * 10 + 'deg'); }, {passive: true}); }
 
   /* tombol magnet */
