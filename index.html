@@ -263,6 +263,7 @@ dialog img{max-width:96vw;max-height:88vh;border-radius:16px}dialog button{posit
 .pc>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .pc>svg path{fill:none;stroke:var(--go);stroke-width:1.3;stroke-opacity:.85}.pc>svg circle{fill:var(--go);stroke:rgba(216,182,106,.35);stroke-width:7}
 .sp{position:absolute;font-size:14.5px;color:var(--t2);line-height:1.3;text-shadow:0 0 12px #0A1613,0 0 4px #0A1613}.sp b{display:block;font:700 21px/1.2 var(--h);color:var(--go)}
+.il{position:absolute;left:0;right:0;bottom:-30px;text-align:center;font-size:14px;line-height:1.3;color:var(--t2)}
 .s1,.s3{left:0}.s2,.s4{right:0;text-align:right}.s1,.s2{top:14px}.s3,.s4{bottom:10px}
 .hr{font:700 clamp(50px,6.4vw,92px)/1 var(--h);letter-spacing:-.06em;color:var(--tx);text-shadow:0 0 50px rgba(216,182,106,.45);font-variant-numeric:tabular-nums}
 .jm{display:flex;align-items:center;gap:8px;margin:26px 0 10px}.jm>span{margin-right:auto;font-weight:600;font-size:18px}
@@ -317,7 +318,7 @@ footer{position:relative;border-top:1px solid var(--ln);padding:64px 0 34px;over
 .diam *,.diam *::before,.diam *::after,.diam{animation-play-state:paused!important}
 
 @media (max-width:1100px){.menu{position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;padding:12px;border-radius:18px;background:#0B1A16;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 60px #000;opacity:0;visibility:hidden;transform:translateY(-10px);transition:.25s}.nav.o .menu{opacity:1;visibility:visible;transform:none}.menu a{font-size:17px;padding:14px}.bur{display:block}
-.kon{grid-template-columns:260px minmax(0,1fr)}.kon>div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid rgba(255,255,255,.08)}.ft{grid-template-columns:1fr 1fr}.hg{grid-template-columns:1fr}}
+.kon{grid-template-columns:260px minmax(0,1fr)}.kon>div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid rgba(255,255,255,.08)}.ft{grid-template-columns:1fr 1fr}.hg{grid-template-columns:1fr}.pc{margin-bottom:30px}}
 @media (max-width:900px){.lay,.wil,.fq,.ps{grid-template-columns:minmax(0,1fr)}.fq h2,.wa{position:static}.info{min-height:0}.wa .wp-b{display:none}
 .hero{align-items:start;min-height:0}.hc{padding:112px 0 calc(min(112vw,640px) + 10px)}.hero canvas{top:auto;bottom:0;height:min(118vw,680px)}.c1{top:auto;bottom:34px;right:20px}.c2{bottom:34px;right:auto;left:20px}}
 @media (max-width:640px){section{padding-top:84px}.sub{font-size:17.5px}.chip{padding:12px 16px}.chip b{font-size:30px}.chip b.s{font-size:16px}
@@ -480,7 +481,7 @@ summary{font-size:18.5px}details p{padding-right:10px}.info{padding-left:20px}.f
   <div class="hg">
     <div class="pc" id="pc" role="img" aria-label="PC server: Intel Core i3, RAM 8 GB, SSD 128 GB, Ubuntu 24">
       <img src="/assets/pc/f12.webp" alt="" width="720" height="760" loading="lazy" id="pcf"><canvas id="pcv" width="720" height="760" hidden></canvas><svg id="pcl" aria-hidden="true"></svg>
-      <span class="sp s1" data-t="ram"><b>RAM 8 GB</b>Memori</span><span class="sp s2" data-t="cpu"><b>Intel Core i3</b>Prosesor</span><span class="sp s3" data-t="os"><b>Ubuntu 24</b>Sistem operasi</span><span class="sp s4" data-t="ssd"><b>SSD 128 GB</b>Penyimpanan</span>
+      <span class="sp s1" data-t="ram"><b>RAM 8 GB</b>Memori</span><span class="sp s2" data-t="cpu"><b>Intel Core i3</b>Prosesor</span><span class="sp s3" data-t="os"><b>Ubuntu 24</b>Sistem operasi</span><span class="sp s4" data-t="ssd"><b>SSD 128 GB</b>Penyimpanan</span><span class="il">Ilustrasi, bentuk casing bisa berbeda</span>
     </div>
     <div class="rv">
       <div class="hr" id="sum" aria-live="polite">Rp 7.000.000</div>
