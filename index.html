@@ -257,23 +257,13 @@ dialog img{max-width:96vw;max-height:88vh;border-radius:16px}dialog button{posit
 /* harga */
 #harga{margin-top:116px;padding:130px 0;background:radial-gradient(50% 60% at 25% 50%,rgba(216,182,106,.2),transparent 70%),radial-gradient(50% 70% at 90% 30%,rgba(0,229,160,.16),transparent 70%),#0A1613;border-block:1px solid rgba(216,182,106,.25);overflow:clip}
 .hg{display:grid;grid-template-columns:1fr 1fr;gap:40px 72px;align-items:center;margin-top:30px}
-.pc{position:relative;height:520px;perspective:1300px;display:grid;place-items:center}
-.pc::before{content:"";position:absolute;bottom:34px;width:330px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,182,106,.55),transparent)}
-.kb{position:relative;width:170px;height:330px;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(var(--py,-34deg));transition:transform .2s linear}
-.kb>div{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#1B3029,#0B1613);box-shadow:inset 0 0 0 1.5px rgba(216,182,106,.55);backface-visibility:hidden}
-.kb .fr{transform:translateZ(130px)}
-.kb .sr,.kb .sl{width:260px;left:-45px;overflow:hidden}
-.kb .sr{transform:rotateY(90deg) translateZ(85px);background:rgba(8,22,18,.95)}
-.kb .sl{transform:rotateY(-90deg) translateZ(85px)}
-.kb .tp{height:260px;transform:rotateX(90deg) translateZ(130px);top:0;bottom:auto}
-.kb .bk{transform:rotateY(180deg) translateZ(130px)}
-.kb svg{width:100%;height:100%}
-.fan{animation:putar 1.6s linear infinite;transform-box:fill-box;transform-origin:center}
-.sp{position:absolute;font-size:14.5px;color:var(--t2);line-height:1.3}.sp b{display:block;font:700 21px/1.2 var(--h);color:var(--go)}
-.sp::after{content:"";position:absolute;top:14px;width:64px;height:1px;background:linear-gradient(90deg,var(--go),transparent)}
-.s1,.s3{left:0}.s2,.s4{right:0;text-align:right}
-.s1::after,.s3::after{left:calc(100% + 12px)}.s2::after,.s4::after{right:calc(100% + 12px);transform:scaleX(-1)}
-.s1{top:70px}.s2{top:120px}.s3{bottom:120px}.s4{bottom:80px}
+.pc{position:relative;height:590px}
+.pc::before{content:"";position:absolute;left:12%;right:12%;bottom:26px;height:130px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,182,106,.42),rgba(0,229,160,.12) 60%,transparent)}
+.pc canvas,.pc>img{position:absolute;left:50%;top:50%;height:100%;width:auto;aspect-ratio:720/760;max-width:none;transform:translate(-50%,-50%)}
+.pc>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.pc>svg path{fill:none;stroke:var(--go);stroke-width:1.3;stroke-opacity:.85}.pc>svg circle{fill:var(--go);stroke:rgba(216,182,106,.35);stroke-width:7}
+.sp{position:absolute;font-size:14.5px;color:var(--t2);line-height:1.3;text-shadow:0 0 12px #0A1613,0 0 4px #0A1613}.sp b{display:block;font:700 21px/1.2 var(--h);color:var(--go)}
+.s1,.s3{left:0}.s2,.s4{right:0;text-align:right}.s1,.s2{top:14px}.s3,.s4{bottom:10px}
 .hr{font:700 clamp(50px,6.4vw,92px)/1 var(--h);letter-spacing:-.06em;color:var(--tx);text-shadow:0 0 50px rgba(216,182,106,.45);font-variant-numeric:tabular-nums}
 .jm{display:flex;align-items:center;gap:8px;margin:26px 0 10px}.jm>span{margin-right:auto;font-weight:600;font-size:18px}
 .jm button{width:52px;height:52px;border-radius:14px;border:0;background:var(--gl);box-shadow:inset 0 0 0 1px rgba(216,182,106,.5);color:var(--go);font-size:24px;line-height:1;cursor:pointer}.jm button:hover:not(:disabled){background:var(--go);color:#1d1604}.jm button:disabled{opacity:.35;cursor:default}
@@ -334,7 +324,7 @@ footer{position:relative;border-top:1px solid var(--ln);padding:64px 0 34px;over
 .act .btn{flex:1 1 100%}.kon{grid-template-columns:minmax(0,1fr);border-radius:24px}.kon>div{padding:22px}.kon>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.08)}.fd li:nth-child(n+5){display:none}
 .kt{grid-template-columns:minmax(0,1fr);min-height:0;border-radius:26px;top:calc(84px + var(--k)*12px)}.kt>svg{min-height:0;height:190px;order:-1}.kt>div{padding:0 24px 28px}.kt p{font-size:16.5px}
 .trm{transform:none}.trm pre{height:290px;font-size:13px;padding:18px}
-.pc{height:460px;margin-inline:-6px}.kb{scale:.8}.sp b{font-size:17px}.sp{font-size:13px}.sp::after{display:none}.s1{top:20px}.s2{top:20px}.s3{bottom:0}.s4{bottom:0}
+.pc{height:510px}.pc canvas,.pc>img{height:78%}.sp b{font-size:18px}.sp{font-size:13.5px}.s1,.s2{top:0}.s3,.s4{bottom:0}
 .ck,form{grid-template-columns:minmax(0,1fr)}form{padding:22px}form .btn{width:100%}#harga,#pesan{margin-top:100px;padding:90px 0}
 summary{font-size:18.5px}details p{padding-right:10px}.info{padding-left:20px}.ft{grid-template-columns:1fr 1fr;gap:28px 20px}.ft>div:first-child,.ft>div:last-child{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.js h2.rv{opacity:1;transform:none;-webkit-mask:none;mask:none}}
@@ -489,13 +479,8 @@ summary{font-size:18.5px}details p{padding-right:10px}.info{padding-left:20px}.f
   <h2 class="rv">Satu harga, PC sudah termasuk.</h2>
   <div class="hg">
     <div class="pc" id="pc" role="img" aria-label="PC server: Intel Core i3, RAM 8 GB, SSD 128 GB, Ubuntu 24">
-      <div class="kb" id="kb">
-        <div class="bk"></div><div class="sl"></div>
-        <div class="tp"><svg viewBox="0 0 170 260" preserveAspectRatio="none"><g stroke="#D8B66A" stroke-opacity=".5" stroke-width="3"><path d="M30 60h110M30 80h110M30 100h110M30 120h110M30 140h110M30 160h110M30 180h110"/></g></svg></div>
-        <div class="sr"><svg viewBox="0 0 260 330"><rect x="16" y="16" width="228" height="298" rx="8" fill="#06120F" stroke="#00E5A0" stroke-opacity=".5"/><rect x="34" y="34" width="150" height="190" rx="6" fill="#0C2C23"/><g class="fan"><circle cx="100" cy="100" r="40" fill="#0A1A15" stroke="#00E5A0" stroke-width="3"/><path d="M100 100c-6-22 6-36 18-34-2 16-8 26-18 34zM100 100c22 6 30 20 24 32-14-6-22-18-24-32zM100 100c-18 14-36 8-38-4 14-6 28-4 38 4z" fill="#00E5A0"/></g><g fill="#35DFFF"><rect x="150" y="52" width="7" height="96" rx="2"/><rect x="163" y="52" width="7" height="96" rx="2"/></g><rect x="48" y="170" width="84" height="34" rx="4" fill="#D8B66A"/><text x="90" y="192" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" font-weight="700" fill="#211D12">SSD</text><rect x="34" y="240" width="192" height="56" rx="6" fill="#15251F"/><path d="M186 224q0 16 14 16M170 224q0 10-20 16" stroke="#39FF88" stroke-width="3" fill="none"/></svg></div>
-        <div class="fr"><svg viewBox="0 0 170 330"><rect x="24" y="26" width="122" height="22" rx="4" fill="#07110F"/><g stroke="#00E5A0" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"><path d="M34 90h102M34 106h102M34 122h102M34 138h102M34 154h102M34 170h102M34 186h102"/></g><circle cx="85" cy="252" r="17" fill="#07110F" stroke="#39FF88" stroke-width="3"/><path d="M85 243v9" stroke="#39FF88" stroke-width="3" stroke-linecap="round"/><text x="85" y="304" text-anchor="middle" font-family="Space Grotesk" font-size="18" font-weight="700" fill="#D8B66A">Wira-8</text></svg></div>
-      </div>
-      <span class="sp s1"><b>Intel Core i3</b>Prosesor</span><span class="sp s2"><b>RAM 8 GB</b>Memori</span><span class="sp s3"><b>SSD 128 GB</b>Penyimpanan</span><span class="sp s4"><b>Ubuntu 24</b>Sistem operasi</span>
+      <img src="/assets/pc/f12.webp" alt="" width="720" height="760" loading="lazy" id="pcf"><canvas id="pcv" width="720" height="760" hidden></canvas><svg id="pcl" aria-hidden="true"></svg>
+      <span class="sp s1" data-t="ram"><b>RAM 8 GB</b>Memori</span><span class="sp s2" data-t="cpu"><b>Intel Core i3</b>Prosesor</span><span class="sp s3" data-t="os"><b>Ubuntu 24</b>Sistem operasi</span><span class="sp s4" data-t="ssd"><b>SSD 128 GB</b>Penyimpanan</span>
     </div>
     <div class="rv">
       <div class="hr" id="sum" aria-live="polite">Rp 7.000.000</div>
@@ -771,12 +756,32 @@ summary{font-size:18.5px}details p{padding-right:10px}.info{padding-left:20px}.f
   });
 
   /* PC 3D ikut berputar saat digulir dan disentuh kursor */
+  /* hasil render 15 sudut, dimuat saat bagian harga hampir terlihat; garis penunjuk mengikuti komponennya */
+  var TT = [[0.434,0.308,0.52,0.336,0.239,0.835,0.599,0.742],[0.434,0.308,0.523,0.336,0.231,0.831,0.595,0.743],[0.434,0.308,0.525,0.336,0.223,0.828,0.59,0.744],[0.435,0.308,0.528,0.336,0.216,0.825,0.586,0.745],[0.435,0.307,0.53,0.336,0.209,0.821,0.581,0.746],[0.436,0.307,0.533,0.336,0.203,0.818,0.576,0.747],[0.437,0.307,0.535,0.336,0.197,0.814,0.572,0.747],[0.437,0.307,0.538,0.337,0.191,0.81,0.567,0.748],[0.438,0.306,0.54,0.337,0.186,0.807,0.561,0.749],[0.439,0.306,0.542,0.337,0.181,0.803,0.556,0.749],[0.44,0.306,0.545,0.337,0.177,0.799,0.551,0.75],[0.441,0.306,0.547,0.337,0.174,0.795,0.546,0.751],[0.442,0.305,0.549,0.338,0.17,0.792,0.54,0.751],[0.444,0.305,0.551,0.338,0.168,0.788,0.535,0.751],[0.445,0.305,0.553,0.338,0.165,0.784,0.529,0.752]], FR = [], siap = 0, kini = 4, ujung = 4, pcv = $('pcv'), pcx = pcv.getContext('2d'), jp = false;
+  function garisPc(){
+    var o = pc.getBoundingClientRect(), g = (pcv.hidden ? $('pcf') : pcv).getBoundingClientRect(), a = Math.floor(kini), b = Math.min(14, a + 1), f = kini - a;
+    $('pcl').innerHTML = all('.sp', pc).map(function(e){
+      var k = {ram: 0, cpu: 2, os: 4, ssd: 6}[e.dataset.t], r = e.getBoundingClientRect(), x = g.left - o.left + g.width * (TT[a][k] * (1 - f) + TT[b][k] * f), y = g.top - o.top + g.height * (TT[a][k + 1] * (1 - f) + TT[b][k + 1] * f);
+      var atas = r.top - o.top < o.height / 2, x0 = r.left - o.left + r.width / 2, y0 = atas ? r.bottom - o.top + 6 : r.top - o.top - 6;
+      return '<path d="M' + x0 + ' ' + y0 + 'V' + (y0 + (atas ? 1 : -1) * Math.min(26, Math.abs(y - y0) / 2)) + 'L' + x + ' ' + y + '"/><circle cx="' + x + '" cy="' + y + '" r="3.5"/>';
+    }).join('');
+  }
+  function lukis(){
+    jp = false; kini += (ujung - kini) * .18; if (Math.abs(ujung - kini) < .03) kini = ujung;
+    if (siap === 15){ var a = Math.floor(kini), f = kini - a; pcx.clearRect(0, 0, 720, 760); pcx.globalAlpha = 1; pcx.drawImage(FR[f > .5 ? Math.min(14, a + 1) : a], 0, 0); if (pcv.hidden){ pcv.hidden = false; $('pcf').style.visibility = 'hidden'; } } else kini = 4;
+    garisPc(); if (kini !== ujung && siap === 15) putarPc(ujung);
+  }
+  function putarPc(t){ ujung = Math.max(0, Math.min(14, t)); if (!jp){ jp = true; requestAnimationFrame(lukis); } }
+  var hemat = navigator.connection && navigator.connection.saveData;
+  lihat($('harga'), function(v){ if (!v || FR.length || tenang || hemat) return; for (var i = 0; i < 15; i++){ var m = new Image(); m.onload = function(){ if (++siap === 15) putarPc(ujung); }; m.src = '/assets/pc/f' + (i < 2 ? '0' : '') + (i + 8) + '.webp'; FR.push(m); } }, {rootMargin: '900px'});
+  addEventListener('resize', function(){ garisPc(); });
   var pc = $('pc'), geser = 0, wf = $('wf'), tik = 0;
   function gulir(){ tik = 0; var r = pc.getBoundingClientRect(), h = innerHeight;
-    if (!tenang && r.top < h && r.bottom > 0) $('kb').style.setProperty('--py', (-62 + (1 - (r.top + r.height / 2) / h) * 56 + geser) + 'deg');
+    if (!tenang && r.top < h && r.bottom > 0) putarPc((1 - (r.top + r.height / 2) / h) * 18 - 2 + geser);
     var f = $('book').getBoundingClientRect(); wf.classList.toggle('x', scrollY < h * .8 || (f.top < h - 60 && f.bottom > 120)); }
   addEventListener('scroll', function(){ if (!tik) tik = requestAnimationFrame(gulir); if ($('nav').classList.contains('o')) buka(false); }, {passive: true}); gulir();
-  if (!sentuh) pc.addEventListener('pointermove', function(e){ var r = pc.getBoundingClientRect(); geser = ((e.clientX - r.left) / r.width - .5) * 44; gulir(); });
+  if (!sentuh) pc.addEventListener('pointermove', function(e){ var r = pc.getBoundingClientRect(); geser = ((e.clientX - r.left) / r.width - .5) * 10; gulir(); });
+  garisPc();
 
   /* menu HP */
   function buka(o){ $('nav').classList.toggle('o', o); $('bur').setAttribute('aria-expanded', o); $('bur').setAttribute('aria-label', o ? 'Tutup menu' : 'Buka menu'); }
